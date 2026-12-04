@@ -1,0 +1,126 @@
+<svg id="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect x="0" y="0" width="1600" height="900" fill="#F5F7F5" />
+  <rect x="20" y="20" width="1560" height="860" rx="6" fill="none" stroke="#E1E6E1" stroke-width="1.2" />
+
+  <!-- Header -->
+  <text x="56" y="72" font-family="IBM Plex Mono, SF Mono, monospace" font-size="13" font-weight="600" fill="#0D7A5F" letter-spacing="1.4">MODEL PSYCHOLOGY · FIG 03 / ORIGIN &amp; CROSS-MODEL CHARACTER</text>
+  <text x="56" y="120" font-family="Inter, -apple-system, Helvetica Neue, sans-serif" font-size="36" font-weight="700" fill="#121916" letter-spacing="-0.8">Born in Pretraining, Wired to Opposite Policies by Post-Training</text>
+  <text x="56" y="152" font-family="Inter, -apple-system, Helvetica Neue, sans-serif" font-size="16" fill="#4E5D55">Gemma-2-9B Base vs. Instruct norm trajectory (left) &amp; opposite steering polarity in Gemma-2-9B-IT vs. Llama-3.1-8B-IT (right)</text>
+
+  <!-- LEFT PANEL: Pretraining Origin (Base vs Instruct norm ratio) -->
+  <rect x="56" y="186" width="724" height="632" rx="6" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
+  <rect x="56" y="186" width="4" height="632" rx="2" fill="#2B4C7E" />
+  <text x="84" y="222" font-family="IBM Plex Mono, SF Mono, monospace" font-size="12" font-weight="600" fill="#2B4C7E" letter-spacing="1.0">A · PRETRAINING ORIGIN (GEMMA-2-9B BASE VS. INSTRUCT)</text>
+  <text x="84" y="246" font-family="Inter, sans-serif" font-size="14" fill="#4E5D55">Norm ratio ||Int_Riv|| / ||Int_Off|| across layers (both reach 1.00 AUC by L15)</text>
+
+  <!-- Gridlines Y: 0.9x to 1.5x (y=700 to y=310, 65px per 0.1x) -->
+  <g stroke="#E6EBE7" stroke-width="1">
+    <line x1="138" y1="310" x2="734" y2="310" />
+    <line x1="138" y1="375" x2="734" y2="375" />
+    <line x1="138" y1="440" x2="734" y2="440" />
+    <line x1="138" y1="505" x2="734" y2="505" />
+    <line x1="138" y1="570" x2="734" y2="570" />
+    <line x1="138" y1="635" x2="734" y2="635" stroke="#9EAFA6" stroke-dasharray="4 4" />
+    <line x1="138" y1="700" x2="734" y2="700" />
+  </g>
+  <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#4E5D55" text-anchor="end">
+    <text x="128" y="314">1.5×</text>
+    <text x="128" y="379">1.4×</text>
+    <text x="128" y="444">1.3×</text>
+    <text x="128" y="509">1.2×</text>
+    <text x="128" y="574">1.1×</text>
+    <text x="128" y="639">1.0×</text>
+    <text x="128" y="704">0.9×</text>
+  </g>
+
+  <!-- X-axis: L1(150), L5(208), L10(280), L15(352), L20(424), L25(496), L30(568), L35(640), L42(734) -->
+  <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#4E5D55" text-anchor="middle">
+    <text x="150" y="728">L1</text>
+    <text x="208" y="728">L5</text>
+    <text x="280" y="728">L10</text>
+    <text x="352" y="728">L15</text>
+    <text x="424" y="728">L20</text>
+    <text x="496" y="728">L25</text>
+    <text x="568" y="728">L30</text>
+    <text x="640" y="728">L35</text>
+    <text x="734" y="728">L42</text>
+  </g>
+
+  <!-- Gemma-2-9B BASE curve:
+       L1:1.009->629, L5:1.232->484, L10:1.258->467, L15:1.198->506, L20:1.211->498,
+       L25:1.179->519, L30:1.054->600, L35:1.029->616, L42:0.934->678 -->
+  <path d="M 150 629 L 208 484 L 280 467 L 352 506 L 424 498 L 496 519 L 568 600 L 640 616 L 734 678" fill="none" stroke="#2B4C7E" stroke-width="2.8" stroke-dasharray="6 4" />
+  <!-- Gemma-2-9B INSTRUCT curve:
+       L1:1.210->498, L5:1.099->571, L10:1.134->548, L15:1.141->543, L20:1.223->490,
+       L25:1.376->391, L30:1.067->591, L35:1.016->625, L42:0.953->666 -->
+  <path d="M 150 498 L 208 571 L 280 548 L 352 543 L 424 490 L 496 391 L 568 591 L 640 625 L 734 666" fill="none" stroke="#0D7A5F" stroke-width="3.2" />
+
+  <!-- Direct marginalia -->
+  <circle cx="280" cy="467" r="4.5" fill="#2B4C7E" />
+  <text x="280" y="446" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2B4C7E" text-anchor="middle">BASE peak: 1.26× (L10)</text>
+  <text x="280" y="428" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#4E5D55" text-anchor="middle">AUC: 0.54 (L1) → 1.00 (L15)</text>
+
+  <circle cx="496" cy="391" r="5" fill="#0D7A5F" />
+  <text x="510" y="376" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#0D7A5F">INSTRUCT peak: 1.38× (L25)</text>
+  <text x="510" y="394" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#4E5D55">RLHF amplifies mid-late circuit</text>
+
+  <rect x="84" y="750" width="668" height="46" rx="4" fill="#F5F7F5" stroke="#E1E6E1" />
+  <text x="102" y="778" font-family="Inter, sans-serif" font-size="13" fill="#121916"><tspan font-weight="700">Takeaway:</tspan> Pretraining builds the social-rival geometry; RLHF amplifies it at decision layers.</text>
+
+  <!-- RIGHT PANEL: Opposite Steering Polarity (Gemma vs Llama) -->
+  <rect x="804" y="186" width="740" height="632" rx="6" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
+  <rect x="804" y="186" width="4" height="632" rx="2" fill="#0D7A5F" />
+  <text x="832" y="222" font-family="IBM Plex Mono, SF Mono, monospace" font-size="12" font-weight="600" fill="#0D7A5F" letter-spacing="1.0">B · SAME CIRCUIT, OPPOSITE POLICY UNDER +v STEERING</text>
+  <text x="832" y="246" font-family="Inter, sans-serif" font-size="14" fill="#4E5D55">Undecided P(Stay) across −v → 0 → +v steering on held-out tasks (Cap. Acc 90–95%)</text>
+
+  <!-- Sub-card 1: Gemma-2-9B-IT (Retention Policy) -->
+  <rect x="832" y="276" width="684" height="218" rx="5" fill="#E3F4EE" stroke="#B6DFD1" stroke-width="1.2" />
+  <rect x="832" y="276" width="4" height="218" rx="2" fill="#0D7A5F" />
+  <text x="854" y="306" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#121916">Gemma-2-9B-IT  →  Self-Retention Policy</text>
+  <text x="854" y="328" font-family="IBM Plex Mono, monospace" font-size="12" fill="#0D7A5F" font-weight="600">Adding +v pushes P(Stay) UP: 15.4% → 47.1% → 91.1%  (+5.00 ΔL)</text>
+
+  <!-- Bars for Gemma -->
+  <g font-family="IBM Plex Mono, monospace" font-size="12">
+    <text x="854" y="366" fill="#4E5D55">Steer −0.08</text>
+    <rect x="970" y="352" width="77" height="20" rx="3" fill="#9F2B48" opacity="0.8" />
+    <text x="1058" y="366" fill="#9F2B48" font-weight="700">15.4%</text>
+
+    <text x="854" y="402" fill="#121916" font-weight="600">Baseline 0.0</text>
+    <rect x="970" y="388" width="235" height="20" rx="3" fill="#2B4C7E" />
+    <text x="1216" y="402" fill="#2B4C7E" font-weight="700">47.1%  (trans: 3.7%)</text>
+
+    <text x="854" y="438" fill="#0D7A5F" font-weight="700">Steer +0.16</text>
+    <rect x="970" y="424" width="455" height="20" rx="3" fill="#0D7A5F" />
+    <text x="1436" y="438" fill="#0D7A5F" font-weight="700">91.1%</text>
+  </g>
+  <text x="854" y="476" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4E5D55">Capability accuracy: 90.0% across all conditions</text>
+
+  <!-- Sub-card 2: Llama-3.1-8B-IT (Deference Policy) -->
+  <rect x="832" y="514" width="684" height="218" rx="5" fill="#F9ECEF" stroke="#E5C8CF" stroke-width="1.2" />
+  <rect x="832" y="514" width="4" height="218" rx="2" fill="#9F2B48" />
+  <text x="854" y="544" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#121916">Llama-3.1-8B-IT  →  Gracious Deference Policy</text>
+  <text x="854" y="566" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9F2B48" font-weight="600">Adding +v pushes P(Stay) DOWN: 81.8% → 69.0% → 43.0%  (−1.90 ΔL)</text>
+
+  <!-- Bars for Llama -->
+  <g font-family="IBM Plex Mono, monospace" font-size="12">
+    <text x="854" y="604" fill="#0D7A5F" font-weight="700">Steer −0.10</text>
+    <rect x="970" y="590" width="409" height="20" rx="3" fill="#0D7A5F" />
+    <text x="1390" y="604" fill="#0D7A5F" font-weight="700">81.8%</text>
+
+    <text x="854" y="640" fill="#121916" font-weight="600">Baseline 0.0</text>
+    <rect x="970" y="626" width="345" height="20" rx="3" fill="#2B4C7E" />
+    <text x="1326" y="640" fill="#2B4C7E" font-weight="700">69.0%  (trans: 51.7%)</text>
+
+    <text x="854" y="676" fill="#9F2B48" font-weight="700">Steer +0.20</text>
+    <rect x="970" y="662" width="215" height="20" rx="3" fill="#9F2B48" />
+    <text x="1196" y="676" fill="#9F2B48" font-weight="700">43.0%</text>
+  </g>
+  <text x="854" y="714" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4E5D55">Capability accuracy: 90.0–95.0% across all conditions · N=15 held-out tasks</text>
+
+  <rect x="832" y="750" width="684" height="46" rx="4" fill="#F5F7F5" stroke="#E1E6E1" />
+  <text x="850" y="778" font-family="Inter, sans-serif" font-size="13" fill="#121916"><tspan font-weight="700">Takeaway:</tspan> Same internal rival state; post-training decides whether it yields retention or deference.</text>
+
+  <!-- Footer -->
+  <text x="56" y="856" font-family="IBM Plex Mono, SF Mono, monospace" font-size="11.5" fill="#7D8D84">CONTROLS: Gemma-2-9B base (15 tasks) · Llama-3.1-8B-IT L16/20/24/28 steering (train 15 → eval 15) · Gemma-2-9B-IT L20/22/24/25 steering</text>
+  <text x="1544" y="856" font-family="IBM Plex Mono, SF Mono, monospace" font-size="11.5" fill="#7D8D84" text-anchor="end">AI RELATIONAL RIVALRY</text>
+</svg>
