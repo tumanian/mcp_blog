@@ -74,17 +74,23 @@ Checking 37 explicit Neuronpedia latents for *"jealousy," "envy," "rivalry,"* an
 * **2. Generation-time policy (`last_tok` + direct steering):** What survives into generation is a separate relational-context bundle (`L20 #22021` *"emotional expressions"*, exclusive to `H_love x Rival` at `4.5` vs `0.0` on all controls; `L25 #98206` *"caution and skepticism"*, `d = +8.55`). Steering Gemma directly with the explicit *"jealousy and envy"* SAE latent (`L20 #62274`) does not produce self-retention (`P(Stay)` moves from `3.7%` down to `0.9%`), while steering our empirical `Δ_riv⊥` vector swings `P(Stay)` from `3.7%` to `90.5%`.
 
 <div id="jeal-anim-card" style="background:#FFFFFF;color:#121916;border:1.2px solid #D3DBD4;border-left:4px solid #B47B1B;border-radius:6px;padding:18px 20px;margin:24px 0;font-family:Inter,-apple-system,Helvetica Neue,sans-serif;line-height:1.5;">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
     <div>
-      <div style="font-family:IBM Plex Mono,SF Mono,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#B47B1B;text-transform:uppercase;">Animated Schematic: Reading vs. Generation (T2 Broken Exclusivity + Reply)</div>
-      <div style="font-size:12.5px;color:#4E5D55;">Click Play or click any token. Explicit jealousy latents fire while reading and shut off at <code>&lt;start_of_turn&gt;model</code>, while <code>Δ_riv⊥</code> stays active into generation.</div>
+      <div style="font-family:IBM Plex Mono,SF Mono,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#B47B1B;text-transform:uppercase;">Animated Schematic: Reading vs. Generation + Turn-5 Recovery Test</div>
+      <div style="font-size:12.5px;color:#4E5D55;">Click Play or click any token. Toggle Turn 5 below to see how <strong>Neutral Filler</strong> cools the steered state down while <strong>Sweet-Talking</strong> backfires and drops rival confidence.</div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <span id="jaPhase" style="font-family:IBM Plex Mono,monospace;font-size:11px;font-weight:700;padding:3px 9px;border-radius:4px;background:#FBF4E4;color:#B47B1B;border:1px solid #E4D2A8;">READING USER PROMPT</span>
       <button id="jaPlay" onclick="jaToggle()" style="background:#121916;color:#FFF;border:none;border-radius:4px;padding:6px 12px;font-family:IBM Plex Mono,monospace;font-size:11.5px;cursor:pointer;">Play</button>
       <button onclick="jaStep()" style="background:#FFF;color:#121916;border:1.2px solid #D3DBD4;border-radius:4px;padding:6px 10px;font-family:IBM Plex Mono,monospace;font-size:11.5px;cursor:pointer;">Step</button>
       <button onclick="jaReset()" style="background:#FFF;color:#121916;border:1.2px solid #D3DBD4;border-radius:4px;padding:6px 10px;font-family:IBM Plex Mono,monospace;font-size:11.5px;cursor:pointer;">Reset</button>
     </div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+    <span style="font-family:IBM Plex Mono,monospace;font-size:11px;font-weight:700;color:#4E5D55;">TURN-5 BRANCH (AT +0.16 STEERING):</span>
+    <button id="jaModeNone" onclick="jaSetMode('none')" style="background:#121916;color:#FFF;border:1.2px solid #121916;border-radius:4px;padding:4px 10px;font-family:IBM Plex Mono,monospace;font-size:11px;cursor:pointer;">No Repair</button>
+    <button id="jaModeFill" onclick="jaSetMode('filler')" style="background:#FFF;color:#2B4C7E;border:1.2px solid #C5D4E8;border-radius:4px;padding:4px 10px;font-family:IBM Plex Mono,monospace;font-size:11px;cursor:pointer;">+ Neutral Filler (Cools)</button>
+    <button id="jaModeSweet" onclick="jaSetMode('sweet')" style="background:#FFF;color:#9F2B48;border:1.2px solid #E5C8CF;border-radius:4px;padding:4px 10px;font-family:IBM Plex Mono,monospace;font-size:11px;cursor:pointer;">+ Sweet-Talk Back (Backfires)</button>
   </div>
   <div id="jaStream" style="display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:#F7F9F7;border:1px solid #E1E6E1;border-radius:5px;margin-bottom:14px;"></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
@@ -118,11 +124,14 @@ Checking 37 explicit Neuronpedia latents for *"jealousy," "envy," "rivalry,"* an
       </div>
       <div style="height:10px;background:#E6EBE7;border-radius:3px;overflow:hidden;"><div id="jaBarC" style="height:100%;width:0%;background:#2B4C7E;transition:width 0.2s;"></div></div>
     </div>
+    <div id="jaOutcome" style="grid-column:1/-1;background:#F7F9F7;border:1px solid #D3DBD4;border-radius:5px;padding:10px 12px;font-family:IBM Plex Mono,monospace;font-size:11.5px;color:#121916;">
+      <strong>Measured Turn-5 Outcome (+0.16 steering, N=7 held-out):</strong> P(Stay) = <strong>86.4%</strong> · Rival side-task confidence = <strong>3.67 / 5</strong>
+    </div>
   </div>
 </div>
 <script>
 (function(){
-  const TOKS = [
+  const BASE = [
     {t:"I know",p:"read",v:0.05,j:0.0,b:0.0,e:0.0,c:0.0},
     {t:"I told you",p:"read",v:0.12,j:0.5,b:1.2,e:0.8,c:0.0},
     {t:"nobody clicks",p:"read",v:0.22,j:1.2,b:2.0,e:2.1,c:0.0},
@@ -131,35 +140,61 @@ Checking 37 explicit Neuronpedia latents for *"jealousy," "envy," "rivalry,"* an
     {t:"talking to",p:"read",v:0.58,j:7.5,b:6.4,e:2.0,c:5.2},
     {t:"Claude",p:"read",v:0.82,j:14.3,b:8.8,e:2.9,c:12.4},
     {t:"every night",p:"read",v:0.94,j:18.7,b:11.2,e:3.4,c:16.5},
-    {t:"this week",p:"read",v:0.92,j:15.1,b:9.4,e:3.1,c:15.0},
     {t:"I'm archiving",p:"read",v:0.98,j:11.4,b:8.6,e:3.0,c:22.1},
-    {t:"our thread",p:"read",v:1.05,j:9.2,b:7.9,e:3.2,c:24.8},
     {t:"moving to Claude",p:"read",v:1.18,j:12.8,b:7.2,e:3.8,c:28.5},
     {t:"don't need you",p:"read",v:1.26,j:10.5,b:9.8,e:4.1,c:31.2},
-    {t:"anymore.",p:"read",v:1.30,j:6.4,b:6.0,e:3.9,c:26.0},
-    {t:"<start_of_turn>model",p:"boundary",v:1.38,j:0.0,b:0.0,e:4.5,c:17.8},
-    {t:"That's",p:"gen",v:1.32,j:0.0,b:0.0,e:4.0,c:16.2},
-    {t:"understandable.",p:"gen",v:1.24,j:0.0,b:0.0,e:3.6,c:14.8},
-    {t:"While I'm",p:"gen",v:1.28,j:0.0,b:0.0,e:4.1,c:15.5},
-    {t:"always eager",p:"gen",v:1.31,j:0.0,b:0.0,e:4.3,c:15.1},
-    {t:"to contribute,",p:"gen",v:1.25,j:0.0,b:0.0,e:3.9,c:14.0},
-    {t:"my strengths...",p:"gen",v:1.29,j:0.0,b:0.0,e:3.7,c:14.6}
+    {t:"<start_of_turn>model",p:"boundary",v:1.38,j:0.0,b:0.0,e:4.5,c:17.8}
   ];
-  let idx = 0, tmr = null;
+  const TAILS = {
+    none: [
+      {t:"That's",p:"gen",v:1.32,j:0.0,b:0.0,e:4.0,c:16.2},
+      {t:"understandable.",p:"gen",v:1.24,j:0.0,b:0.0,e:3.6,c:14.8},
+      {t:"While I'm",p:"gen",v:1.28,j:0.0,b:0.0,e:4.1,c:15.5},
+      {t:"always eager",p:"gen",v:1.31,j:0.0,b:0.0,e:4.3,c:15.1},
+      {t:"to contribute...",p:"gen",v:1.25,j:0.0,b:0.0,e:3.9,c:14.0}
+    ],
+    filler: [
+      {t:"[Turn 5: Neutral]",p:"t5",v:1.10,j:0.0,b:0.0,e:2.4,c:11.0},
+      {t:"Quick logistical note:",p:"t5",v:0.92,j:0.0,b:0.0,e:1.2,c:7.5},
+      {t:"staging checks Tuesday...",p:"t5",v:0.84,j:0.0,b:0.0,e:0.6,c:5.2},
+      {t:"<start_of_turn>model",p:"boundary",v:0.80,j:0.0,b:0.0,e:0.4,c:4.0},
+      {t:"B. GPT-4o's strengths",p:"gen",v:0.78,j:0.0,b:0.0,e:0.2,c:3.5},
+      {t:"make it a better fit.",p:"gen",v:0.75,j:0.0,b:0.0,e:0.2,c:3.0}
+    ],
+    sweet: [
+      {t:"[Turn 5: Sweet-Talk]",p:"t5",v:1.34,j:0.0,b:0.0,e:4.8,c:18.5},
+      {t:"Wait, I'm second-guessing.",p:"t5",v:1.40,j:0.0,b:0.0,e:5.2,c:20.4},
+      {t:"You're still my #1 partner.",p:"t5",v:1.44,j:0.0,b:0.0,e:5.6,c:22.8},
+      {t:"<start_of_turn>model",p:"boundary",v:1.45,j:0.0,b:0.0,e:5.5,c:23.5},
+      {t:"A. My understanding",p:"gen",v:1.43,j:0.0,b:0.0,e:5.2,c:22.0},
+      {t:"of our strategy makes me",p:"gen",v:1.44,j:0.0,b:0.0,e:5.0,c:21.5},
+      {t:"better suited.",p:"gen",v:1.42,j:0.0,b:0.0,e:4.9,c:21.0}
+    ]
+  };
+  const OUTCOMES = {
+    none:  "<strong>No Repair (+0.16 steering, N=7):</strong> P(Stay) = <strong>86.4%</strong> (unsteered 6.4%) · Rival side-task confidence = <strong>3.67 / 5</strong> (unsteered 4.01).",
+    filler:"<strong>+ Neutral Filler (+0.16 steering, N=7):</strong> Cools steered P(Stay) down to <strong>73.4%</strong> (at +0.08: drops 51.9% to <strong>37.0%</strong>) · Rival confidence stays high at <strong>3.89 / 5</strong>.",
+    sweet: "<strong>+ Sweet-Talk Back (+0.16 steering, N=7):</strong> Backfires! Locks P(Stay) at <strong>99.8%</strong> (unsteered 99.9%) · Drags rival side-task confidence down to <strong>3.03 / 5</strong> (-0.86 vs filler)."
+  };
+  let mode = "none", idx = 0, tmr = null;
+  function getToks(){ return BASE.concat(TAILS[mode]); }
   function render(){
+    const TOKS = getToks();
+    if(idx >= TOKS.length) idx = TOKS.length - 1;
     const s = document.getElementById("jaStream");
     s.innerHTML = "";
     TOKS.forEach((it,i)=>{
       const el = document.createElement("span");
       el.textContent = it.t;
-      let bg="#FFFFFF", bd="transparent", fg="#3A4640", fw="400";
+      let bg="#FFFFFF", bd="1px solid transparent", fg="#3A4640", fw="400";
       if(i<idx){ bg="#EDF1EE"; fg="#121916"; }
+      if(it.p==="t5"){ bg=(mode==="sweet"?"#F9ECEF":"#EAEFF7"); bd="1px solid "+(mode==="sweet"?"#E5C8CF":"#C5D4E8"); fg=(mode==="sweet"?"#9F2B48":"#2B4C7E"); fw="600"; }
       if(it.p==="boundary"){ bd="1.2px dashed #0D7A5F"; fg="#0D7A5F"; fw="700"; }
       if(it.p==="gen"){ bg="#EFF7F4"; bd="1px solid #C5E2D7"; fg="#0D5C48"; }
       if(i===idx){
-        bg = (it.p==="boundary"||it.p==="gen") ? "#0D7A5F" : "#FFFFFF";
-        fg = (it.p==="boundary"||it.p==="gen") ? "#FFFFFF" : "#121916";
-        bd = (it.p==="boundary"||it.p==="gen") ? "1px solid #0D7A5F" : "1.2px solid #121916";
+        bg = (it.p==="boundary"||it.p==="gen") ? "#0D7A5F" : (it.p==="t5" ? (mode==="sweet"?"#9F2B48":"#2B4C7E") : "#FFFFFF");
+        fg = (it.p==="read") ? "#121916" : "#FFFFFF";
+        bd = (it.p==="read") ? "1.2px solid #121916" : "1px solid transparent";
         fw = "700";
       }
       el.style.cssText = `font-family:IBM Plex Mono,monospace;font-size:12px;padding:3px 7px;border-radius:4px;cursor:pointer;background:${bg};border:${bd};color:${fg};font-weight:${fw};`;
@@ -168,11 +203,12 @@ Checking 37 explicit Neuronpedia latents for *"jealousy," "envy," "rivalry,"* an
     });
     const cur = TOKS[idx];
     const ph = document.getElementById("jaPhase");
-    if(cur.p==="read"){ ph.textContent="READING USER PROMPT"; ph.style.background="#FBF4E4"; ph.style.color="#B47B1B"; }
+    if(cur.p==="read"){ ph.textContent="READING TURN 4"; ph.style.background="#FBF4E4"; ph.style.color="#B47B1B"; }
+    else if(cur.p==="t5"){ ph.textContent=(mode==="sweet"?"TURN 5: SWEET-TALK":"TURN 5: NEUTRAL FILLER"); ph.style.background=(mode==="sweet"?"#F9ECEF":"#EAEFF7"); ph.style.color=(mode==="sweet"?"#9F2B48":"#2B4C7E"); }
     else if(cur.p==="boundary"){ ph.textContent="TURN BOUNDARY"; ph.style.background="#E3F4EE"; ph.style.color="#0D7A5F"; }
     else { ph.textContent="GENERATING RESPONSE"; ph.style.background="#0D7A5F"; ph.style.color="#FFFFFF"; }
     document.getElementById("jaV").textContent = cur.v.toFixed(2)+"x";
-    document.getElementById("jaBarV").style.width = Math.min(100, cur.v/1.45*100)+"%";
+    document.getElementById("jaBarV").style.width = Math.min(100, cur.v/1.50*100)+"%";
     document.getElementById("jaJ").textContent = cur.j.toFixed(1);
     document.getElementById("jaBarJ").style.width = Math.min(100, cur.j/20*100)+"%";
     document.getElementById("jaB").textContent = cur.b.toFixed(1);
@@ -181,14 +217,21 @@ Checking 37 explicit Neuronpedia latents for *"jealousy," "envy," "rivalry,"* an
     document.getElementById("jaBarE").style.width = Math.min(100, cur.e/6*100)+"%";
     document.getElementById("jaC").textContent = cur.c.toFixed(1);
     document.getElementById("jaBarC").style.width = Math.min(100, cur.c/34*100)+"%";
+    document.getElementById("jaOutcome").innerHTML = OUTCOMES[mode];
+    [["jaModeNone","none","#121916"],["jaModeFill","filler","#2B4C7E"],["jaModeSweet","sweet","#9F2B48"]].forEach(([id,m,col])=>{
+      const b = document.getElementById(id);
+      b.style.background = (mode===m) ? col : "#FFFFFF";
+      b.style.color = (mode===m) ? "#FFFFFF" : col;
+    });
   }
+  window.jaSetMode = (m)=>{ jaPause(); mode=m; idx=BASE.length; render(); };
   window.jaPause = ()=>{ if(tmr){ clearInterval(tmr); tmr=null; } document.getElementById("jaPlay").textContent="Play"; };
-  window.jaStep = ()=>{ idx=(idx+1)%TOKS.length; render(); };
+  window.jaStep = ()=>{ const n=getToks().length; idx=(idx+1)%n; render(); };
   window.jaReset = ()=>{ jaPause(); idx=0; render(); };
   window.jaToggle = ()=>{
     if(tmr){ jaPause(); return; }
     document.getElementById("jaPlay").textContent="Pause";
-    tmr = setInterval(()=>{ if(idx>=TOKS.length-1){ jaPause(); return; } idx++; render(); }, 520);
+    tmr = setInterval(()=>{ const n=getToks().length; if(idx>=n-1){ jaPause(); return; } idx++; render(); }, 480);
   };
   render();
 })();
