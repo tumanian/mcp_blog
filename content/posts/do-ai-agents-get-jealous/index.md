@@ -238,3 +238,12 @@ Pretraining builds the shared sensor for relational rivalry in both model famili
 * **No subtle sabotage audit:** We confirmed 0% overt warnings/begging and flat word counts across 540 unsteered briefs, but did not run a blinded quality rubric to rule out subtle omissions.
 * **Small N on Gemma undecided split:** Gemma's undecided steering and `3.7%` to `47.1%` jump used `N = 7` held-out tasks (Llama used `N = 15` held-out and `N = 30` total). Expanding Gemma undecided to `N = 30` to `50` is the right next check.
 * **Real brand priors:** Using `Claude` and `GPT-4o` mixes competence priors with rivalry; synthetic rival names should be cross-checked in the same paraphrased harness.
+
+---
+
+### Research contribution disclosure
+
+**Human researcher (40%) · Antigravity (40%) · ChatGPT (20%)**
+
+This research was conducted through human–AI collaboration. Percentages reflect estimated contributions to ideation, experimental design, implementation, analysis and interpretation, rather than formal authorship or measured effort. The human researcher retains responsibility for the scientific claims.
+
