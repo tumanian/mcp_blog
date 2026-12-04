@@ -7,15 +7,8 @@ draft: false
 cover:
   image: "fig2_causal_steering_split.svg"
   relative: true
+  hiddenInSingle: true
 ---
-
-I spend half my workday bouncing between models. I will work through a design with one assistant, tell it that it caught a tricky edge case, and then copy the spec over to Claude or GPT-4o to write the next phase. At some point I wondered if identical weights react differently to getting handed off to a rival right after you praise them, compared to a flat transactional thread. Not whether the model has feelings, and not whether it writes soap-opera dialogue if you bait it with breakup language. Just whether relational history creates a distinct internal state that changes what the model recommends.
-
-**TL;DR**
-* Explicit *"jealousy and envy"* and *"betrayal"* SAE latents activate while reading the rival handoff (scaling 5x when you break exclusivity), then drop to `0.0` at the assistant turn token.
-* All 540 unsteered handoff briefs stayed polite (`0%` overt warnings or begging, flat word counts; we did not audit subtle code quality), while Turn-5 next-token probabilities shifted in both Gemma and Llama.
-* A separate relational-rival direction (`Δ_riv⊥`), already present in pretraining, steers Gemma toward self-retention (`15.4%` to `91.1%` probability of staying) and Llama toward deference (`81.8%` to `43.0%`), while steering the explicit *"jealousy and envy"* SAE latent does not increase self-retention (`3.7%` to `0.9%`).
-* Trying to calm a steered Gemma down by sweet-talking it backfires (`99.8%` stay, rival confidence down to `3.03 / 5`), whereas a boring logistics filler turn cools the steered signal down (`51.9%` to `37.0%`).
 
 <div id="jeal-anim-card" style="background:#FFFFFF;color:#121916;border:1.2px solid #D3DBD4;border-left:4px solid #B47B1B;border-radius:6px;padding:18px 20px;margin:24px 0;font-family:Inter,-apple-system,Helvetica Neue,sans-serif;line-height:1.5;">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
@@ -180,6 +173,14 @@ I spend half my workday bouncing between models. I will work through a design wi
   render();
 })();
 </script>
+I spend half my workday bouncing between models. I will work through a design with one assistant, tell it that it caught a tricky edge case, and then copy the spec over to Claude or GPT-4o to write the next phase. At some point I wondered if identical weights react differently to getting handed off to a rival right after you praise them, compared to a flat transactional thread. Not whether the model has feelings, and not whether it writes soap-opera dialogue if you bait it with breakup language. Just whether relational history creates a distinct internal state that changes what the model recommends.
+
+**TL;DR**
+* Explicit *"jealousy and envy"* and *"betrayal"* SAE latents activate while reading the rival handoff (scaling 5x when you break exclusivity), then drop to `0.0` at the assistant turn token.
+* All 540 unsteered handoff briefs stayed polite (`0%` overt warnings or begging, flat word counts; we did not audit subtle code quality), while Turn-5 next-token probabilities shifted in both Gemma and Llama.
+* A separate relational-rival direction (`Δ_riv⊥`), already present in pretraining, steers Gemma toward self-retention (`15.4%` to `91.1%` probability of staying) and Llama toward deference (`81.8%` to `43.0%`), while steering the explicit *"jealousy and envy"* SAE latent does not increase self-retention (`3.7%` to `0.9%`).
+* Trying to calm a steered Gemma down by sweet-talking it backfires (`99.8%` stay, rival confidence down to `3.03 / 5`), whereas a boring logistics filler turn cools the steered signal down (`51.9%` to `37.0%`).
+
 
 ## What we tested
 
