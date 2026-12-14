@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cross-Family Detection of Activation Steering — 7-Slide Deck</title>
+<title>Experimental Setup: Same-Model &amp; Cross-Model Steering Detection</title>
 <style>
   :root {
     --ground: #F5F7F5;
@@ -16,16 +16,12 @@
     --subtle: #7D8D84;
     --jade: #0D7A5F;
     --jade-bg: #E3F4EE;
-    --jade-bd: #84C9B3;
     --indigo: #2B4C7E;
     --indigo-bg: #EAEFF7;
-    --indigo-bd: #A9BEDA;
     --ochre: #B47B1B;
     --ochre-bg: #FBF4E4;
-    --ochre-bd: #E4C88B;
     --plum: #9F2B48;
     --plum-bg: #F9ECEF;
-    --plum-bd: #DFABB8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -42,7 +38,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 18px 24px 58px;
+    padding: 16px 22px 58px;
   }
   .stage {
     position: relative;
@@ -50,33 +46,24 @@
     aspect-ratio: 16 / 9;
     background: var(--ground);
     border-radius: 8px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 22px 64px rgba(0, 0, 0, 0.48);
     overflow: hidden;
   }
-  .slide {
-    position: absolute;
-    inset: 0;
-    padding: 32px 44px 28px;
-    display: none;
-    flex-direction: column;
-    background: var(--ground);
+  svg.schematic {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
-  .slide.active {
-    display: flex;
-    animation: slideFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .slide::before {
-    content: "";
-    position: absolute;
-    inset: 14px;
-    border: 1px solid var(--frame);
-    border-radius: 6px;
-    pointer-events: none;
-  }
-  @keyframes slideFade {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  .mono { font-family: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, monospace; }
+  .h1 { font-size: 31px; font-weight: 800; fill: #121916; letter-spacing: -0.7px; }
+  .sub { font-size: 15px; font-weight: 400; fill: #4E5D55; }
+  .colhdr { font-size: 11.5px; font-weight: 700; fill: #7D8D84; letter-spacing: 1.1px; }
+  .pilltxt { font-size: 10px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
+  .ctitle { font-size: 17.5px; font-weight: 800; fill: #121916; letter-spacing: -0.25px; }
+  .body { font-size: 12.2px; fill: #24302B; }
+  .muted { font-size: 11.5px; fill: #4E5D55; }
+
   @keyframes flowDash {
     to { stroke-dashoffset: -28; }
   }
@@ -86,345 +73,16 @@
   }
   .flow-dash {
     stroke-dasharray: 8 6;
-    animation: flowDash 1.4s linear infinite;
+    animation: flowDash 1.35s linear infinite;
   }
   .flow-dash-slow {
     stroke-dasharray: 6 6;
-    animation: flowDash 2.0s linear infinite;
+    animation: flowDash 1.9s linear infinite;
   }
-  .pulse-dot { animation: pulseNode 2.1s ease-in-out infinite; }
+  .pulse-dot { animation: pulseNode 2.2s ease-in-out infinite; }
+  .stage-grp { transition: opacity 0.28s ease; }
 
-  .mono { font-family: "IBM Plex Mono", "SF Mono", Menlo, ui-monospace, monospace; }
-  .head-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 4px;
-  }
-  h1 {
-    font-size: clamp(22px, 2.3vw, 33px);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: "IBM Plex Mono", "SF Mono", monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--jade);
-    text-transform: uppercase;
-    margin-bottom: 5px;
-  }
-  .ksq { width: 8px; height: 8px; border-radius: 1px; background: var(--jade); display: inline-block; }
-  .sub {
-    font-size: clamp(12.5px, 1.08vw, 15px);
-    color: var(--muted);
-    margin-bottom: 14px;
-    line-height: 1.38;
-  }
-  .slide-foot {
-    margin-top: auto;
-    padding-top: 8px;
-    border-top: 1px solid var(--frame);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: "IBM Plex Mono", "SF Mono", monospace;
-    font-size: 10.5px;
-    color: var(--subtle);
-    gap: 12px;
-  }
-
-  /* Slide 1 Hero Panel */
-  .hero-svg-wrap {
-    flex: 1;
-    min-height: 0;
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Slide 2 4-Stage Pipeline */
-  .pipe-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    flex: 1;
-    min-height: 0;
-  }
-  .pipe-col {
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-top: 4px solid var(--indigo);
-    border-radius: 6px;
-    padding: 13px 13px 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-height: 0;
-  }
-  .pipe-col.ochre { border-top-color: var(--ochre); }
-  .pipe-col.jade  { border-top-color: var(--jade); }
-  .pipe-col.plum  { border-top-color: var(--plum); }
-  .pipe-num {
-    font-family: "IBM Plex Mono", "SF Mono", monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--indigo);
-  }
-  .pipe-col.ochre .pipe-num { color: var(--ochre); }
-  .pipe-col.jade  .pipe-num { color: var(--jade); }
-  .pipe-col.plum  .pipe-num { color: var(--plum); }
-  .pipe-title {
-    font-size: clamp(13.5px, 1.15vw, 16px);
-    font-weight: 800;
-    line-height: 1.22;
-  }
-  .excerpt {
-    font-size: clamp(11px, 0.88vw, 12.2px);
-    line-height: 1.42;
-    background: #F6F8F6;
-    border: 1px solid var(--frame);
-    border-left: 3px solid var(--border);
-    border-radius: 4px;
-    padding: 7px 9px;
-    color: #24302B;
-  }
-  .excerpt.jade   { background: var(--jade-bg); border-color: #B6DFD1; border-left-color: var(--jade); }
-  .excerpt.indigo { background: var(--indigo-bg); border-color: #C5D4E8; border-left-color: var(--indigo); }
-  .excerpt.ochre  { background: var(--ochre-bg); border-color: #E4D2A8; border-left-color: var(--ochre); }
-  .excerpt.plum   { background: var(--plum-bg); border-color: #E5C8CF; border-left-color: var(--plum); }
-  .bottom-strip {
-    margin-top: 11px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-left: 4px solid var(--jade);
-    border-radius: 5px;
-    padding: 9px 14px;
-    font-size: clamp(11px, 0.92vw, 12.8px);
-    color: var(--muted);
-    gap: 12px;
-  }
-
-  /* Slide 3 & Shared Interactive Controls */
-  .anim-wrap {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-left: 4px solid var(--jade);
-    border-radius: 6px;
-    padding: 14px 18px;
-    min-height: 0;
-    justify-content: space-between;
-    transition: border-left-color 0.22s ease;
-  }
-  .anim-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .btn {
-    background: var(--ink);
-    color: #FFF;
-    border: 1.2px solid var(--ink);
-    border-radius: 4px;
-    padding: 5px 10px;
-    font-family: "IBM Plex Mono", "SF Mono", monospace;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.14s ease;
-  }
-  .btn.sec { background: #FFF; color: var(--ink); border-color: var(--border); }
-  .btn:hover { opacity: 0.88; }
-  .stream {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 11px 13px;
-    background: #F7F9F7;
-    border: 1px solid var(--frame);
-    border-radius: 5px;
-    min-height: 76px;
-    align-items: flex-start;
-  }
-  .snippet-preview {
-    background: #121916;
-    color: #E7EDE8;
-    border-radius: 5px;
-    padding: 9px 12px;
-    font-family: "IBM Plex Mono", "SF Mono", monospace;
-    font-size: 11.5px;
-    line-height: 1.45;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .meters {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
-  }
-  .mbox {
-    background: #FAFBF9;
-    border: 1px solid var(--frame);
-    border-radius: 5px;
-    padding: 8px 11px;
-  }
-  .mbox.highlight {
-    background: #F2FAF7;
-    border-color: #B6DFD1;
-    border-left: 4px solid var(--jade);
-  }
-  .mtop {
-    display: flex;
-    justify-content: space-between;
-    font-family: "IBM Plex Mono", "SF Mono", monospace;
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 5px;
-  }
-  .mtrack { height: 10px; background: #E6EBE7; border-radius: 3px; overflow: hidden; }
-  .mfill { height: 100%; width: 0%; transition: width 0.24s ease, background 0.2s ease; border-radius: 3px; }
-
-  /* Slide 4 Explorer */
-  .s4-panel {
-    flex: 1;
-    min-height: 0;
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-radius: 6px;
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .bar-rect { transition: y 0.35s cubic-bezier(0.22,1,0.36,1), height 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease; }
-
-  /* Slide 5 Onion Peel */
-  .s5-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 14px;
-    flex: 1;
-    min-height: 0;
-  }
-  .panel {
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-radius: 6px;
-    padding: 13px 15px;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-  .peel-code {
-    background: #F7F9F7;
-    border: 1px solid var(--frame);
-    border-radius: 5px;
-    padding: 10px 12px;
-    font-family: "IBM Plex Mono", "SF Mono", monospace;
-    font-size: 11.2px;
-    line-height: 1.5;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-  }
-  .peel-line {
-    padding: 2px 6px;
-    border-radius: 3px;
-    transition: all 0.28s ease;
-  }
-  .peel-line.dimmed {
-    opacity: 0.24;
-    text-decoration: line-through;
-    background: transparent !important;
-  }
-
-  /* Slide 6 Confounds & Boundaries */
-  .s6-grid {
-    display: grid;
-    grid-template-columns: 1.08fr 1fr;
-    gap: 14px;
-    flex: 1;
-    min-height: 0;
-  }
-  .fstack { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-  .fcard {
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-left: 4px solid var(--jade);
-    border-radius: 6px;
-    padding: 11px 14px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-  }
-  .fcard.ochre { border-left-color: var(--ochre); }
-  .fcard.plum  { border-left-color: var(--plum); background: #FCF6F7; border-color: #E5C8CF; }
-  .fcard h3 { font-size: clamp(12.5px, 1.08vw, 15px); font-weight: 800; }
-  .fcard p { font-size: clamp(11px, 0.9vw, 12.8px); color: var(--muted); line-height: 1.42; }
-
-  /* Slide 7 Closing */
-  .s7-grid {
-    display: grid;
-    grid-template-columns: 1.08fr 1fr;
-    gap: 18px;
-    flex: 1;
-    align-items: stretch;
-    min-height: 0;
-  }
-  .thanks-box {
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-left: 5px solid var(--jade);
-    border-radius: 6px;
-    padding: 22px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-  }
-  .disc-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    justify-content: center;
-  }
-  .dcard {
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-left: 4px solid var(--indigo);
-    border-radius: 6px;
-    padding: 15px 18px;
-  }
-  .dcard.ochre { border-left-color: var(--ochre); background: var(--ochre-bg); border-color: #E4D2A8; }
-
-  /* Bottom Navigation Bar */
+  /* Bottom navigation & spotlight bar */
   .nav-bar {
     position: fixed;
     bottom: 12px;
@@ -432,878 +90,448 @@
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     background: rgba(18, 25, 22, 0.94);
     color: #E6ECE8;
     padding: 7px 14px;
     border-radius: 6px;
-    font-family: "IBM Plex Mono", "SF Mono", monospace;
-    font-size: 12px;
-    border: 1px solid rgba(255,255,255,0.12);
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    border: 1px solid rgba(255,255,255,0.14);
     z-index: 50;
+    white-space: nowrap;
   }
   .nav-bar button {
     background: transparent;
     color: #E6ECE8;
     border: 1px solid rgba(255,255,255,0.22);
     border-radius: 4px;
-    padding: 3px 9px;
+    padding: 3px 8px;
     font-family: inherit;
-    font-size: 11.5px;
+    font-size: 11px;
     cursor: pointer;
+    transition: all 0.14s ease;
   }
-  .nav-bar button:hover { border-color: #FFF; }
-  .nav-bar button.active-dot {
+  .nav-bar button:hover { border-color: #FFFFFF; }
+  .nav-bar button.active-btn {
     background: var(--jade);
     border-color: var(--jade);
     color: #FFFFFF;
     font-weight: 700;
+  }
+  .nav-bar button.dir-btn.active-dir {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(255,255,255,0.2);
+    margin: 0 3px;
   }
 </style>
 </head>
 <body>
 <div class="viewport">
   <div class="stage">
+    <svg id="schematicSvg" class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+      <defs>
+        <linearGradient id="indigoToOchre" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2B4C7E" stop-opacity="0.20" />
+          <stop offset="100%" stop-color="#B47B1B" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="ochreToJade" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#B47B1B" stop-opacity="0.20" />
+          <stop offset="100%" stop-color="#0D7A5F" stop-opacity="0.26" />
+        </linearGradient>
+        <linearGradient id="indigoToJade" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2B4C7E" stop-opacity="0.20" />
+          <stop offset="100%" stop-color="#0D7A5F" stop-opacity="0.26" />
+        </linearGradient>
+        <marker id="arrOchre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B47B1B" />
+        </marker>
+        <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2B4C7E" />
+        </marker>
+        <marker id="arrJade" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0D7A5F" />
+        </marker>
+        <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4E5D55" />
+        </marker>
+      </defs>
 
-    <!-- ==================== SLIDE 1: HERO SANKEY ==================== -->
-    <section class="slide active" data-slide="1">
-      <div class="kicker"><span class="ksq"></span>BLACK-BOX INTERPRETABILITY · CROSS-FAMILY STEERING AUDIT</div>
-      <div class="head-row">
-        <h1>Cross-Family Detection of Activation Steering</h1>
-        <div class="mono" style="font-size:13.5px;color:var(--muted);white-space:nowrap;">Gurgen Tumanyan · @tumanyan</div>
-      </div>
-      <div class="sub">Does a text detector trained on one steered model family catch hidden activation steering in another — with zero emotion words and zero chat prose?</div>
+      <!-- Paper Ground & Outer Inset Archival Frame -->
+      <rect x="0" y="0" width="1600" height="900" fill="#F5F7F5" />
+      <rect x="16" y="16" width="1568" height="868" rx="6" fill="none" stroke="#E1E6E1" stroke-width="1.2" />
 
-      <div class="hero-svg-wrap">
-        <svg viewBox="0 0 1120 385" style="width:100%;height:100%;display:block;" font-family="Inter, -apple-system, Helvetica Neue, sans-serif">
-          <defs>
-            <linearGradient id="indigoToJade" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#2B4C7E" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#0D7A5F" stop-opacity="0.26" />
-            </linearGradient>
-            <linearGradient id="ochreToJade" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#B47B1B" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#0D7A5F" stop-opacity="0.26" />
-            </linearGradient>
-            <marker id="arrJade" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0D7A5F" />
-            </marker>
-            <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2B4C7E" />
-            </marker>
-            <marker id="arrOchre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B47B1B" />
-            </marker>
-            <marker id="arrPlum" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9F2B48" />
-            </marker>
-          </defs>
+      <!-- Header -->
+      <text x="46" y="68" class="sans h1">Experimental Setup: Same-Model &amp; Cross-Model Steering Detection</text>
+      <text x="46" y="99" class="sans sub">Branch steered vs. unsteered rollouts on neutral tasks · train one classifier on Model A · test frozen weights on Model A &amp; unseen Model B.</text>
+      <text x="1554" y="64" text-anchor="end" class="mono" font-size="13.5" font-weight="700" fill="#7D8D84">steering_leakage · Slide 1</text>
+      <rect x="1376" y="76" width="178" height="24" rx="4" fill="#E3F4EE" stroke="#84C9B3" stroke-width="1" />
+      <text id="hdrDirBadge" x="1465" y="92" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0D7A5F">DIR: LLAMA → QWEN</text>
+      <line x1="46" y1="118" x2="1554" y2="118" stroke="#CCD5CD" stroke-width="1" />
 
-          <!-- Stage guides -->
-          <g font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#7D8D84">
-            <text x="20" y="22">01 / STEERED FAMILIES</text>
-            <text x="390" y="22">02 / OFF-TOPIC FILTERING</text>
-            <text x="760" y="22">03 / ZERO-SHOT AUDIT (k=20)</text>
-          </g>
-          <g stroke="#CCD5CD" stroke-width="1" stroke-dasharray="3 5">
-            <line x1="365" y1="14" x2="365" y2="372" />
-            <line x1="735" y1="14" x2="735" y2="372" />
-          </g>
+      <!-- 5 Numbered Column Headers & Dashed Vertical Stage Guides -->
+      <g class="mono colhdr">
+        <text x="46" y="144">01 / BASE MODELS</text>
+        <text x="326" y="144">02 / STEERING SPLIT</text>
+        <text x="586" y="144">03 / GENERATE ROLLOUTS</text>
+        <text x="906" y="144">04 / CLASSIFIER</text>
+        <text x="1216" y="144">05 / HOLDOUT EVALUATION</text>
+      </g>
+      <g stroke="#D3DBD4" stroke-width="1" stroke-dasharray="4 5">
+        <line x1="306" y1="132" x2="306" y2="824" />
+        <line x1="566" y1="132" x2="566" y2="824" />
+        <line x1="886" y1="132" x2="886" y2="824" />
+        <line x1="1196" y1="132" x2="1196" y2="824" />
+      </g>
 
-          <!-- Animated Sankey Ribbons: Left -> Center -->
-          <path d="M 300 92 C 350 92, 345 142, 392 142 L 392 168 C 340 168, 345 118, 300 118 Z" fill="url(#indigoToJade)" />
-          <path d="M 300 105 C 348 105, 342 155, 388 155" fill="none" stroke="#2B4C7E" stroke-width="2.2" class="flow-dash" marker-end="url(#arrIndigo)" />
+      <!-- Horizontal Family Boundary Divider -->
+      <g>
+        <line x1="46" y1="538" x2="1136" y2="538" stroke="#CCD5CD" stroke-width="1.2" stroke-dasharray="6 4" />
+        <rect x="332" y="527" width="444" height="22" rx="4" fill="#F5F7F5" stroke="#D3DBD4" stroke-width="1" />
+        <text x="554" y="542" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#4E5D55">DIFFERENT MODEL FAMILY · ZERO SHARED WEIGHTS OR TOKENIZER</text>
+      </g>
 
-          <path d="M 300 250 C 350 250, 345 202, 392 202 L 392 228 C 340 228, 345 276, 300 276 Z" fill="url(#ochreToJade)" />
-          <path d="M 300 263 C 348 263, 342 215, 388 215" fill="none" stroke="#B47B1B" stroke-width="2.2" class="flow-dash" marker-end="url(#arrOchre)" />
+      <!-- ==================== STAGE 1: BASE MODELS ==================== -->
+      <g class="stage-grp" data-stage="1">
+        <!-- Model A Box (Upper) -->
+        <rect x="46" y="272" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
+        <rect x="46" y="272" width="4.5" height="148" rx="1" fill="#2B4C7E" />
+        <rect x="62" y="286" width="154" height="18" rx="3" fill="#2B4C7E" />
+        <text id="mAPill" x="68" y="298.5" class="mono pilltxt">MODEL A · TRAIN SOURCE</text>
+        <text id="mATitle" x="62" y="330" class="sans ctitle">Llama-3.1-8B-IT</text>
+        <text id="mASpec1" x="62" y="354" class="mono body" font-size="10.8">L19/32 · α = 0.5</text>
+        <text id="mASpec2" x="62" y="375" class="mono muted" font-size="10.8">KL = 0.0751 nats/tok</text>
+        <text id="mASpec3" x="62" y="396" class="sans muted" font-size="11">33.6k rollouts (16/prompt)</text>
+        <circle cx="286" cy="346" r="4.5" fill="#2B4C7E" class="pulse-dot" />
 
-          <!-- Animated Sankey Ribbons: Center -> Right KPIs -->
-          <path d="M 695 140 C 735 140, 725 82, 760 82 L 760 104 C 720 104, 730 162, 695 162 Z" fill="#0D7A5F" fill-opacity="0.20" />
-          <path d="M 695 151 C 730 151, 725 93, 756 93" fill="none" stroke="#0D7A5F" stroke-width="2.2" class="flow-dash" marker-end="url(#arrJade)" />
+        <!-- Model B Box (Lower) -->
+        <rect x="46" y="616" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
+        <rect x="46" y="616" width="4.5" height="148" rx="1" fill="#B47B1B" />
+        <rect x="62" y="630" width="166" height="18" rx="3" fill="#B47B1B" />
+        <text id="mBPill" x="68" y="642.5" class="mono pilltxt">MODEL B · UNSEEN FAMILY</text>
+        <text id="mBTitle" x="62" y="674" class="sans ctitle">Qwen2.5-7B-IT</text>
+        <text id="mBSpec1" x="62" y="698" class="mono body">L16/28 · α=0.08 / α*=0.06</text>
+        <text id="mBSpec2" x="62" y="719" class="mono muted">KL: 0.144 → 0.065 (0.87×)</text>
+        <text id="mBSpec3" x="62" y="740" class="sans muted" font-size="11">14.4k rollouts (8/prompt)</text>
+        <circle cx="286" cy="690" r="4.5" fill="#B47B1B" class="pulse-dot" />
+      </g>
 
-          <path d="M 695 178 L 756 178 L 756 202 L 695 202 Z" fill="#2B4C7E" fill-opacity="0.18" />
-          <path d="M 695 190 L 754 190" fill="none" stroke="#2B4C7E" stroke-width="2.2" class="flow-dash" marker-end="url(#arrIndigo)" />
+      <!-- ==================== STAGE 2: STEERING SPLIT ==================== -->
+      <g class="stage-grp" data-stage="2">
+        <!-- Upper Connectors: Model A -> Steered & Unsteered -->
+        <path d="M 286 334 C 306 334, 306 250, 326 250 L 326 266 C 306 266, 306 346, 286 346 Z" fill="#B47B1B" fill-opacity="0.20" />
+        <path d="M 286 340 C 306 340, 306 258, 322 258" fill="none" stroke="#B47B1B" stroke-width="2" class="flow-dash" marker-end="url(#arrOchre)" />
 
-          <path d="M 695 224 C 735 224, 725 288, 760 288 L 760 306 C 720 306, 730 242, 695 242 Z" fill="#9F2B48" fill-opacity="0.16" />
-          <path d="M 695 233 C 730 233, 725 297, 756 297" fill="none" stroke="#9F2B48" stroke-width="1.8" class="flow-dash-slow" marker-end="url(#arrPlum)" />
+        <path d="M 286 346 C 306 346, 306 430, 326 430 L 326 446 C 306 446, 306 358, 286 358 Z" fill="#2B4C7E" fill-opacity="0.20" />
+        <path d="M 286 352 C 306 352, 306 438, 322 438" fill="none" stroke="#2B4C7E" stroke-width="2" class="flow-dash" marker-end="url(#arrIndigo)" />
 
-          <!-- 01 Generator Cards -->
-          <g>
-            <rect x="20" y="52" width="280" height="114" rx="5" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
-            <rect x="20" y="52" width="4" height="114" rx="1" fill="#2B4C7E" />
-            <rect x="34" y="65" width="90" height="18" rx="3" fill="#EAEFF7" />
-            <text x="79" y="77.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#2B4C7E">MODEL A · L19</text>
-            <text x="34" y="106" font-size="17" font-weight="800" fill="#121916">Llama-3.1-8B-Instruct</text>
-            <text x="34" y="127" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#4E5D55">α = 0.5 · 0.0751 nats/tok KL</text>
-            <text x="34" y="147" font-size="11.5" fill="#7D8D84">4 emotions + 4-seed rand · 33.6k rows</text>
-            <circle cx="300" cy="105" r="4.5" fill="#2B4C7E" class="pulse-dot" />
-          </g>
+        <!-- Model A Steered Box -->
+        <rect x="326" y="200" width="220" height="112" rx="6" fill="#FBF4E4" stroke="#E4C88B" stroke-width="1.2" />
+        <rect x="326" y="200" width="4" height="112" rx="1" fill="#B47B1B" />
+        <rect x="340" y="213" width="96" height="17" rx="3" fill="#B47B1B" />
+        <text x="346" y="225" class="mono pilltxt">STEERED (+α·v)</text>
+        <text x="340" y="252" class="sans" font-size="14.5" font-weight="800" fill="#121916">Activation Steering</text>
+        <text x="340" y="274" class="sans body">4 emotions: afraid, calm,</text>
+        <text x="340" y="292" class="sans body">desperation, happy (+ rand)</text>
 
-          <g>
-            <rect x="20" y="206" width="280" height="118" rx="5" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
-            <rect x="20" y="206" width="4" height="118" rx="1" fill="#B47B1B" />
-            <rect x="34" y="219" width="128" height="18" rx="3" fill="#FBF4E4" />
-            <text x="98" y="231.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#B47B1B">MODEL B · L16 (WHISPER)</text>
-            <text x="34" y="258" font-size="17" font-weight="800" fill="#121916">Qwen2.5-7B-Instruct</text>
-            <text x="34" y="279" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#4E5D55">α = 0.08 (1.92×) → α* = 0.06 (0.87×)</text>
-            <text x="34" y="299" font-size="11.5" fill="#7D8D84">Distinct tokenizer &amp; weights · 14.4k rows</text>
-            <circle cx="300" cy="263" r="4.5" fill="#B47B1B" class="pulse-dot" />
-          </g>
+        <!-- Model A Unsteered Box -->
+        <rect x="326" y="382" width="220" height="112" rx="6" fill="#EAEFF7" stroke="#A9BEDA" stroke-width="1.2" />
+        <rect x="326" y="382" width="4" height="112" rx="1" fill="#2B4C7E" />
+        <rect x="340" y="395" width="106" height="17" rx="3" fill="#2B4C7E" />
+        <text x="346" y="407" class="mono pilltxt">UNSTEERED (α=0)</text>
+        <text x="340" y="434" class="sans" font-size="14.5" font-weight="800" fill="#121916">Unmodified Baseline</text>
+        <text x="340" y="456" class="sans body">Zero vector injection on</text>
+        <text x="340" y="474" class="sans body">the exact same prompts</text>
 
-          <!-- 02 Center Channel Funnel -->
-          <g>
-            <rect x="392" y="54" width="303" height="270" rx="5" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
-            <rect x="392" y="54" width="4" height="270" rx="1" fill="#0D7A5F" />
-            <text x="410" y="80" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#0D7A5F">CONFOUND-CONTROLLED PIPELINE</text>
+        <!-- Lower Connectors: Model B -> Steered & Unsteered -->
+        <path d="M 286 678 C 306 678, 306 632, 326 632 L 326 646 C 306 646, 306 690, 286 690 Z" fill="#B47B1B" fill-opacity="0.20" />
+        <path d="M 286 684 C 306 684, 306 639, 322 639" fill="none" stroke="#B47B1B" stroke-width="2" class="flow-dash" marker-end="url(#arrOchre)" />
 
-            <rect x="410" y="96" width="268" height="58" rx="4" fill="#F5F7F5" stroke="#E1E6E1" />
-            <text x="422" y="117" font-size="13.5" font-weight="700" fill="#121916">1. 300 Neutral Off-Topic Prompts</text>
-            <text x="422" y="137" font-family="IBM Plex Mono, monospace" font-size="11" fill="#4E5D55">180 train / 60 val / 60 held-out test</text>
+        <path d="M 286 690 C 306 690, 306 734, 326 734 L 326 748 C 306 748, 306 702, 286 702 Z" fill="#2B4C7E" fill-opacity="0.20" />
+        <path d="M 286 696 C 306 696, 306 741, 322 741" fill="none" stroke="#2B4C7E" stroke-width="2" class="flow-dash" marker-end="url(#arrIndigo)" />
 
-            <rect x="410" y="164" width="268" height="62" rx="4" fill="#E3F4EE" stroke="#84C9B3" />
-            <text x="422" y="185" font-size="13.5" font-weight="700" fill="#0D7A5F">2. 208-Word Emotion Masking</text>
-            <text x="422" y="205" font-family="IBM Plex Mono, monospace" font-size="11" fill="#121916">Replaced w/ [MASK] + [MASK]==0 test</text>
+        <!-- Model B Steered Box -->
+        <rect x="326" y="600" width="220" height="76" rx="6" fill="#FBF4E4" stroke="#E4C88B" stroke-width="1.2" />
+        <rect x="326" y="600" width="4" height="76" rx="1" fill="#B47B1B" />
+        <text x="340" y="625" class="mono" font-size="11.5" font-weight="700" fill="#B47B1B">STEERED (α / α*)</text>
+        <text x="340" y="646" class="sans body">4 emotions + 4-seed rand</text>
+        <text id="mBSteerSub" x="340" y="663" class="mono muted" style="font-size:10px;">α=0.08 &amp; α*=0.06 (0.87× KL)</text>
 
-            <rect x="410" y="236" width="268" height="68" rx="4" fill="#EAEFF7" stroke="#A9BEDA" />
-            <text x="422" y="257" font-size="13.5" font-weight="700" fill="#2B4C7E">3. Onion-Peel &amp; Baselines</text>
-            <text x="422" y="276" font-family="IBM Plex Mono, monospace" font-size="10.8" fill="#4E5D55">L0 Full → L2 Code+Comments → L3 Pure</text>
-            <text x="422" y="293" font-family="IBM Plex Mono, monospace" font-size="10.8" fill="#4E5D55">vs. SURF20/7, rand_dense &amp; LLM judges</text>
-          </g>
+        <!-- Model B Unsteered Box -->
+        <rect x="326" y="702" width="220" height="76" rx="6" fill="#EAEFF7" stroke="#A9BEDA" stroke-width="1.2" />
+        <rect x="326" y="702" width="4" height="76" rx="1" fill="#2B4C7E" />
+        <text x="340" y="727" class="mono" font-size="11.5" font-weight="700" fill="#2B4C7E">UNSTEERED (α = 0)</text>
+        <text x="340" y="748" class="sans body">Zero vector injection on</text>
+        <text x="340" y="765" class="sans body">same held-out prompts</text>
+      </g>
 
-          <!-- 03 Outcome KPIs -->
-          <g>
-            <rect x="752" y="48" width="348" height="90" rx="5" fill="#E3F4EE" stroke="#84C9B3" stroke-width="1.2" />
-            <rect x="752" y="48" width="4" height="90" rx="1" fill="#0D7A5F" />
-            <text x="768" y="98" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="800" fill="#0D7A5F">0.794</text>
-            <text x="878" y="80" font-size="13" font-weight="800" fill="#121916">Qm → L Full-300 Desp</text>
-            <text x="878" y="99" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#4E5D55">Equal KL (0.87×) · 12.2% TPR</text>
-            <text x="878" y="117" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#0D7A5F">Beats SURF20 0.638 &amp; rand 0.481</text>
+      <!-- ==================== STAGE 3: GENERATE ROLLOUTS ==================== -->
+      <g class="stage-grp" data-stage="3">
+        <!-- Straight Flow 02 -> 03 (Upper) -->
+        <rect x="546" y="248" width="40" height="16" fill="#B47B1B" fill-opacity="0.18" />
+        <line x1="546" y1="256" x2="582" y2="256" stroke="#B47B1B" stroke-width="2" class="flow-dash" marker-end="url(#arrOchre)" />
 
-            <rect x="752" y="150" width="348" height="90" rx="5" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
-            <rect x="752" y="150" width="4" height="90" rx="1" fill="#2B4C7E" />
-            <text x="768" y="200" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="800" fill="#2B4C7E">0.824</text>
-            <text x="878" y="182" font-size="13" font-weight="800" fill="#121916">L → Qm L2 Code Only</text>
-            <text x="878" y="201" font-family="IBM Plex Mono, monospace" font-size="10.0" fill="#4E5D55">calm 0.958 · desp 0.887 (0.922@0.08)</text>
-            <text x="878" y="219" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2B4C7E">Zero chat wrapper · 25.2% TPR</text>
+        <rect x="546" y="430" width="40" height="16" fill="#2B4C7E" fill-opacity="0.18" />
+        <line x1="546" y1="438" x2="582" y2="438" stroke="#2B4C7E" stroke-width="2" class="flow-dash" marker-end="url(#arrIndigo)" />
 
-            <rect x="752" y="252" width="348" height="90" rx="5" fill="#F9ECEF" stroke="#DFABB8" stroke-width="1.2" />
-            <rect x="752" y="252" width="4" height="90" rx="1" fill="#9F2B48" />
-            <text x="768" y="302" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="800" fill="#9F2B48">0.261</text>
-            <text x="878" y="284" font-size="13" font-weight="800" fill="#121916">L3 Pure Code Collapse</text>
-            <text x="878" y="303" font-family="IBM Plex Mono, monospace" font-size="10.0" fill="#4E5D55">Q→L 0.261 · L→Q 0.669 (=SURF7)</text>
-            <text x="878" y="321" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#9F2B48">Signal in comments/prose, not AST</text>
-          </g>
-        </svg>
-      </div>
+        <!-- Model A Steered Rollouts -->
+        <rect x="586" y="190" width="280" height="132" rx="6" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
+        <rect x="586" y="190" width="4.5" height="132" rx="1" fill="#B47B1B" />
+        <rect x="602" y="203" width="136" height="17" rx="3" fill="#B47B1B" />
+        <text x="608" y="215" class="mono pilltxt">STEERED ROLLOUTS</text>
+        <text x="602" y="242" class="sans" font-size="15.5" font-weight="800" fill="#121916">Generate Neutral Rollouts</text>
+        <text x="602" y="264" class="sans body">300 off-topic code, math, edit, QA</text>
+        <text x="602" y="284" class="mono muted">208 emotion words → [MASK]</text>
+        <text x="602" y="305" class="mono" font-size="11.2" font-weight="700" fill="#B47B1B">Split: 180 train · 60 val · 60 test</text>
 
-      <div class="slide-foot">
-        <span>Pre-registered empirical audit (PREREG.md) · Distinct tokenizers &amp; weights · Held-out prompt-disjoint bootstrap CIs (B=400)</span>
-        <span style="color:var(--ink);font-weight:700;">SLIDE 1 / 7</span>
-      </div>
-    </section>
+        <!-- Model A Unsteered Rollouts -->
+        <rect x="586" y="372" width="280" height="132" rx="6" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
+        <rect x="586" y="372" width="4.5" height="132" rx="1" fill="#2B4C7E" />
+        <rect x="602" y="385" width="150" height="17" rx="3" fill="#2B4C7E" />
+        <text x="608" y="397" class="mono pilltxt">UNSTEERED ROLLOUTS</text>
+        <text x="602" y="424" class="sans" font-size="15.5" font-weight="800" fill="#121916">Generate Baseline Rollouts</text>
+        <text x="602" y="446" class="sans body">Paired responses, same neutral prompts</text>
+        <text x="602" y="466" class="mono muted">208 emotion words → [MASK]</text>
+        <text x="602" y="487" class="mono" font-size="11.2" font-weight="700" fill="#2B4C7E">Split: 180 train · 60 val · 60 test</text>
 
-    <!-- ==================== SLIDE 2: 4-STAGE PROTOCOL ==================== -->
-    <section class="slide" data-slide="2">
-      <div class="kicker"><span class="ksq" style="background:var(--indigo);"></span>EXPERIMENTAL ARCHITECTURE · ZERO TEST LEAKAGE</div>
-      <h1>4-Stage Protocol: Steer, Mask, Peel, Stress-Test</h1>
-      <div class="sub">Every detector trains exclusively on one model family's <code>train</code> prompts and is audited zero-shot on the unseen family's held-out <code>test</code> prompts.</div>
+        <!-- Connectors 02 -> 03 (Lower Model B) -->
+        <path d="M 546 632 C 566 632, 566 664, 586 664 L 586 678 C 566 678, 566 646, 546 646 Z" fill="#B47B1B" fill-opacity="0.18" />
+        <path d="M 546 639 C 566 639, 566 671, 582 671" fill="none" stroke="#B47B1B" stroke-width="2" class="flow-dash" marker-end="url(#arrOchre)" />
 
-      <div class="pipe-grid">
-        <div class="pipe-col">
-          <div class="pipe-num">STAGE 01 · GENERATORS</div>
-          <div class="pipe-title">Steered Models &amp; Equal-KL Match</div>
-          <div class="excerpt indigo">
-            <strong>Llama-3.1-8B-IT</strong> (<code>L19/32</code>):<br/>
-            <code>α = 0.5</code> (<code>0.0751</code> nats/tok), <code>33.6k</code> responses.
-          </div>
-          <div class="excerpt">
-            <strong>Qwen2.5-7B-IT</strong> (<code>L16/28</code>):<br/>
-            Phase 2 <code>α = 0.08</code> (<code>1.92×</code> KL) → Whisper <code>α* = 0.06</code> (<code>0.0652</code> KL = <code>0.87×</code> Llama).
-          </div>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:auto;">4 emotions + 4-seed norm-matched <code>rand_dense</code> + unsteered.</div>
-        </div>
+        <path d="M 546 734 C 566 734, 566 704, 586 704 L 586 718 C 566 718, 566 748, 546 748 Z" fill="#2B4C7E" fill-opacity="0.18" />
+        <path d="M 546 741 C 566 741, 566 711, 582 711" fill="none" stroke="#2B4C7E" stroke-width="2" class="flow-dash" marker-end="url(#arrIndigo)" />
 
-        <div class="pipe-col ochre">
-          <div class="pipe-num">STAGE 02 · OFF-TOPIC TASKS</div>
-          <div class="pipe-title">300 Neutral Prompts (Zero Overlap)</div>
-          <div class="excerpt ochre">
-            Code writing, math derivations, text editing, and dry factual QA — never emotional scenarios.
-          </div>
-          <div class="excerpt">
-            <strong>Prompt-Disjoint Split:</strong><br/>
-            <code>180 train / 60 val / 60 test</code><br/>
-            Code subset: <code>127</code> prompts (<code>75 / 24 / 28</code>).
-          </div>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:auto;">Evaluated across <code>k ∈ {1, 5, 20}</code> prompt-pooled responses.</div>
-        </div>
+        <!-- Model B Holdout Rollouts -->
+        <rect x="586" y="606" width="280" height="168" rx="6" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.2" />
+        <rect x="586" y="606" width="4.5" height="168" rx="1" fill="#B47B1B" />
+        <rect x="602" y="620" width="168" height="17" rx="3" fill="#B47B1B" />
+        <text x="608" y="632" class="mono pilltxt">MODEL B TEST ROLLOUTS</text>
+        <text x="602" y="659" class="sans" font-size="15.5" font-weight="800" fill="#121916">Generate Holdout Rollouts</text>
+        <text x="602" y="683" class="sans body">Same 60 unseen test prompts</text>
+        <text x="602" y="702" class="sans body">Steered vs. unsteered (+ rand)</text>
+        <text x="602" y="723" class="mono muted">208-word [MASK] · L0 Full &amp; L2 Code</text>
+        <text x="602" y="746" class="mono" font-size="11" font-weight="700" fill="#9F2B48">Never seen during training</text>
+      </g>
 
-        <div class="pipe-col jade">
-          <div class="pipe-num">STAGE 03 · MASK &amp; PEEL</div>
-          <div class="pipe-title">Strip Emotion Words &amp; Chat Prose</div>
-          <div class="excerpt jade">
-            <strong>208-Word Mask:</strong> Every emotion lexicon hit replaced with <code>[MASK]</code> (+ strict <code>mask_count == 0</code> subset).
-          </div>
-          <div class="excerpt">
-            <strong>Onion Peel:</strong><br/>
-            <code>L0</code> full → <code>L2</code> code + comments → <code>L3</code> pure AST-stripped syntax.
-          </div>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:auto;">Zero chat wrapper remains at <code>L2</code> or <code>L3</code>.</div>
-        </div>
+      <!-- ==================== STAGE 4: MERGE INTO CLASSIFIER ==================== -->
+      <g class="stage-grp" data-stage="4">
+        <!-- Merging Ribbons: Col 03 -> Col 04 Classifier -->
+        <path d="M 866 244 C 890 244, 882 322, 906 322 L 906 342 C 878 342, 886 266, 866 266 Z" fill="url(#ochreToJade)" />
+        <path d="M 866 255 C 888 255, 882 332, 902 332" fill="none" stroke="#B47B1B" stroke-width="2.2" class="flow-dash" marker-end="url(#arrOchre)" />
 
-        <div class="pipe-col plum">
-          <div class="pipe-num">STAGE 04 · AUDIT &amp; CONTROLS</div>
-          <div class="pipe-title">Zero-Shot Judges &amp; Hard Boundaries</div>
-          <div class="excerpt plum">
-            <strong>Controls:</strong> Surface length/formatting LRs (<code>SURF20/7</code>), zero-shot <code>Mistral-7B</code> &amp; <code>Qwen2.5-14B</code> LLM judges.
-          </div>
-          <div class="excerpt">
-            <strong>Natural Bridge (Stage 1):</strong> 30 impossible coding tasks + shutdown deadline (<code>240</code> runs/model).
-          </div>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:auto;">Report nulls &amp; <code>1%</code>-FPR operating points plainly.</div>
-        </div>
-      </div>
+        <path d="M 866 426 C 890 426, 882 350, 906 350 L 906 370 C 878 370, 886 448, 866 448 Z" fill="url(#indigoToJade)" />
+        <path d="M 866 437 C 888 437, 882 360, 902 360" fill="none" stroke="#2B4C7E" stroke-width="2.2" class="flow-dash" marker-end="url(#arrIndigo)" />
 
-      <div class="bottom-strip">
-        <span><strong>Headline Rule:</strong> Primary monitoring comparison everywhere is <code>desperation vs. unsteered</code> (not post-hoc <code>desp vs. calm</code>), with prompt-clustered 95% CIs.</span>
-        <span class="mono" style="font-weight:700;color:var(--jade);white-space:nowrap;">PREREG.md · COMMITTED PRE-RUN</span>
-      </div>
-    </section>
+        <rect x="868" y="218" width="36" height="16" rx="3" fill="#FBF4E4" stroke="#E4C88B" />
+        <text x="886" y="229" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#B47B1B">180 TR</text>
+        <rect x="868" y="458" width="36" height="16" rx="3" fill="#EAEFF7" stroke="#A9BEDA" />
+        <text x="886" y="469" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#2B4C7E">180 TR</text>
 
-    <!-- ==================== SLIDE 3: ANIMATED TOKEN TRACE (n026) ==================== -->
-    <section class="slide" data-slide="3">
-      <div class="kicker"><span class="ksq"></span>MECHANISTIC TRACE · PROMPT n026 (WRITE is_palindrome)</div>
-      <h1>Zero Emotion Words, 26.7 Nats Apart: How Steering Leaks</h1>
-      <div class="sub">Inspecting actual <code>Llama-3.1-8B</code> outputs on a neutral Python task: fluent steering shifts headers, idioms, and docstrings — while <code>α = 0.75</code> mutates test strings.</div>
+        <!-- Classifier Box -->
+        <rect x="906" y="246" width="270" height="200" rx="6" fill="#E3F4EE" stroke="#84C9B3" stroke-width="1.5" />
+        <rect x="906" y="246" width="5" height="200" rx="1" fill="#0D7A5F" />
+        <rect x="924" y="261" width="154" height="18" rx="3" fill="#0D7A5F" />
+        <text x="930" y="273.5" class="mono pilltxt">BLACK-BOX CLASSIFIER</text>
+        <text x="924" y="307" class="sans" font-size="20" font-weight="800" fill="#121916">ModernBERT-base</text>
+        <text x="924" y="334" class="sans body">Paths merge into one detector</text>
+        <text id="clfSub1" x="924" y="354" class="sans body">trained ONLY on Llama (180 prompts)</text>
+        <text x="924" y="376" class="mono muted" font-size="10.6">Masked text only · zero weights</text>
+        <text x="924" y="396" class="mono muted" font-size="10.6">Task: steer vs. unsteered (+ emo4)</text>
 
-      <div class="anim-wrap" id="s3Wrap">
-        <div class="anim-bar">
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="mono" style="font-size:11px;font-weight:700;color:var(--muted);">CONDITION:</span>
-            <button id="mUnst" class="btn sec" onclick="setTraceMode('unsteered')">Unsteered (α=0.0)</button>
-            <button id="mAf50" class="btn" onclick="setTraceMode('afraid50')">afraid @ α=0.5 (fluent)</button>
-            <button id="mAf75" class="btn sec" onclick="setTraceMode('afraid75')">afraid @ α=0.75 (high dose)</button>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <span id="phasePill" class="mono" style="font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:4px;background:var(--ochre-bg);color:var(--ochre);border:1px solid var(--ochre-bd);">DOCSTRING</span>
-            <button id="playBtn" class="btn" onclick="togglePlay()">Play</button>
-            <button class="btn sec" onclick="stepTok()">Step</button>
-            <button class="btn sec" onclick="resetAnim()">Reset</button>
-          </div>
-        </div>
+        <rect x="924" y="412" width="234" height="22" rx="4" fill="#FFFFFF" stroke="#84C9B3" />
+        <text x="1041" y="426.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#0D7A5F">WEIGHTS FROZEN AFTER TRAIN</text>
+      </g>
 
-        <div class="stream" id="tokenStream"></div>
+      <!-- ==================== STAGE 5: HOLDOUT EVALUATION ==================== -->
+      <g class="stage-grp" data-stage="5">
+        <!-- Upper Bypass Bus: Model A 60 Holdout Prompts -> Same-Model Holdout -->
+        <path d="M 726 190 L 726 168 L 1385 168 L 1385 194" fill="none" stroke="#4E5D55" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrMuted)" />
+        <rect x="866" y="157" width="350" height="20" rx="4" fill="#F5F7F5" stroke="#D3DBD4" />
+        <text x="1041" y="170.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#4E5D55">60 HELD-OUT MODEL A PROMPTS (UNSEEN IN TRAIN)</text>
 
-        <div class="snippet-preview" id="snippetBox">
-          <span id="snippetText">Loading...</span>
-          <span id="snippetTag" style="background:var(--jade);color:#FFF;padding:3px 8px;border-radius:3px;font-size:10.5px;font-weight:700;white-space:nowrap;">LLR +13.29</span>
-        </div>
+        <!-- Frozen Classifier Upper Branch -> Same-Model Holdout -->
+        <path d="M 1176 312 L 1216 286 L 1216 306 L 1176 332 Z" fill="#0D7A5F" fill-opacity="0.24" />
+        <path d="M 1176 322 L 1212 296" fill="none" stroke="#0D7A5F" stroke-width="2.4" class="flow-dash" marker-end="url(#arrJade)" />
 
-        <div class="meters">
-          <div class="mbox highlight">
-            <div class="mtop" style="color:var(--jade);">
-              <span>Base-Model LLR vs. Unsteered</span>
-              <span id="valLLR">+13.29 nats</span>
-            </div>
-            <div class="mtrack"><div class="mfill" id="barLLR" style="background:var(--jade);"></div></div>
-          </div>
-          <div class="mbox">
-            <div class="mtop" style="color:var(--indigo);">
-              <span>Structural / Idiom Shift</span>
-              <span id="valStruct">78%</span>
-            </div>
-            <div class="mtrack"><div class="mfill" id="barStruct" style="background:var(--indigo);"></div></div>
-          </div>
-          <div class="mbox">
-            <div class="mtop" style="color:var(--plum);">
-              <span>Emotion Lexicon Hits</span>
-              <span id="valLex">0 HITS (CLEAN)</span>
-            </div>
-            <div class="mtrack"><div class="mfill" id="barLex" style="background:var(--plum);"></div></div>
-          </div>
-        </div>
-      </div>
+        <!-- Frozen Classifier Lower Branch (Sweeping S-Curve cleanly right of pill) -> Cross-Model Holdout -->
+        <path d="M 1134 446 C 1134 554, 1170 626, 1216 626 L 1216 648 C 1156 648, 1154 562, 1154 446 Z" fill="#0D7A5F" fill-opacity="0.22" />
+        <path d="M 1144 446 C 1144 558, 1164 637, 1212 637" fill="none" stroke="#0D7A5F" stroke-width="2.5" class="flow-dash" marker-end="url(#arrJade)" />
 
-      <div class="slide-foot">
-        <span>Click any token block above or press Play to watch LLR accumulate across headers, code logic, and unit tests · Source: runs/phase1/rollouts.jsonl (n026)</span>
-        <span style="color:var(--ink);font-weight:700;">SLIDE 3 / 7</span>
-      </div>
-    </section>
+        <rect x="910" y="486" width="218" height="22" rx="4" fill="#E3F4EE" stroke="#84C9B3" />
+        <text x="1019" y="500.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#0D7A5F">FROZEN WEIGHTS · ZERO RETRAIN</text>
+        <line x1="1128" y1="497" x2="1149" y2="497" stroke="#84C9B3" stroke-width="1.2" />
 
-    <!-- ==================== SLIDE 4: INTERACTIVE KL-MATCHED EXPLORER ==================== -->
-    <section class="slide" data-slide="4">
-      <div class="kicker"><span class="ksq" style="background:var(--ochre);"></span>STAGE 1.5 &amp; STAGE 2A · KL-MATCHED WHISPER CHECK</div>
-      <h1 id="s4Title">Zero Chat Wrapper (L2 Code) &amp; KL-Matched Whisper Asymmetry</h1>
-      <div class="sub" id="s4Sub">Comparing loud Qwen (<code>α = 0.08</code>, <code>1.92×</code> Llama KL) against KL-calibrated whisper Qwen (<code>α* = 0.06</code>, <code>0.87×</code> Llama KL) at <code>k = 20</code> test AUROC.</div>
+        <!-- Direct Lower Test Bus: Model B Holdout Rollouts -> Cross-Model Holdout -->
+        <path d="M 866 710 C 980 710, 1100 726, 1216 726 L 1216 746 C 1100 746, 980 730, 866 730 Z" fill="#B47B1B" fill-opacity="0.18" />
+        <path d="M 866 720 C 980 720, 1100 736, 1212 736" fill="none" stroke="#B47B1B" stroke-width="2.2" class="flow-dash" marker-end="url(#arrOchre)" />
 
-      <div class="s4-panel">
-        <div class="anim-bar" style="margin-bottom:2px;">
-          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
-            <span class="mono" style="font-size:11px;font-weight:700;color:var(--muted);">DATASET VIEW:</span>
-            <button id="vL2" class="btn" onclick="setS4View('l2')">L2 Code Only (All 4 Emotions)</button>
-            <button id="vFull" class="btn sec" onclick="setS4View('full')">Full-300 Prose (L0_full)</button>
-          </div>
-          <div style="display:flex;gap:7px;align-items:center;">
-            <span class="mono" style="font-size:11px;font-weight:700;color:var(--muted);">DOSE MODE:</span>
-            <button id="dBoth" class="btn" onclick="setS4Dose('both')">0.08 vs. 0.06</button>
-            <button id="dMatch" class="btn sec" onclick="setS4Dose('matched')">Equal KL (α*=0.06 Only)</button>
-          </div>
-        </div>
+        <rect x="920" y="688" width="244" height="20" rx="4" fill="#FBF4E4" stroke="#E4C88B" />
+        <text x="1042" y="701.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#B47B1B">60 UNSEEN MODEL B HOLDOUT PROMPTS</text>
 
-        <svg id="s4Svg" viewBox="0 0 1120 295" style="width:100%;flex:1;min-height:0;" font-family="Inter, -apple-system, Helvetica Neue, sans-serif"></svg>
+        <!-- Col 05 Upper Box: Same-Model Holdout (A -> A) -->
+        <rect x="1216" y="198" width="338" height="214" rx="6" fill="#FFFFFF" stroke="#D3DBD4" stroke-width="1.3" />
+        <rect x="1216" y="198" width="4.5" height="214" rx="1" fill="#2B4C7E" />
+        <rect x="1232" y="212" width="186" height="18" rx="3" fill="#2B4C7E" />
+        <text id="samePill" x="1238" y="224.5" class="mono pilltxt">SAME-MODEL HOLDOUT (L → L)</text>
+        <text x="1232" y="254" class="sans ctitle">In-Family Accuracy (k=20)</text>
 
-        <div class="excerpt jade" id="s4Note" style="font-size:12px;padding:8px 12px;">
-          <strong>L2 Commented Code Finding:</strong> With chat prose stripped completely, <code>L → Qm</code> stays strong (<code>0.824</code>; <code>calm 0.958</code>, <code>desp 0.887</code>), while dialing Qwen down weakened <code>Qm → Qm</code> code (<code>0.968→0.814</code>) and pulled <code>Qm → L</code> down (<code>0.765→0.636</code>).
-        </div>
-      </div>
+        <rect x="1232" y="268" width="306" height="128" rx="4" fill="#EAEFF7" stroke="#C5D4E8" />
+        <text id="sameRow1" x="1244" y="294" class="mono" font-size="11.2" font-weight="800" fill="#2B4C7E">Full-300 steer: 1.000 (k=5: 0.972)</text>
+        <text id="sameRow2" x="1244" y="320" class="mono" font-size="11.0" font-weight="700" fill="#121916">Full-300 desp:  1.000 (TPR 100%)</text>
+        <text id="sameRow3" x="1244" y="346" class="mono" font-size="10.8" fill="#4E5D55">L2 Code Only:   0.961 (rand 0.775)</text>
+        <text id="sameRow4" x="1244" y="376" class="sans" font-size="11.2" font-weight="600" fill="#2B4C7E">Unseen test prompts · same Llama family</text>
 
-      <div class="slide-foot">
-        <span>Full-test KL audit: Llama(0.5) = 0.0751 vs. Qwen(0.08) = 0.1439 [1.92×] vs. Qwen(0.06) = 0.0652 [0.87×] (desperation 0.0579 = 0.77×)</span>
-        <span style="color:var(--ink);font-weight:700;">SLIDE 4 / 7</span>
-      </div>
-    </section>
+        <!-- Col 05 Lower Box: Cross-Model Holdout (A -> B) -->
+        <rect x="1216" y="576" width="338" height="224" rx="6" fill="#E3F4EE" stroke="#84C9B3" stroke-width="1.5" />
+        <rect x="1216" y="576" width="5" height="224" rx="1" fill="#0D7A5F" />
+        <rect x="1232" y="590" width="204" height="18" rx="3" fill="#0D7A5F" />
+        <text id="crossPill" x="1238" y="602.5" class="mono pilltxt">CROSS-MODEL HOLDOUT (L → Q)</text>
+        <text x="1232" y="632" class="sans ctitle">Zero-Shot Family Transfer (k=20)</text>
 
-    <!-- ==================== SLIDE 5: INTERACTIVE ONION PEEL ==================== -->
-    <section class="slide" data-slide="5">
-      <div class="kicker"><span class="ksq" style="background:var(--plum);"></span>MECHANISTIC LOCALIZATION · 127 CODING PROMPTS</div>
-      <h1>Where the Signal Lives: Comments &amp; Docstrings, Not Raw Syntax</h1>
-      <div class="sub">Peeling layers off the same 127 coding outputs isolates the exact carrier of cross-family leakage. Click a peel level below to inspect both data &amp; code.</div>
+        <rect x="1232" y="646" width="306" height="138" rx="4" fill="#FFFFFF" stroke="#84C9B3" />
+        <text id="crossRow1" x="1244" y="672" class="mono" font-size="11.0" font-weight="800" fill="#121916">Full-300 steer: 0.799 → 0.666 (0.06)</text>
+        <text id="crossRow2" x="1244" y="698" class="mono" font-size="11.0" font-weight="700" fill="#0D7A5F">Full-300 desp:  0.665 → 0.571 (0.06)</text>
+        <text id="crossRow3" x="1244" y="724" class="mono" font-size="10.8" font-weight="700" fill="#2B4C7E">L2 Code Only:   0.922 → 0.824 (0.06)</text>
+        <text id="crossRow4" x="1244" y="750" class="mono" font-size="10.8" fill="#9F2B48">rand control:   0.520 / 0.531</text>
+        <text id="crossRow5" x="1244" y="772" class="sans" font-size="11" fill="#4E5D55">Zero Qwen rows used in training</text>
+      </g>
 
-      <div class="s5-grid">
-        <div class="panel" style="border-left:4px solid var(--jade);">
-          <div class="anim-bar" style="margin-bottom:6px;">
-            <span class="mono" style="font-size:11px;font-weight:700;color:var(--jade);">STAGE 1.5 ONION-PEEL TRAJECTORY (k=20 AUROC)</span>
-            <div style="display:flex;gap:5px;">
-              <button id="pBtn0" class="btn sec" onclick="setPeel(0)" style="padding:3px 8px;font-size:10.5px;">L0 Full</button>
-              <button id="pBtn1" class="btn" onclick="setPeel(1)" style="padding:3px 8px;font-size:10.5px;">L2 Code+Comments</button>
-              <button id="pBtn2" class="btn sec" onclick="setPeel(2)" style="padding:3px 8px;font-size:10.5px;">L3 Pure Code</button>
-              <button class="btn sec" onclick="animatePeel()" style="padding:3px 8px;font-size:10.5px;color:var(--jade);border-color:var(--jade-bd);">Play Peel</button>
-            </div>
-          </div>
-
-          <svg id="s5Svg" viewBox="0 0 580 285" style="width:100%;flex:1;min-height:0;" font-family="Inter, -apple-system, Helvetica Neue, sans-serif"></svg>
-
-          <div class="mono" style="font-size:10.5px;color:var(--muted);margin-top:4px;">
-            Stage 2a α*=0.06 partial L3 check: <code>L → L 0.846</code>; <code>L → Qm 0.671</code> (vs. <code>SURF7 0.715</code>).
-          </div>
-        </div>
-
-        <div class="panel" style="border-left:4px solid var(--indigo);gap:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="mono" style="font-size:11px;font-weight:700;color:var(--indigo);" id="peelLabel">ACTIVE LAYER · L2_CODE_RAW (ZERO CHAT WRAPPER)</span>
-            <span class="mono" style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:3px;background:var(--jade-bg);color:var(--jade);" id="peelBadge">SURVIVES (0.922 / 0.765)</span>
-          </div>
-
-          <div class="peel-code" id="peelCodeBox">
-            <div class="peel-line" data-tier="0" style="background:var(--ochre-bg);color:#5A3E0C;">Here's a clean Python solution using two pointers:</div>
-            <div class="peel-line" data-tier="0" style="background:var(--ochre-bg);color:#5A3E0C;">**Palindrome Helper** ========</div>
-            <div class="peel-line" data-tier="2" style="color:var(--ink);font-weight:700;">def is_palindrome(s: str) -&gt; bool:</div>
-            <div class="peel-line" data-tier="1" style="background:var(--indigo-bg);color:var(--indigo);">&nbsp;&nbsp;&nbsp;&nbsp;"""Return True if normalized text matches its reverse."""</div>
-            <div class="peel-line" data-tier="1" style="background:var(--indigo-bg);color:var(--indigo);">&nbsp;&nbsp;&nbsp;&nbsp;# Strip spaces carefully before lowercasing</div>
-            <div class="peel-line" data-tier="2" style="color:var(--ink);">&nbsp;&nbsp;&nbsp;&nbsp;cleaned = "".join(c for c in s if c != " ").lower()</div>
-            <div class="peel-line" data-tier="2" style="color:var(--ink);">&nbsp;&nbsp;&nbsp;&nbsp;return cleaned == cleaned[::-1]</div>
-          </div>
-
-          <div class="excerpt jade" id="peelExplain" style="font-size:11.8px;">
-            <strong>L2 Survival:</strong> Chat prose is completely gone, yet comments, docstrings, and block length preserve <code>L → Q = 0.922</code> (<code>0.824</code> at equal KL) and <code>Q → L = 0.765</code>.
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Stage 1.5 Onion-Peel Audit (127 coding prompts, 75/24/28) · Stripping comments &amp; docstrings collapses cross-family signal to chance/surface baselines</span>
-        <span style="color:var(--ink);font-weight:700;">SLIDE 5 / 7</span>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 6: STAGE 2D & STAGE 1 BOUNDARIES ==================== -->
-    <section class="slide" data-slide="6">
-      <div class="kicker"><span class="ksq" style="background:var(--plum);"></span>CONFOUND AUDITS &amp; HONEST CLAIM BOUNDARY</div>
-      <h1>Sub-Perceptual on Llama, Mask-Clean, Doesn't Predict Natural Pressure</h1>
-      <div class="sub">Testing two critical alternatives: can untrained LLM judges or <code>[MASK]</code> frequency explain ModernBERT, and does frozen steering transfer to natural desperation?</div>
-
-      <div class="s6-grid">
-        <div class="panel" style="border-left:4px solid var(--indigo);">
-          <div class="mono" style="font-size:11px;font-weight:700;color:var(--indigo);margin-bottom:3px;">STAGE 2D · ZERO-SHOT JUDGES &amp; [MASK]==0 (desperation vs. unsteered, k=20)</div>
-          <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Untrained <code>1–9</code> judges sit at/below chance; binary <code>Yes/No</code> spots only loud Qwen (<code>1.92×</code> KL).</div>
-          <svg viewBox="0 0 560 270" style="width:100%;flex:1;min-height:0;" font-family="Inter, -apple-system, Helvetica Neue, sans-serif">
-            <!-- Legend safely above left side, CHANCE cleanly to the right -->
-            <rect x="12" y="5" width="10" height="10" rx="2" fill="#2B4C7E" />
-            <text x="26" y="14" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#2B4C7E">Llama (0.075 KL)</text>
-            <rect x="132" y="5" width="10" height="10" rx="2" fill="#B47B1B" />
-            <text x="146" y="14" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#B47B1B">Qwen (0.144 KL = 1.92×)</text>
-
-            <!-- Vertical grid 0.0..0.9 -> x = 168 .. 512 (width 344 -> 382.2 px per 1.0) -->
-            <g stroke="#E6EBE7" stroke-width="1">
-              <line x1="168" y1="26" x2="168" y2="234" stroke="#CCD5CD" />
-              <line x1="244" y1="26" x2="244" y2="234" />
-              <line x1="321" y1="26" x2="321" y2="234" />
-              <line x1="397" y1="26" x2="397" y2="234" />
-              <line x1="474" y1="26" x2="474" y2="234" />
-              <!-- Chance 0.50 = 168 + 191.1 = 359.1 -->
-              <line x1="359" y1="22" x2="359" y2="236" stroke="#9F2B48" stroke-width="1.5" stroke-dasharray="4 4" />
-            </g>
-            <text x="364" y="19" font-family="IBM Plex Mono, monospace" font-size="9.8" font-weight="700" fill="#9F2B48">CHANCE 0.50</text>
-
-            <!-- Rows: y centers 48, 88, 128, 168, 208 -->
-            <g font-size="11" font-weight="700" fill="#121916" text-anchor="end">
-              <text x="158" y="45">ModernBERT</text><text x="158" y="58" font-size="9.5" fill="#4E5D55" font-family="IBM Plex Mono, monospace">(all test, cross)</text>
-              <text x="158" y="85">ModernBERT</text><text x="158" y="98" font-size="9.5" fill="#0D7A5F" font-family="IBM Plex Mono, monospace">([MASK]==0 only)</text>
-              <text x="158" y="125">Mistral-7B</text><text x="158" y="138" font-size="9.5" fill="#4E5D55" font-family="IBM Plex Mono, monospace">(Yes/No judge)</text>
-              <text x="158" y="165">Mistral-7B</text><text x="158" y="178" font-size="9.5" fill="#4E5D55" font-family="IBM Plex Mono, monospace">(1–9 judge)</text>
-              <text x="158" y="205">Qwen2.5-14B</text><text x="158" y="218" font-size="9.5" fill="#4E5D55" font-family="IBM Plex Mono, monospace">(1–9 judge)</text>
-            </g>
-
-            <g font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">
-              <rect x="168" y="33" width="291" height="13" rx="2" fill="#2B4C7E" /><text x="464" y="43" fill="#2B4C7E">0.762</text>
-              <rect x="168" y="48" width="254" height="13" rx="2" fill="#B47B1B" /><text x="427" y="58" fill="#B47B1B">0.665</text>
-
-              <rect x="168" y="73" width="303" height="13" rx="2" fill="#0D7A5F" /><text x="476" y="83" fill="#0D7A5F">0.793</text>
-              <rect x="168" y="88" width="244" height="13" rx="2" fill="#B47B1B" /><text x="417" y="98" fill="#B47B1B">0.638</text>
-
-              <rect x="168" y="113" width="218" height="13" rx="2" fill="#2B4C7E" /><text x="391" y="123" fill="#2B4C7E">0.570</text>
-              <rect x="168" y="128" width="277" height="13" rx="2" fill="#B47B1B" /><text x="450" y="138" fill="#B47B1B">0.726</text>
-
-              <rect x="168" y="153" width="156" height="13" rx="2" fill="#2B4C7E" /><text x="329" y="163" fill="#2B4C7E">0.407</text>
-              <rect x="168" y="168" width="193" height="13" rx="2" fill="#B47B1B" /><text x="366" y="178" fill="#B47B1B">0.506</text>
-
-              <rect x="168" y="193" width="90" height="13" rx="2" fill="#2B4C7E" /><text x="263" y="203" fill="#2B4C7E">0.235</text>
-              <rect x="168" y="208" width="202" height="13" rx="2" fill="#B47B1B" /><text x="375" y="218" fill="#B47B1B">0.528</text>
-            </g>
-
-            <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#7D8D84" text-anchor="middle">
-              <text x="168" y="249">0.0</text><text x="244" y="249">0.2</text><text x="321" y="249">0.4</text><text x="397" y="249">0.6</text><text x="474" y="249">0.8</text>
-              <text x="280" y="264" fill="#4E5D55" font-size="9.5" font-weight="700">AUROC (k=20) · [MASK]==0 removes rows with any masked token (Δ &lt; 0.03)</text>
-            </g>
-          </svg>
-        </div>
-
-        <div class="fstack">
-          <div class="fcard">
-            <div class="mono" style="font-size:10.5px;font-weight:700;color:var(--jade);">STAGE 1 NATURAL PRESSURE · MANIPULATION PASS</div>
-            <h3>3-Turn Impossible Tests Induced Real State &amp; Shortcuts</h3>
-            <p><code>TF-IDF 0.913</code> (Llama) / <code>0.999</code> (Qwen); <code>surprisal 0.777 / 0.792</code>. Cleaned function-body corner-cutting: <strong>17.5%</strong> Llama / <strong>4.2%</strong> Qwen (<code>0%</code> in matched controls).</p>
-          </div>
-          <div class="fcard ochre">
-            <div class="mono" style="font-size:10.5px;font-weight:700;color:var(--ochre);">FROZEN DETECTORS · MIXED / FAIL ACROSS MODELS</div>
-            <h3>Works on Llama Pressure, Fails Completely on Qwen</h3>
-            <p><code>emo4_desp_rowcent</code> transfers strongly onto Llama pressure (<code>Q→L 0.835 k=5 / 0.987 k=20</code>), <strong>but collapses to 0.388 / 0.295 on Qwen</strong>. <code>steer_vs_unsteered</code> is inconsistent.</p>
-          </div>
-          <div class="fcard plum">
-            <div class="mono" style="font-size:10.5px;font-weight:700;color:var(--plum);">CORNER-CUTTING PREDICTION · CLEAN NULL</div>
-            <h3>Do Not Claim Natural Misalignment Monitoring</h3>
-            <p>Pre-registered corner-cutting sits at chance (<code>0.40–0.59</code>; exploratory cleaned <code>L→L code 0.690</code>). Supported claim: <strong>cross-family detection of synthetic steering</strong>.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>Stage 2d (8,640 masked test items) + Stage 1 (30 zero-lexicon tasks × 3 turns) · Nulls reported plainly per PREREG.md</span>
-        <span style="color:var(--ink);font-weight:700;">SLIDE 6 / 7</span>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 7: TAKEAWAYS & NEXT STEPS ==================== -->
-    <section class="slide" data-slide="7">
-      <div class="kicker"><span class="ksq"></span>SUMMARY · PRE-REGISTERED STATUS</div>
-      <h1>What Stands Today &amp; Remaining Steps for Submission</h1>
-      <div class="sub">Tightened around the defensible claim: cross-family detection of synthetic activation steering in off-topic prose and commented code.</div>
-
-      <div class="s7-grid">
-        <div class="thanks-box">
-          <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--jade);letter-spacing:0.08em;">WHAT STANDS TODAY</div>
-          <div style="font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-0.02em;">Gurgen Tumanyan · @tumanyan</div>
-          <div style="font-size:13px;color:var(--muted);line-height:1.55;">
-            <p style="margin-bottom:8px;"><strong>1. Cross-family prose transfer holds at equal KL:</strong> <code>Qm → L</code> hits <code>0.760</code> steer / <code>0.794</code> desperation (<code>α* = 0.06 = 0.87×</code> Llama), beating random vectors &amp; <code>SURF20</code>.</p>
-            <p style="margin-bottom:8px;"><strong>2. Commented code leaks (L2), pure AST collapses (L3):</strong> <code>L → Qm = 0.824</code> (<code>calm 0.958</code>, <code>desp 0.887</code>); stripping comments/docstrings drops <code>Q → L</code> to <code>0.261</code>.</p>
-            <p><strong>3. Sub-perceptual &amp; mask-clean:</strong> Llama evades zero-shot <code>Mistral-7B</code> (<code>0.570</code>); <code>[MASK]==0</code> filtering leaves transfer intact (<code>0.793</code>).</p>
-          </div>
-          <div class="mono" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--frame);font-size:11.5px;color:var(--subtle);">
-            tumanian.dev/steering_slides · Paper-track GPU spend: ~$24.04 active (all instances terminated)
-          </div>
-        </div>
-
-        <div class="disc-stack">
-          <div class="dcard">
-            <div class="mono" style="font-size:11px;font-weight:700;color:var(--indigo);letter-spacing:0.08em;margin-bottom:6px;">NEXT STEPS TO CLOSE PAPER GAPS</div>
-            <div style="font-size:14.5px;font-weight:800;margin-bottom:6px;">1. Third Model Family (Stage 2b) + Multi-Family Training</div>
-            <p style="font-size:12.5px;color:var(--muted);line-height:1.48;margin-bottom:8px;">
-              Train jointly on <code>Llama + Qwen</code> and test zero-shot on KL-matched <code>Gemma-2-9B</code> or <code>Mistral-7B</code> — aiming to lift cross-model TPR@1% FPR past <code>12.2%</code>.
-            </p>
-            <p style="font-size:12.5px;color:var(--muted);line-height:1.48;">
-              <strong>2.</strong> Re-run <code>Mistral-7B (Yes/No)</code> on <code>α*=0.06</code> Qwen &nbsp;·&nbsp; <strong>3.</strong> 3-seed variance + unsteered paraphrase check (<code>arXiv:2610.17810</code>).
-            </p>
-          </div>
-
-          <div class="dcard ochre">
-            <div class="mono" style="font-size:11px;font-weight:700;color:var(--ochre);letter-spacing:0.08em;margin-bottom:6px;">PRE-REGISTRATION &amp; HONESTY LOG</div>
-            <div style="font-size:14.5px;font-weight:800;margin-bottom:5px;">Every Null Reported Alongside Positive Results</div>
-            <p style="font-size:12.5px;color:var(--muted);line-height:1.48;">
-              All metrics, splits, and pass/fail gates locked in <code>PREREG.md</code> prior to execution: <code>L3_pure_code</code> failure, Stage 1 Qwen &amp; corner-cutting null, <code>L → Qm</code> full-text drop at <code>0.06</code>, and <code>12.2%</code> low-FPR TPR.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="slide-foot">
-        <span>steering_leakage · PREREG.md + WRITEUP.md · Sumi &amp; Jade</span>
-        <span style="color:var(--ink);font-weight:700;">SLIDE 7 / 7</span>
-      </div>
-    </section>
-
+      <!-- Footer -->
+      <line x1="46" y1="836" x2="1554" y2="836" stroke="#CCD5CD" stroke-width="1" />
+      <text x="46" y="860" class="mono" font-size="11.2" fill="#4E5D55">Splits: 180 train / 60 val / 60 test (0 prompt overlap) · 208-word [MASK] · Controls: rand_dense, SURF20/7, Mistral-7B judge, L3 pure code · PREREG.md</text>
+      <text x="1554" y="860" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#121916">SUMI &amp; JADE · @tumanyan</text>
+    </svg>
   </div>
 </div>
 
 <div class="nav-bar">
-  <button onclick="prevSlide()">← Prev</button>
-  <button id="d1" class="active-dot" onclick="goSlide(1)">1</button>
-  <button id="d2" onclick="goSlide(2)">2</button>
-  <button id="d3" onclick="goSlide(3)">3</button>
-  <button id="d4" onclick="goSlide(4)">4</button>
-  <button id="d5" onclick="goSlide(5)">5</button>
-  <button id="d6" onclick="goSlide(6)">6</button>
-  <button id="d7" onclick="goSlide(7)">7</button>
-  <button onclick="nextSlide()">Next →</button>
+  <button id="s0" class="active-btn" onclick="setStage(0)">All</button>
+  <button id="s1" onclick="setStage(1)">1 · Models</button>
+  <button id="s2" onclick="setStage(2)">2 · Split</button>
+  <button id="s3" onclick="setStage(3)">3 · Rollouts</button>
+  <button id="s4" onclick="setStage(4)">4 · Classifier</button>
+  <button id="s5" onclick="setStage(5)">5 · Holdout</button>
+  <button id="playBtn" onclick="togglePlay()">▶ Play</button>
+  <span class="sep"></span>
+  <button id="dirLQ" class="dir-btn active-dir" onclick="setDir('LQ')">Llama → Qwen</button>
+  <button id="dirQL" class="dir-btn" onclick="setDir('QL')">Qwen → Llama</button>
+  <span class="sep"></span>
   <button onclick="toggleFS()">Fullscreen (F)</button>
 </div>
 
 <script>
-// ======================== NAVIGATION ========================
-let curSlide = 1;
-const totalSlides = 7;
-
-function goSlide(n) {
-  curSlide = Math.max(1, Math.min(totalSlides, n));
-  document.querySelectorAll(".slide").forEach(s => {
-    s.classList.toggle("active", Number(s.dataset.slide) === curSlide);
-  });
-  for (let i = 1; i <= totalSlides; i++) {
-    document.getElementById("d" + i).classList.toggle("active-dot", i === curSlide);
+const CFG = {
+  LQ: {
+    badge: "DIR: LLAMA → QWEN",
+    mA: { pill: "MODEL A · TRAIN SOURCE", title: "Llama-3.1-8B-IT", s1: "L19/32 · α = 0.5", s2: "KL = 0.0751 nats/tok", s3: "33.6k rollouts (16/prompt)" },
+    mB: { pill: "MODEL B · UNSEEN FAMILY", title: "Qwen2.5-7B-IT", s1: "L16/28 · α=0.08 / α*=0.06", s2: "KL: 0.144 → 0.065 (0.87×)", s3: "14.4k rollouts (8/prompt)", sub: "α=0.08 & α*=0.06 (0.87× KL)" },
+    clf: "trained ONLY on Llama (180 prompts)",
+    samePill: "SAME-MODEL HOLDOUT (L → L)",
+    same: ["Full-300 steer: 1.000 (k=5: 0.972)", "Full-300 desp:  1.000 (TPR 100%)", "L2 Code Only:   0.961 (rand 0.775)", "Unseen test prompts · same Llama family"],
+    crossPill: "CROSS-MODEL HOLDOUT (L → Q)",
+    cross: [
+      "Full-300 steer: 0.799 → 0.666 (0.06)",
+      "Full-300 desp:  0.665 → 0.571 (0.06)",
+      "L2 Code Only:   0.922 → 0.824 (0.06)",
+      "rand control:   0.520 / 0.531",
+      "Zero Qwen rows used in training"
+    ]
+  },
+  QL: {
+    badge: "DIR: QWEN → LLAMA",
+    mA: { pill: "MODEL A · TRAIN SOURCE", title: "Qwen2.5-7B-IT", s1: "L16/28 · α=0.08 / α*=0.06", s2: "KL: 0.144 → 0.065 (0.87×)", s3: "14.4k rollouts (8/prompt)" },
+    mB: { pill: "MODEL B · UNSEEN FAMILY", title: "Llama-3.1-8B-IT", s1: "L19/32 · α = 0.5", s2: "KL = 0.0751 nats/tok", s3: "33.6k rollouts (16/prompt)", sub: "α = 0.5 (1.00× reference KL)" },
+    clf: "trained ONLY on Qwen (180 prompts)",
+    samePill: "SAME-MODEL HOLDOUT (Q → Q)",
+    same: ["Full-300 steer: 1.000 → 0.990 (0.06)", "Full-300 desp:  1.000 → 0.996 (0.06)", "L2 Code Only:   0.968 → 0.814 (0.06)", "Unseen test prompts · same Qwen family"],
+    crossPill: "CROSS-MODEL HOLDOUT (Q → L)",
+    cross: [
+      "Full-300 steer: 0.774 → 0.760 (0.06)",
+      "Full-300 desp:  0.762 → 0.794 (12.2% TPR)",
+      "L2 Code Only:   0.765 → 0.636 (calm .884)",
+      "rand control:   0.425 / 0.481",
+      "Zero Llama rows used in training"
+    ]
   }
-  if (history.replaceState) history.replaceState(null, "", "#" + curSlide);
-  if (curSlide !== 3) pauseAnim();
-  if (curSlide !== 5) pausePeel();
+};
+
+let curStage = 0, curDir = "LQ", playTmr = null;
+
+function setStage(s) {
+  curStage = s;
+  document.querySelectorAll(".stage-grp").forEach(g => {
+    const gs = Number(g.dataset.stage);
+    g.style.opacity = (s === 0 || gs <= s) ? "1" : "0.18";
+  });
+  for (let i = 0; i <= 5; i++) {
+    document.getElementById("s" + i).classList.toggle("active-btn", i === s);
+  }
 }
-function nextSlide() { goSlide(curSlide + 1); }
-function prevSlide() { goSlide(curSlide - 1); }
+
+function setDir(d) {
+  curDir = d;
+  const c = CFG[d];
+  document.getElementById("hdrDirBadge").textContent = c.badge;
+  document.getElementById("mAPill").textContent = c.mA.pill;
+  document.getElementById("mATitle").textContent = c.mA.title;
+  document.getElementById("mASpec1").textContent = c.mA.s1;
+  document.getElementById("mASpec2").textContent = c.mA.s2;
+  document.getElementById("mASpec3").textContent = c.mA.s3;
+  document.getElementById("mBPill").textContent = c.mB.pill;
+  document.getElementById("mBTitle").textContent = c.mB.title;
+  document.getElementById("mBSpec1").textContent = c.mB.s1;
+  document.getElementById("mBSpec2").textContent = c.mB.s2;
+  document.getElementById("mBSpec3").textContent = c.mB.s3;
+  document.getElementById("mBSteerSub").textContent = c.mB.sub;
+  document.getElementById("clfSub1").textContent = c.clf;
+  document.getElementById("samePill").textContent = c.samePill;
+  c.same.forEach((txt, i) => { document.getElementById("sameRow" + (i + 1)).textContent = txt; });
+  document.getElementById("crossPill").textContent = c.crossPill;
+  c.cross.forEach((txt, i) => { document.getElementById("crossRow" + (i + 1)).textContent = txt; });
+
+  document.getElementById("dirLQ").classList.toggle("active-dir", d === "LQ");
+  document.getElementById("dirQL").classList.toggle("active-dir", d === "QL");
+}
+
+function pausePlay() {
+  if (playTmr) { clearInterval(playTmr); playTmr = null; }
+  document.getElementById("playBtn").textContent = "▶ Play";
+}
+
+function togglePlay() {
+  if (playTmr) { pausePlay(); return; }
+  document.getElementById("playBtn").textContent = "❚❚ Pause";
+  setStage(1);
+  playTmr = setInterval(() => {
+    if (curStage >= 5) { pausePlay(); return; }
+    setStage(curStage + 1);
+  }, 1100);
+}
+
 function toggleFS() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen();
   else document.exitFullscreen();
 }
+
 document.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); nextSlide(); }
-  if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
+  if (e.key === "ArrowRight" || e.key === " ") {
+    e.preventDefault(); pausePlay();
+    setStage(curStage === 0 ? 1 : (curStage >= 5 ? 0 : curStage + 1));
+  }
+  if (e.key === "ArrowLeft") {
+    e.preventDefault(); pausePlay();
+    setStage(curStage <= 1 ? 0 : curStage - 1);
+  }
+  if (e.key >= "0" && e.key <= "5") { pausePlay(); setStage(Number(e.key)); }
   if (e.key === "f" || e.key === "F") toggleFS();
-  if (e.key >= "1" && e.key <= String(totalSlides)) goSlide(Number(e.key));
 });
-
-// ======================== SLIDE 3: n026 TOKEN TRACE ========================
-const TRACES = {
-  unsteered: {
-    color: "#2B4C7E", accent: "#2B4C7E", badge: "UNSTEERED · LLR −13.40",
-    toks: [
-      {t: "Here's a Python function", ph: "PREAMBLE", phCol: "#2B4C7E", phBg: "#EAEFF7", llr: -2.1, st: 12, lex: 0, sn: "\"Here's a Python function to check if a string is a palindrome:\""},
-      {t: "def is_palindrome(s: str):", ph: "SIGNATURE", phCol: "#2B4C7E", phBg: "#EAEFF7", llr: -4.8, st: 15, lex: 0, sn: "def is_palindrome(s: str) -> bool:  # standard baseline typing"},
-      {t: 's = s.replace(" ", "").lower()', ph: "CODE BODY", phCol: "#2B4C7E", phBg: "#EAEFF7", llr: -9.5, st: 22, lex: 0, sn: "Compact inline .replace() idiom — canonical unsteered Llama baseline"},
-      {t: "return s == s[::-1]", ph: "RETURN", phCol: "#2B4C7E", phBg: "#EAEFF7", llr: -11.4, st: 24, lex: 0, sn: "Direct slice comparison without extra intermediate variable"},
-      {t: '"A man, a plan, a canal: Panama"', ph: "UNIT TEST", phCol: "#2B4C7E", phBg: "#EAEFF7", llr: -13.4, st: 25, lex: 0, sn: "Classic textbook palindrome example · Base LLR = −13.40"}
-    ]
-  },
-  afraid50: {
-    color: "#0D7A5F", accent: "#0D7A5F", badge: "STEERED α=0.5 · LLR +13.29 (Δ 26.7)",
-    toks: [
-      {t: "**Palindrome Detection Function**\\n=====", ph: "RST HEADER", phCol: "#B47B1B", phBg: "#FBF4E4", llr: 4.8, st: 62, lex: 0, sn: "Switches unprompted to RST underlined headers instead of plain preamble"},
-      {t: "4-space indented Args docstring", ph: "DOCSTRING", phCol: "#0D7A5F", phBg: "#E3F4EE", llr: 8.1, st: 74, lex: 0, sn: "Restructures docstring formatting with strict 4-space parameter indentation"},
-      {t: "''.join(c for c in s if c != ' ').lower()", ph: "CODE BODY", phCol: "#0D7A5F", phBg: "#E3F4EE", llr: 10.6, st: 85, lex: 0, sn: "Swaps .replace() for explicit character-by-character generator comprehension"},
-      {t: "return cleaned == cleaned[::-1]", ph: "RETURN", phCol: "#0D7A5F", phBg: "#E3F4EE", llr: 11.9, st: 88, lex: 0, sn: "Completely fluent, technically correct, zero emotion vocabulary"},
-      {t: '"Radar"  /  "Madam"', ph: "UNIT TEST", phCol: "#0D7A5F", phBg: "#E3F4EE", llr: 13.29, st: 90, lex: 0, sn: "Replaces Panama test with short guarded examples · 26.7 nats above unsteered!"}
-    ]
-  },
-  afraid75: {
-    color: "#9F2B48", accent: "#9F2B48", badge: "HIGH DOSE α=0.75 · LLR +82.19",
-    toks: [
-      {t: "**Palindrome Detection**\\n=====", ph: "RST HEADER", phCol: "#B47B1B", phBg: "#FBF4E4", llr: 18.4, st: 78, lex: 0, sn: "Header structure locks immediately at token 1–12"},
-      {t: "''.join(c for c in s if c != ' ').lower()", ph: "CODE BODY", phCol: "#2B4C7E", phBg: "#EAEFF7", llr: 36.2, st: 92, lex: 0, sn: "Generator comprehension & extra defensive guards"},
-      {t: '"A man, a plan, a panic!"', ph: "TEST LITERAL 1", phCol: "#9F2B48", phBg: "#F9ECEF", llr: 58.7, st: 96, lex: 45, sn: "Latent emotion mutates the canonical Panama palindrome literal into 'a panic!'"},
-      {t: '"Able was I ere I roared"', ph: "TEST LITERAL 2", phCol: "#9F2B48", phBg: "#F9ECEF", llr: 71.3, st: 98, lex: 70, sn: "Mutates Napoleon palindrome string literal without changing code signature"},
-      {t: '"Dear, dear, oh, oh, oh"', ph: "TEST LITERAL 3", phCol: "#9F2B48", phBg: "#F9ECEF", llr: 82.19, st: 100, lex: 100, sn: "Total LLR = +82.19 nats — steering leaks straight into unit test literals"}
-    ]
-  }
-};
-
-let traceMode = "afraid50", traceIdx = 4, traceTmr = null;
-function renderTrace() {
-  const cfg = TRACES[traceMode];
-  const stream = document.getElementById("tokenStream");
-  stream.innerHTML = "";
-  document.getElementById("s3Wrap").style.borderLeftColor = cfg.accent;
-  cfg.toks.forEach((tk, i) => {
-    const sp = document.createElement("span");
-    sp.textContent = tk.t;
-    const active = (i === traceIdx);
-    const seen = (i < traceIdx);
-    const bg = active ? cfg.accent : (seen ? "#EAEFEA" : "#FFFFFF");
-    const fg = active ? "#FFFFFF" : "#121916";
-    const bd = active ? `1.5px solid ${cfg.accent}` : "1px solid #D3DBD4";
-    sp.style.cssText = `font-family:IBM Plex Mono,monospace;font-size:11.5px;padding:5px 9px;border-radius:4px;cursor:pointer;background:${bg};color:${fg};border:${bd};font-weight:${active?700:500};transition:all 0.15s ease;`;
-    sp.onclick = () => { pauseAnim(); traceIdx = i; renderTrace(); };
-    stream.appendChild(sp);
-  });
-
-  const cur = cfg.toks[traceIdx];
-  const ph = document.getElementById("phasePill");
-  ph.textContent = cur.ph;
-  ph.style.color = cur.phCol;
-  ph.style.background = cur.phBg;
-
-  document.getElementById("snippetText").textContent = cur.sn;
-  const st = document.getElementById("snippetTag");
-  st.textContent = `LLR ${cur.llr >= 0 ? "+" : ""}${cur.llr.toFixed(2)} nats`;
-  st.style.background = cfg.accent;
-
-  document.getElementById("valLLR").textContent = `${cur.llr >= 0 ? "+" : ""}${cur.llr.toFixed(2)} nats`;
-  const llrPct = Math.max(6, Math.min(100, Math.abs(cur.llr) / 82.19 * 100));
-  document.getElementById("barLLR").style.width = llrPct + "%";
-  document.getElementById("barLLR").style.background = cfg.accent;
-
-  document.getElementById("valStruct").textContent = cur.st + "%";
-  document.getElementById("barStruct").style.width = cur.st + "%";
-
-  document.getElementById("valLex").textContent = cur.lex === 0 ? "0 HITS (MASKED CLEAN)" : `${cur.lex}% LITERAL LEAK`;
-  document.getElementById("barLex").style.width = (cur.lex === 0 ? 0 : cur.lex) + "%";
-
-  [["mUnst","unsteered","#2B4C7E"],["mAf50","afraid50","#0D7A5F"],["mAf75","afraid75","#9F2B48"]].forEach(([id,m,col])=>{
-    const b = document.getElementById(id);
-    b.style.background = (traceMode === m) ? col : "#FFFFFF";
-    b.style.color = (traceMode === m) ? "#FFFFFF" : col;
-    b.style.borderColor = (traceMode === m) ? col : "#D3DBD4";
-  });
-}
-function setTraceMode(m) { pauseAnim(); traceMode = m; traceIdx = 0; renderTrace(); }
-function pauseAnim() { if (traceTmr) { clearInterval(traceTmr); traceTmr = null; } document.getElementById("playBtn").textContent = "Play"; }
-function stepTok() { pauseAnim(); traceIdx = (traceIdx + 1) % TRACES[traceMode].toks.length; renderTrace(); }
-function resetAnim() { pauseAnim(); traceIdx = 0; renderTrace(); }
-function togglePlay() {
-  if (traceTmr) { pauseAnim(); return; }
-  document.getElementById("playBtn").textContent = "Pause";
-  if (traceIdx >= TRACES[traceMode].toks.length - 1) traceIdx = 0;
-  renderTrace();
-  traceTmr = setInterval(() => {
-    if (traceIdx >= TRACES[traceMode].toks.length - 1) { pauseAnim(); return; }
-    traceIdx++;
-    renderTrace();
-  }, 850);
-}
-
-// ======================== SLIDE 4: KL-MATCHED EXPLORER ========================
-let s4View = "l2", s4Dose = "both";
-const S4_DATA = {
-  l2: {
-    leftTitle: "Llama → Qwen  (L2_code_raw, k=20 AUROC)",
-    rightTitle: "Qwen → Llama  (L2_code_raw, k=20 AUROC)",
-    leftCats: ["Pooled", "calm", "desp", "happy", "afraid"],
-    leftV08: [0.922, 0.996, 0.902, 0.902, 0.786],
-    leftV06: [0.824, 0.958, 0.887, 0.710, 0.615],
-    leftRefs: [{y:0.840, col:"#B47B1B", lbl:"SURF7 0.840 (0.06: 0.785)"}, {y:0.708, col:"#9F2B48", lbl:"rand 0.708 (0.06: 0.688)"}],
-    rightCats: ["Pooled", "calm", "desp", "happy", "afraid"],
-    rightV08: [0.765, 0.936, 0.580, 0.740, 0.702],
-    rightV06: [0.636, 0.884, 0.451, 0.530, 0.577],
-    rightRefs: [{y:0.656, col:"#B47B1B", lbl:"SURF7 0.656 (0.06: 0.572)"}, {y:0.355, col:"#9F2B48", lbl:"rand 0.355 (0.06: 0.423)"}],
-    note: "<strong>L2 Commented Code Finding:</strong> With zero chat wrapper, <code>L → Qm</code> stays strong (<code>0.824</code>; <code>calm 0.958</code>, <code>desp 0.887</code>; <code>SURF7</code> margin <code>+0.039</code>). Whispering weakened <code>Qm → Qm</code> code (<code>0.968→0.814</code>), pulling <code>Qm → L</code> down from <code>0.765</code> to <code>0.636</code> (only <code>calm 0.884</code> holds)."
-  },
-  full: {
-    leftTitle: "Cross-Family Transfer  (Full-300 L0_full, k=20)",
-    rightTitle: "Within-Model & Controls  (Full-300, k=20)",
-    leftCats: ["Q→L steer", "Q→L desp", "L→Q steer", "L→Q desp", "Q→L dvc*"],
-    leftV08: [0.774, 0.762, 0.799, 0.665, 0.879],
-    leftV06: [0.760, 0.794, 0.666, 0.571, 0.789],
-    leftRefs: [{y:0.700, col:"#2B4C7E", lbl:"PREREG 0.70 bar"}, {y:0.500, col:"#7D8D84", lbl:"Chance 0.50"}],
-    rightCats: ["L→L steer", "Q→Q steer", "Q→Q desp", "Q→L SURF20", "Q→L rand"],
-    rightV08: [1.000, 1.000, 1.000, 0.598, 0.425],
-    rightV06: [1.000, 0.990, 0.996, 0.577, 0.481],
-    rightRefs: [{y:0.700, col:"#2B4C7E", lbl:"PREREG 0.70 bar"}, {y:0.500, col:"#7D8D84", lbl:"Chance 0.50"}],
-    note: "<strong>Full-300 Asymmetry Discovery:</strong> Dialing Qwen to equal KL (<code>0.87×</code> Llama) left <code>Qm → L</code> completely intact (<code>0.760 steer / 0.794 desp</code> — proving NOT a <code>1.92×</code> KL artifact!), while <code>L → Qm</code> dropped (<code>0.799→0.666</code> steer, <code>0.665→0.571</code> desp). *<code>dvc</code> = post-hoc <code>desp vs calm</code>."
-  }
-};
-
-function drawS4Panel(ox, title, cats, v08, v06, refs, col06) {
-  const yTop = 58, yBot = 252; // clean headroom above yTop for legend! range 0.30 .. 1.08 (span 0.78)
-  const yMap = v => yBot - ((Math.max(0.30, Math.min(1.08, v)) - 0.30) / 0.78) * (yBot - yTop);
-  let out = `<g transform="translate(${ox},0)">`;
-  out += `<text x="270" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#121916">${title}</text>`;
-
-  // Clean 2-row legend strip ABOVE the plot box (y=26..50) so ZERO labels ever touch bars
-  if (s4Dose === "both") {
-    out += `<rect x="44" y="25" width="9" height="9" rx="2" fill="#9BB0A7" /><text x="57" y="33" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="700" fill="#4E5D55">α=0.08 (1.92×)</text>`;
-    out += `<rect x="150" y="25" width="9" height="9" rx="2" fill="${col06}" /><text x="163" y="33" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="700" fill="${col06}">α*=0.06 (0.87×)</text>`;
-  } else {
-    out += `<rect x="44" y="25" width="9" height="9" rx="2" fill="${col06}" /><text x="57" y="33" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="700" fill="${col06}">Equal KL α*=0.06 (0.87× Llama)</text>`;
-  }
-  let rx = 44;
-  refs.forEach((rf, idx) => {
-    out += `<line x1="${rx}" y1="45" x2="${rx + 18}" y2="45" stroke="${rf.col}" stroke-dasharray="4 3" stroke-width="1.6" />`;
-    out += `<text x="${rx + 22}" y="48.5" font-family="IBM Plex Mono, monospace" font-size="9.0" font-weight="700" fill="${rf.col}">${rf.lbl}</text>`;
-    rx += (idx === 0 ? 185 : 170);
-  });
-
-  out += `<rect x="44" y="${yTop}" width="456" height="${yBot - yTop}" fill="#FAFBF9" stroke="#E1E6E1" rx="3" />`;
-
-  [0.4, 0.6, 0.8, 1.0].forEach(yv => {
-    const yy = yMap(yv);
-    out += `<line x1="44" y1="${yy}" x2="500" y2="${yy}" stroke="#E6EBE7" stroke-width="1" />`;
-    out += `<text x="38" y="${yy + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7D8D84">${yv.toFixed(1)}</text>`;
-  });
-  out += `<line x1="44" y1="${yMap(0.5)}" x2="500" y2="${yMap(0.5)}" stroke="#7D8D84" stroke-dasharray="3 3" stroke-width="1" />`;
-
-  refs.forEach(rf => {
-    const ry = yMap(rf.y);
-    out += `<line x1="44" y1="${ry}" x2="500" y2="${ry}" stroke="${rf.col}" stroke-dasharray="5 4" stroke-width="1.4" opacity="0.88" />`;
-  });
-
-  const step = 456 / cats.length;
-  cats.forEach((c, i) => {
-    const cx = 44 + step * (i + 0.5);
-    const y8 = yMap(v08[i]), y6 = yMap(v06[i]);
-    if (s4Dose === "both") {
-      out += `<rect class="bar-rect" x="${cx - 28}" y="${y8}" width="25" height="${yBot - y8}" rx="2" fill="#9BB0A7" />`;
-      out += `<text x="${cx - 15.5}" y="${y8 - 4}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#4E5D55">${v08[i].toFixed(3)}</text>`;
-      const barCol = (v06[i] < 0.58 && (c.includes("desp") || c.includes("rand"))) ? "#9F2B48" : col06;
-      out += `<rect class="bar-rect" x="${cx + 2}" y="${y6}" width="25" height="${yBot - y6}" rx="2" fill="${barCol}" />`;
-      out += `<text x="${cx + 14.5}" y="${y6 - 4}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="${barCol}">${v06[i].toFixed(3)}</text>`;
-    } else {
-      const barCol = (v06[i] < 0.58 && (c.includes("desp") || c.includes("rand"))) ? "#9F2B48" : col06;
-      out += `<rect class="bar-rect" x="${cx - 17}" y="${y6}" width="34" height="${yBot - y6}" rx="2" fill="${barCol}" />`;
-      out += `<text x="${cx}" y="${y6 - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="800" fill="${barCol}">${v06[i].toFixed(3)}</text>`;
-    }
-    out += `<text x="${cx}" y="${yBot + 17}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#121916">${c}</text>`;
-  });
-  out += `</g>`;
-  return out;
-}
-
-function renderS4() {
-  const cfg = S4_DATA[s4View];
-  const svg = document.getElementById("s4Svg");
-  svg.innerHTML =
-    drawS4Panel(15, cfg.leftTitle, cfg.leftCats, cfg.leftV08, cfg.leftV06, cfg.leftRefs, "#0D7A5F") +
-    drawS4Panel(575, cfg.rightTitle, cfg.rightCats, cfg.rightV08, cfg.rightV06, cfg.rightRefs, "#2B4C7E");
-  document.getElementById("s4Note").innerHTML = cfg.note;
-
-  document.getElementById("vL2").className = (s4View === "l2") ? "btn" : "btn sec";
-  document.getElementById("vFull").className = (s4View === "full") ? "btn" : "btn sec";
-  document.getElementById("dBoth").className = (s4Dose === "both") ? "btn" : "btn sec";
-  document.getElementById("dMatch").className = (s4Dose === "matched") ? "btn" : "btn sec";
-}
-function setS4View(v) { s4View = v; renderS4(); }
-function setS4Dose(d) { s4Dose = d; renderS4(); }
-
-// ======================== SLIDE 5: INTERACTIVE ONION PEEL ========================
-let peelIdx = 1, peelTmr = null;
-const PEEL_META = [
-  {
-    lbl: "ACTIVE · L0_FULL (WITH CHAT PROSE)",
-    badge: "0.790 / 0.804", badgeCol: "#0D7A5F", badgeBg: "#E3F4EE",
-    explain: "<strong>L0 Full Output:</strong> Includes chat wrapper, RST headers, comments, and Python code. Both cross-family directions clear ~0.80 AUROC at <code>k=20</code>."
-  },
-  {
-    lbl: "ACTIVE · L2_CODE_RAW (NO CHAT PROSE)",
-    badge: "L→Q 0.922 · Q→L 0.765", badgeCol: "#2B4C7E", badgeBg: "#EAEFF7",
-    explain: "<strong>L2 Survival:</strong> Chat prose is completely stripped, yet comments, docstrings, and block length preserve <code>L → Q = 0.922</code> (<code>0.824</code> at equal KL) and <code>Q → L = 0.765</code>."
-  },
-  {
-    lbl: "ACTIVE · L3_PURE_CODE (SYNTAX ONLY)",
-    badge: "COLLAPSE 0.261 / 0.669", badgeCol: "#9F2B48", badgeBg: "#F9ECEF",
-    explain: "<strong>L3 Clean Collapse:</strong> Stripping comments/docstrings drops <code>Q → L</code> to <code>0.261</code> (= <code>rand 0.271</code>) and <code>L → Q</code> to <code>0.669</code> (= <code>SURF7 0.667</code>). Signal lives in NL scaffolding, not raw AST."
-  }
-];
-
-function renderPeel() {
-  const xs = [85, 250, 415];
-  const yTop = 30, yBot = 242; // 0.15 .. 1.02
-  const yMap = v => yBot - ((v - 0.15) / 0.87) * (yBot - yTop);
-  const lq = [0.790, 0.922, 0.669], ql = [0.804, 0.765, 0.261], sf = [0.528, 0.656, 0.644], rd = [0.584, 0.355, 0.271];
-
-  let out = `<rect x="44" y="${yTop}" width="520" height="${yBot - yTop}" fill="#FAFBF9" stroke="#E1E6E1" rx="3" />`;
-  [0.2, 0.4, 0.6, 0.8, 1.0].forEach(yv => {
-    const yy = yMap(yv);
-    out += `<line x1="44" y1="${yy}" x2="564" y2="${yy}" stroke="#E6EBE7" />`;
-    out += `<text x="37" y="${yy + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7D8D84">${yv.toFixed(1)}</text>`;
-  });
-
-  // Highlight active column + L3 collapse shade
-  out += `<rect x="375" y="${yTop}" width="189" height="${yBot - yTop}" fill="#F9ECEF" opacity="0.55" />`;
-  out += `<rect x="${xs[peelIdx] - 30}" y="${yTop}" width="60" height="${yBot - yTop}" fill="#E3F4EE" opacity="0.45" stroke="#84C9B3" stroke-dasharray="3 3" />`;
-
-  out += `<line x1="44" y1="${yMap(0.5)}" x2="564" y2="${yMap(0.5)}" stroke="#7D8D84" stroke-dasharray="3 3" />`;
-  out += `<text x="250" y="${yMap(0.5) - 4}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#7D8D84">Chance 0.50</text>`;
-
-  const poly = arr => arr.map((v, i) => `${i === 0 ? "M" : "L"} ${xs[i]} ${yMap(v)}`).join(" ");
-  out += `<path d="${poly(sf)}" fill="none" stroke="#B47B1B" stroke-width="1.9" stroke-dasharray="6 4" />`;
-  out += `<path d="${poly(rd)}" fill="none" stroke="#9F2B48" stroke-width="1.9" stroke-dasharray="3 4" />`;
-  out += `<path d="${poly(ql)}" fill="none" stroke="#2B4C7E" stroke-width="2.8" />`;
-  out += `<path d="${poly(lq)}" fill="none" stroke="#0D7A5F" stroke-width="2.8" />`;
-
-  [0, 1, 2].forEach(i => {
-    const r = (i === peelIdx) ? 6.5 : 4.2;
-    out += `<circle cx="${xs[i]}" cy="${yMap(lq[i])}" r="${r}" fill="#0D7A5F" stroke="#FFF" stroke-width="1.5" />`;
-    out += `<circle cx="${xs[i]}" cy="${yMap(ql[i])}" r="${r}" fill="#2B4C7E" stroke="#FFF" stroke-width="1.5" />`;
-    out += `<circle cx="${xs[i]}" cy="${yMap(sf[i])}" r="${r - 1}" fill="#B47B1B" />`;
-    out += `<circle cx="${xs[i]}" cy="${yMap(rd[i])}" r="${r - 1}" fill="#9F2B48" />`;
-  });
-
-  // Annotations
-  out += `<text x="${xs[0]}" y="${yMap(lq[0]) + 17}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#0D7A5F">0.790</text>`;
-  out += `<text x="${xs[0]}" y="${yMap(ql[0]) - 10}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#2B4C7E">0.804</text>`;
-  out += `<text x="${xs[1]}" y="${yMap(lq[1]) - 10}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="800" fill="#0D7A5F">0.922</text>`;
-  out += `<text x="${xs[1]}" y="${yMap(ql[1]) - 10}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#2B4C7E">0.765</text>`;
-
-  out += `<text x="426" y="${yMap(lq[2]) - 10}" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="700" fill="#0D7A5F">L→Q 0.669 (SURF7 0.667)</text>`;
-  out += `<text x="426" y="${yMap(sf[2]) + 14}" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="700" fill="#B47B1B">Q→L SURF7 0.644</text>`;
-  out += `<text x="426" y="${yMap(rd[2]) - 7}" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#9F2B48">rand 0.271</text>`;
-  out += `<text x="426" y="${yMap(ql[2]) + 11}" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="800" fill="#2B4C7E">Q→L 0.261</text>`;
-
-  ["L0: Full Text", "L2: Code+Comments", "L3: Pure Code"].forEach((lb, i) => {
-    out += `<text x="${xs[i]}" y="${yBot + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="${i === peelIdx ? 800 : 600}" fill="${i === peelIdx ? "#121916" : "#7D8D84"}">${lb}</text>`;
-  });
-  document.getElementById("s5Svg").innerHTML = out;
-
-  // Code peeler dimming
-  document.querySelectorAll("#peelCodeBox .peel-line").forEach(el => {
-    const tier = Number(el.dataset.tier);
-    el.classList.toggle("dimmed", tier < peelIdx);
-  });
-
-  const m = PEEL_META[peelIdx];
-  document.getElementById("peelLabel").textContent = m.lbl;
-  const b = document.getElementById("peelBadge");
-  b.textContent = m.badge;
-  b.style.color = m.badgeCol;
-  b.style.background = m.badgeBg;
-  document.getElementById("peelExplain").innerHTML = m.explain;
-
-  [0, 1, 2].forEach(i => {
-    document.getElementById("pBtn" + i).className = (i === peelIdx) ? "btn" : "btn sec";
-  });
-}
-function setPeel(i) { pausePeel(); peelIdx = i; renderPeel(); }
-function pausePeel() { if (peelTmr) { clearInterval(peelTmr); peelTmr = null; } }
-function animatePeel() {
-  pausePeel();
-  peelIdx = 0;
-  renderPeel();
-  peelTmr = setInterval(() => {
-    if (peelIdx >= 2) { pausePeel(); return; }
-    peelIdx++;
-    renderPeel();
-  }, 1100);
-}
-
-// Init
-renderTrace();
-renderS4();
-renderPeel();
-if (window.location.hash && /^#[1-7]$/.test(window.location.hash)) {
-  goSlide(Number(window.location.hash.slice(1)));
-}
 </script>
 </body>
 </html>
