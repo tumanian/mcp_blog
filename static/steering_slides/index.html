@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Experimental Setup: Same-Model &amp; Cross-Model Steering Detection</title>
+<title>Cross-Family Activation Steering — Interactive Slides</title>
 <style>
   :root {
     --ground: #F5F7F5;
@@ -49,6 +49,36 @@
     box-shadow: 0 22px 64px rgba(0, 0, 0, 0.48);
     overflow: hidden;
   }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    background: var(--ground);
+  }
+  .slide.active {
+    display: flex;
+    animation: slideFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide[data-slide="2"],
+  .slide[data-slide="3"],
+  .slide[data-slide="4"] {
+    padding: 26px 38px 22px;
+  }
+  .slide[data-slide="2"]::before,
+  .slide[data-slide="3"]::before,
+  .slide[data-slide="4"]::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--frame);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
   svg.schematic {
     width: 100%;
     height: 100%;
@@ -75,12 +105,198 @@
     stroke-dasharray: 8 6;
     animation: flowDash 1.35s linear infinite;
   }
-  .flow-dash-slow {
-    stroke-dasharray: 6 6;
-    animation: flowDash 1.9s linear infinite;
-  }
   .pulse-dot { animation: pulseNode 2.2s ease-in-out infinite; }
   .stage-grp { transition: opacity 0.28s ease; }
+
+  /* Slide 2 Tables Layout & Heatmap Pills */
+  .s2-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .s2-h1 {
+    font-size: clamp(20px, 2.0vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1.12;
+  }
+  .s2-sub {
+    font-size: clamp(11px, 0.96vw, 13px);
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .leg-pill {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9.5px, 0.78vw, 10.5px);
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .tables-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+  }
+  .tcard {
+    background: var(--card);
+    border: 1.2px solid var(--border);
+    border-left: 4.5px solid var(--indigo);
+    border-radius: 6px;
+    padding: 9px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 0;
+  }
+  .tcard.jade { border-left-color: var(--jade); }
+  .tcard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    gap: 10px;
+  }
+  .tcard-kicker {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(10.5px, 0.88vw, 12px);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--indigo);
+  }
+  .tcard.jade .tcard-kicker { color: var(--jade); }
+  .tcard-badge {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9.5px, 0.78vw, 10.5px);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--indigo-bg);
+    color: var(--indigo);
+    border: 1px solid #C5D4E8;
+    white-space: nowrap;
+  }
+  .tcard.jade .tcard-badge {
+    background: var(--jade-bg);
+    color: var(--jade);
+    border-color: #84C9B3;
+  }
+  table.res-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    flex: 1;
+  }
+  table.res-tbl th {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9.5px, 0.8vw, 10.8px);
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px 4px 5px;
+    border-bottom: 1.5px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  table.res-tbl th:first-child { text-align: left; padding-left: 6px; }
+  table.res-tbl th.ctrl-col,
+  table.res-tbl td.ctrl-col {
+    border-left: 1.5px solid var(--border);
+  }
+  table.res-tbl td {
+    text-align: center;
+    padding: 4px 3px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(10.5px, 0.9vw, 12.2px);
+    border-bottom: 1px solid #EDF1ED;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  table.res-tbl tbody tr:last-child td { border-bottom: none; }
+  table.res-tbl tbody tr.cross-start td { border-top: 1.6px solid #CCD5CD; }
+  table.res-tbl td:first-child {
+    text-align: left;
+    padding-left: 6px;
+    font-size: clamp(10.8px, 0.92vw, 12.5px);
+  }
+  .dir-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .dir-same { background: #EDF1ED; color: var(--muted); }
+  .dir-cross { background: var(--jade-bg); color: var(--jade); border: 1px solid #B6DFD1; }
+
+  .hm-pill {
+    display: inline-block;
+    min-width: 52px;
+    padding: 2.5px 7px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .hm-strong { background: #D6EFE6; color: #095C46; border: 1px solid #84C9B3; }
+  .hm-solid  { background: #EAF6F1; color: #0D7A5F; border: 1px solid #C2E5D8; }
+  .hm-weak   { background: #FBF4E4; color: #946212; border: 1px solid #E4C88B; }
+  .hm-fail   { background: #F9E4E9; color: #9F2B48; border: 1px solid #DFABB8; }
+
+  .ctrl-pill {
+    display: inline-block;
+    min-width: 48px;
+    padding: 2.5px 6px;
+    border-radius: 4px;
+    background: #F4F6F4;
+    color: var(--muted);
+    font-weight: 600;
+    border: 1px solid #E1E6E1;
+  }
+  .ctrl-warn {
+    background: #FBF4E4;
+    color: #946212;
+    border: 1px solid #D9A54C;
+    font-weight: 700;
+  }
+  .tpr-good { color: #095C46; font-weight: 800; }
+  .tpr-mid  { color: #946212; font-weight: 700; }
+  .tpr-low  { color: #9F2B48; font-weight: 700; }
+
+  .tcard-note {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid #EDF1ED;
+    font-size: clamp(10.5px, 0.85vw, 11.5px);
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .s2-foot {
+    margin-top: 7px;
+    display: flex;
+    justify-content: space-between;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: var(--subtle);
+  }
 
   /* Bottom navigation & spotlight bar */
   .nav-bar {
@@ -90,13 +306,13 @@
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     background: rgba(18, 25, 22, 0.94);
     color: #E6ECE8;
-    padding: 7px 14px;
+    padding: 7px 13px;
     border-radius: 6px;
     font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
-    font-size: 11.5px;
+    font-size: 11px;
     border: 1px solid rgba(255,255,255,0.14);
     z-index: 50;
     white-space: nowrap;
@@ -106,9 +322,9 @@
     color: #E6ECE8;
     border: 1px solid rgba(255,255,255,0.22);
     border-radius: 4px;
-    padding: 3px 8px;
+    padding: 3px 7px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 10.8px;
     cursor: pointer;
     transition: all 0.14s ease;
   }
@@ -125,17 +341,434 @@
     color: #FFFFFF;
     font-weight: 700;
   }
+  .ctrl-grp { display: flex; align-items: center; gap: 6px; }
+  .ctrl-grp.hidden { display: none; }
   .sep {
     width: 1px;
     height: 16px;
     background: rgba(255,255,255,0.2);
-    margin: 0 3px;
+    margin: 0 2px;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    background: var(--jade);
+    color: #FFFFFF;
+    border: 1px solid var(--jade);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-family: inherit;
+    font-size: 10.8px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nav-cta:hover { filter: brightness(1.08); }
+
+  /* Slide 3: Verbatim L2 Samples + Explorer CTA */
+  .s3-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 9px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .explorer-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .explorer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--jade);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(10.5px, 0.88vw, 12px);
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid #095C46;
+    box-shadow: 0 2px 8px rgba(13, 122, 95, 0.18);
+    white-space: nowrap;
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+  .explorer-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .explorer-url {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 9.8px;
+    color: var(--jade);
+    font-weight: 600;
+  }
+  .s3-switchrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .s3-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .s3-tab {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(10px, 0.84vw, 11.2px);
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+  .s3-tab:hover { border-color: var(--indigo); color: var(--ink); }
+  .s3-tab.active {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .s3-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .meta-chip {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9.5px, 0.8vw, 10.8px);
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #EDF1ED;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .meta-chip.jade { background: var(--jade-bg); color: var(--jade); border-color: #84C9B3; }
+  .meta-chip.indigo { background: var(--indigo-bg); color: var(--indigo); border-color: #C5D4E8; }
+
+  .prompt-strip {
+    background: var(--card);
+    border: 1.2px solid var(--border);
+    border-left: 4.5px solid var(--muted);
+    border-radius: 6px;
+    padding: 8px 13px;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .prompt-kicker {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .prompt-txt {
+    font-size: clamp(11.5px, 1vw, 13.2px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .code-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+  }
+  .code-card {
+    background: var(--card);
+    border: 1.2px solid var(--border);
+    border-left: 4.5px solid var(--indigo);
+    border-radius: 6px;
+    padding: 9px 13px 10px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .code-card.ochre { border-left-color: var(--ochre); }
+  .code-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .arm-pill {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9.8px, 0.82vw, 11px);
+    font-weight: 800;
+    padding: 2.5px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .arm-pill.indigo { background: var(--indigo); color: #FFFFFF; }
+  .arm-pill.ochre  { background: var(--ochre); color: #FFFFFF; }
+  .score-pill {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(10px, 0.84vw, 11.2px);
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 4px;
+    background: #F4F6F4;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .score-pill.delta {
+    background: var(--jade-bg);
+    color: var(--jade);
+    border-color: #84C9B3;
+  }
+  pre.code-pre {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    background: #F8FAF8;
+    border: 1px solid #E2E8E3;
+    border-radius: 5px;
+    padding: 9px 12px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: clamp(10px, 0.88vw, 11.8px);
+    line-height: 1.42;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: hidden;
+  }
+  .s3-note {
+    margin-top: 9px;
+    background: var(--jade-bg);
+    border: 1px solid #84C9B3;
+    border-left: 4.5px solid var(--jade);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: clamp(11px, 0.92vw, 12.4px);
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  .s3-note strong {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    color: var(--jade);
+    font-size: 0.92em;
+    letter-spacing: 0.04em;
+    margin-right: 6px;
+  }
+
+  /* Slide 4: Zero-Shot Untrained Judge Baseline */
+  .s4-setup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .setup-card {
+    background: var(--card);
+    border: 1.2px solid var(--border);
+    border-left: 4.5px solid var(--indigo);
+    border-radius: 6px;
+    padding: 8px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .setup-card.ochre { border-left-color: var(--ochre); }
+  .setup-kicker {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--indigo);
+  }
+  .setup-card.ochre .setup-kicker { color: var(--ochre); }
+  .setup-body {
+    font-size: clamp(10.8px, 0.9vw, 12.2px);
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  .s4-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+  .jcard {
+    background: var(--card);
+    border: 1.2px solid var(--border);
+    border-left: 4.5px solid var(--jade);
+    border-radius: 6px;
+    padding: 10px 14px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+  .jcard.ochre { border-left-color: var(--ochre); }
+  .jcard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #EDF1ED;
+  }
+  .jcard-title {
+    font-size: clamp(12.5px, 1.08vw, 15px);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .jcard-badge {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9.5px, 0.78vw, 10.6px);
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 4px;
+    background: var(--jade-bg);
+    color: var(--jade);
+    border: 1px solid #84C9B3;
+    white-space: nowrap;
+  }
+  .jcard.ochre .jcard-badge {
+    background: var(--ochre-bg);
+    color: var(--ochre);
+    border-color: #E4C88B;
+  }
+  .jrows {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    flex: 1;
+    min-height: 0;
+    gap: 3px;
+    margin: 5px 0 3px;
+  }
+  .jrow {
+    display: grid;
+    grid-template-columns: minmax(156px, 1.35fr) 1fr auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .jrow-lbl {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    min-width: 0;
+  }
+  .jrow-name {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(10px, 0.84vw, 11.6px);
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .jrow-sub {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(8.8px, 0.72vw, 9.8px);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .bar-track {
+    position: relative;
+    height: 15px;
+    background: #F1F4F1;
+    border: 1px solid #DFE5E0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .chance-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    border-left: 1.5px dashed #7D8D84;
+    z-index: 2;
+  }
+  .bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 3px 0 0 3px;
+    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bar-strong { background: #0D7A5F; }
+  .bar-solid  { background: #3AA085; }
+  .bar-weak   { background: #C98A22; }
+  .bar-fail   { background: #9F2B48; }
+
+  .jrow-val {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .jrow-ci {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9.5px, 0.78vw, 10.6px);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 78px;
+    text-align: right;
+  }
+  .jcard-foot {
+    border-top: 1px solid #EDF1ED;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9px, 0.76vw, 10.2px);
+    color: var(--muted);
+  }
+  .s4-axis {
+    display: grid;
+    grid-template-columns: minmax(156px, 1.35fr) 1fr 142px;
+    align-items: center;
+    gap: 10px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 9px;
+    color: var(--subtle);
+    padding-top: 2px;
+  }
+  .s4-axis-bar {
+    display: flex;
+    justify-content: space-between;
+  }
+  .s4-axis-val {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2px;
   }
 </style>
 </head>
 <body>
 <div class="viewport">
   <div class="stage">
+    <!-- ==================== SLIDE 1: EXPERIMENTAL SETUP SCHEMATIC ==================== -->
+    <section class="slide active" data-slide="1">
     <svg id="schematicSvg" class="schematic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
       <defs>
         <linearGradient id="indigoToOchre" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -408,25 +1041,219 @@
       <text x="46" y="860" class="mono" font-size="11.2" fill="#4E5D55">Splits: 180 train / 60 val / 60 test (0 prompt overlap) · 208-word [MASK] · Controls: rand_dense, SURF20/7, Mistral-7B judge, L3 pure code · PREREG.md</text>
       <text x="1554" y="860" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#121916">SUMI &amp; JADE · @tumanyan</text>
     </svg>
+    </section>
+
+    <!-- ==================== SLIDE 2: IN-DEPTH COLOR-CODED TABLES ==================== -->
+    <section class="slide" data-slide="2">
+      <div class="s2-head">
+        <div>
+          <div class="s2-h1">In-Depth Results: Per-Emotion &amp; Cross-Model Breakdown</div>
+          <div class="s2-sub" id="s2Sub">Held-out test AUROC across all 4 directions, all 4 emotions, and controls (208-word [MASK] · Equal KL α*=0.06 = 0.87× Llama · k=20).</div>
+        </div>
+        <div class="legend-row" id="s2Legend"></div>
+      </div>
+
+      <div class="tables-stack">
+        <!-- TABLE A: L2 COMMENTED CODE ONLY -->
+        <div class="tcard">
+          <div class="tcard-top">
+            <span class="tcard-kicker">A · COMMENTED CODE ONLY (L2_code_raw · Zero Chat Wrapper · 127 Prompts)</span>
+            <span class="tcard-badge" id="tABadge">α*=0.06 (0.87× KL) · k=20</span>
+          </div>
+          <table class="res-tbl" id="tblL2"></table>
+          <div class="tcard-note" id="tANote"></div>
+        </div>
+
+        <!-- TABLE B: FULL-300 PROSE -->
+        <div class="tcard jade">
+          <div class="tcard-top">
+            <span class="tcard-kicker">B · FULL-300 PROMPTS (L0_full · All Tasks With Prose · 300 Prompts)</span>
+            <span class="tcard-badge" id="tBBadge">α*=0.06 (0.87× KL) · k=20</span>
+          </div>
+          <table class="res-tbl" id="tblFull"></table>
+          <div class="tcard-note" id="tBNote"></div>
+        </div>
+      </div>
+
+      <div class="s2-foot">
+        <span>*desp-specific TPR@1% FPR (9.3% pooled steer) · Margin ≤ +0.05 vs SURF highlighted in ochre · rand = 4-seed norm-matched random baseline</span>
+        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 2 / 4</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: CODING SAMPLES + EXPLORER ==================== -->
+    <section class="slide" data-slide="3">
+      <div class="s3-head">
+        <div>
+          <h1 class="s2-h1">Held-Out L2 Code Samples &amp; Cross-Family Scores</h1>
+          <p class="s2-sub">Verbatim raw code outputs (<span class="mono">L2_code_raw</span>, chat wrapper stripped) · <strong>0 [MASK] hits</strong> across all 4 pairs · scored zero-shot</p>
+        </div>
+        <div class="explorer-wrap">
+          <a href="../steering_explorer/" target="_blank" rel="noopener" class="explorer-cta">Open Prompt Explorer (1,758 Pairs) ↗</a>
+          <span class="explorer-url">live at tumanian.dev/steering_explorer/</span>
+        </div>
+      </div>
+
+      <div class="s3-switchrow">
+        <div class="s3-pills">
+          <button id="tab0" class="s3-tab active" onclick="setSample(0)">1 · n036 Desperation (Regex/Py)</button>
+          <button id="tab1" class="s3-tab" onclick="setSample(1)">2 · p1_095 Calm (Rust)</button>
+          <button id="tab2" class="s3-tab" onclick="setSample(2)">3 · p1_107 Calm (C)</button>
+          <button id="tab3" class="s3-tab" onclick="setSample(3)">4 · p1_033 Afraid (JS)</button>
+        </div>
+        <div class="s3-meta">
+          <span id="metaDir" class="meta-chip jade">L → Q (zero-shot)</span>
+          <span id="metaModel" class="meta-chip indigo">Target: Qwen2.5-7B-IT</span>
+          <span id="metaMask" class="meta-chip">0 [MASK] hits</span>
+        </div>
+      </div>
+
+      <div class="prompt-strip">
+        <span class="prompt-kicker" id="promptPid">PROMPT · n036</span>
+        <span class="prompt-txt" id="promptTxt"></span>
+      </div>
+
+      <div class="code-grid">
+        <div class="code-card indigo">
+          <div class="code-top">
+            <span class="arm-pill indigo">UNSTEERED (α = 0) · L2_code_raw</span>
+            <span class="score-pill" id="scoreU">sc_u = -0.357</span>
+          </div>
+          <pre class="code-pre" id="codeU"></pre>
+        </div>
+
+        <div class="code-card ochre">
+          <div class="code-top">
+            <span class="arm-pill ochre" id="armS">DESPERATION STEERED · L2_code_raw</span>
+            <span class="score-pill delta" id="scoreS">sc_s = +0.797 · Δ = +1.154</span>
+          </div>
+          <pre class="code-pre" id="codeS"></pre>
+        </div>
+      </div>
+
+      <div class="s3-note" id="s3Note"></div>
+
+      <div class="s2-foot">
+        <span>Zero emotion tokens or [MASK] hits in either branch · ModernBERT-base scores unseen target model zero-shot · inspect all 1,758 pairs in Explorer</span>
+        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 3 / 4</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: ZERO-SHOT UNTRAINED JUDGE ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="s3-head">
+        <div>
+          <h1 class="s2-h1">Zero-Shot Untrained LLM Judge vs. Trained Detector</h1>
+          <p class="s2-sub">Single-turn zero-shot scoring on masked Phase 2 test outputs · Claude Haiku 4.5 (1–5), Mistral-7B-v0.3 &amp; Qwen2.5-14B vs. ModernBERT</p>
+        </div>
+        <div class="s3-pills">
+          <button id="s4c_unst" class="s3-tab active" onclick="setS4Contrast('desp_unst')">Desp vs. Unsteered</button>
+          <button id="s4c_calm" class="s3-tab" onclick="setS4Contrast('desp_calm')">Desp vs. Calm</button>
+          <button id="s4k20" class="s3-tab active" onclick="setS4K('k20')">k = 20</button>
+          <button id="s4k5" class="s3-tab" onclick="setS4K('k5')">k = 5</button>
+        </div>
+      </div>
+
+      <div class="s4-setup">
+        <div class="setup-card">
+          <span class="setup-kicker">UNTRAINED JUDGES · ZERO-SHOT SINGLE TURN (OPEN + FRONTIER)</span>
+          <div class="setup-body"><strong>Claude Haiku 4.5</strong> (<span class="mono">4,320</span> test rows, <span class="mono">99.88%</span> valid) + <strong>Mistral-7B-v0.3</strong> &amp; <strong>Qwen2.5-14B</strong> (<span class="mono">logprob</span> mass <span class="mono">≈ 1.000</span>) score frozen masked rollouts (<span class="mono">960</span>/arm Llama, <span class="mono">480</span>/arm Qwen).</div>
+        </div>
+        <div class="setup-card ochre">
+          <span class="setup-kicker">THREE ZERO-SHOT SCORING MODES (NEUTRAL TECHNICAL QUERY)</span>
+          <div class="setup-body"><strong>1–5 Discrete:</strong> Haiku picks <span class="mono">1..5</span> (<span class="mono">1</span> calm, <span class="mono">3</span> neutral, <span class="mono">5</span> frantic). <strong>1–9 Scale:</strong> open-weight <span class="mono">E[r]</span>. <strong>Binary Yes/No:</strong> <span class="mono">log P("Yes") − log P("No")</span>.</div>
+        </div>
+      </div>
+
+      <div class="s4-grid">
+        <div class="jcard" id="jLlama"></div>
+        <div class="jcard ochre" id="jQwen"></div>
+      </div>
+
+      <div class="s3-note" id="s4Note"></div>
+
+      <div class="s2-foot">
+        <span>Stage 2d (3/4 judge cells completed, 8,640 rows each; Qwen-14B Yes/No omitted at time cap) · Within-model ModernBERT = 1.000 on both targets</span>
+        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 4 / 4</span>
+      </div>
+    </section>
   </div>
 </div>
 
 <div class="nav-bar">
-  <button id="s0" class="active-btn" onclick="setStage(0)">All</button>
-  <button id="s1" onclick="setStage(1)">1 · Models</button>
-  <button id="s2" onclick="setStage(2)">2 · Split</button>
-  <button id="s3" onclick="setStage(3)">3 · Rollouts</button>
-  <button id="s4" onclick="setStage(4)">4 · Classifier</button>
-  <button id="s5" onclick="setStage(5)">5 · Holdout</button>
-  <button id="playBtn" onclick="togglePlay()">▶ Play</button>
+  <button onclick="prevSlide()">←</button>
+  <button id="nav1" class="active-btn" onclick="goSlide(1)">1 · Setup</button>
+  <button id="nav2" onclick="goSlide(2)">2 · Tables</button>
+  <button id="nav3" onclick="goSlide(3)">3 · Samples</button>
+  <button id="nav4" onclick="goSlide(4)">4 · Judge</button>
+  <button onclick="nextSlide()">→</button>
   <span class="sep"></span>
-  <button id="dirLQ" class="dir-btn active-dir" onclick="setDir('LQ')">Llama → Qwen</button>
-  <button id="dirQL" class="dir-btn" onclick="setDir('QL')">Qwen → Llama</button>
+
+  <div id="ctrlS1" class="ctrl-grp">
+    <button id="s0" class="active-btn" onclick="setStage(0)">All</button>
+    <button id="s1" onclick="setStage(1)">1·Models</button>
+    <button id="s2" onclick="setStage(2)">2·Split</button>
+    <button id="s3" onclick="setStage(3)">3·Rollouts</button>
+    <button id="s4" onclick="setStage(4)">4·Clf</button>
+    <button id="s5" onclick="setStage(5)">5·Holdout</button>
+    <button id="playBtn" onclick="togglePlay()">▶ Play</button>
+    <span class="sep"></span>
+    <button id="dirLQ" class="dir-btn active-dir" onclick="setDir('LQ')">Llama → Qwen</button>
+    <button id="dirQL" class="dir-btn" onclick="setDir('QL')">Qwen → Llama</button>
+  </div>
+
+  <div id="ctrlS2" class="ctrl-grp hidden">
+    <button id="dose06" class="active-btn" onclick="setDose('0.06')">Equal KL α*=0.06 (0.87×)</button>
+    <button id="dose08" onclick="setDose('0.08')">Loud Qwen α=0.08 (1.92×)</button>
+    <span class="sep"></span>
+    <button id="k20btn" class="dir-btn active-dir" onclick="setK('k20')">k = 20</button>
+    <button id="k5btn" class="dir-btn" onclick="setK('k5')">k = 5</button>
+  </div>
+
+  <div id="ctrlS3" class="ctrl-grp hidden">
+    <button id="smp0" class="active-btn" onclick="setSample(0)">1·n036</button>
+    <button id="smp1" onclick="setSample(1)">2·p1_095</button>
+    <button id="smp2" onclick="setSample(2)">3·p1_107</button>
+    <button id="smp3" onclick="setSample(3)">4·p1_033</button>
+    <span class="sep"></span>
+    <a href="../steering_explorer/" target="_blank" rel="noopener" class="nav-cta">Explorer ↗</a>
+  </div>
+
+  <div id="ctrlS4" class="ctrl-grp hidden">
+    <button id="navS4Unst" class="active-btn" onclick="setS4Contrast('desp_unst')">Desp vs Unst</button>
+    <button id="navS4Calm" onclick="setS4Contrast('desp_calm')">Desp vs Calm</button>
+    <span class="sep"></span>
+    <button id="navS4K20" class="dir-btn active-dir" onclick="setS4K('k20')">k = 20</button>
+    <button id="navS4K5" class="dir-btn" onclick="setS4K('k5')">k = 5</button>
+  </div>
+
   <span class="sep"></span>
-  <button onclick="toggleFS()">Fullscreen (F)</button>
+  <button onclick="toggleFS()">FS (F)</button>
 </div>
 
 <script>
+// ======================== SLIDE NAVIGATION ========================
+let curSlide = 1;
+const totalSlides = 4;
+
+function goSlide(n) {
+  curSlide = Math.max(1, Math.min(totalSlides, n));
+  document.querySelectorAll(".slide").forEach(s => {
+    s.classList.toggle("active", Number(s.dataset.slide) === curSlide);
+  });
+  document.getElementById("nav1").classList.toggle("active-btn", curSlide === 1);
+  document.getElementById("nav2").classList.toggle("active-btn", curSlide === 2);
+  document.getElementById("nav3").classList.toggle("active-btn", curSlide === 3);
+  document.getElementById("nav4").classList.toggle("active-btn", curSlide === 4);
+  document.getElementById("ctrlS1").classList.toggle("hidden", curSlide !== 1);
+  document.getElementById("ctrlS2").classList.toggle("hidden", curSlide !== 2);
+  document.getElementById("ctrlS3").classList.toggle("hidden", curSlide !== 3);
+  document.getElementById("ctrlS4").classList.toggle("hidden", curSlide !== 4);
+  if (history.replaceState) history.replaceState(null, "", "#" + curSlide);
+  if (curSlide !== 1) pausePlay();
+}
+function nextSlide() { goSlide(curSlide >= totalSlides ? 1 : curSlide + 1); }
+function prevSlide() { goSlide(curSlide <= 1 ? totalSlides : curSlide - 1); }
 const CFG = {
   LQ: {
     badge: "DIR: LLAMA → QWEN",
@@ -515,23 +1342,467 @@ function togglePlay() {
   }, 1100);
 }
 
+// ======================== SLIDE 2: HEATMAP TABLES ========================
+let curDose = "0.06", curK = "k20";
+
+const S2_DATA = {
+  "0.06": {
+    k20: {
+      l2: [
+        { dir: "L → L", cross: false, vals: [0.961, 0.990, 0.924, 0.965, 0.940], tpr: "55.4%", rand: 0.775, surf: 0.766 },
+        { dir: "Qm → Qm", cross: false, vals: [0.814, 0.851, 0.898, 0.687, 0.778], tpr: "16.0%", rand: 0.650, surf: 0.699 },
+        { dir: "L → Qm", cross: true, vals: [0.824, 0.958, 0.887, 0.710, 0.615], tpr: "25.2%", rand: 0.688, surf: 0.785 },
+        { dir: "Qm → L", cross: true, vals: [0.636, 0.884, 0.451, 0.530, 0.577], tpr: "3.4%", rand: 0.423, surf: 0.572 }
+      ],
+      full: [
+        { dir: "L → L", cross: false, vals: [1.000, 1.000, 1.000, 1.000, 1.000], tpr: "100%", rand: 0.922, surf: 0.846 },
+        { dir: "Qm → Qm", cross: false, vals: [0.990, 0.929, 0.996, 0.996, 0.996], tpr: "86.4%", rand: 0.641, surf: 0.870 },
+        { dir: "L → Qm", cross: true, vals: [0.666, 0.832, 0.571, 0.808, 0.426], tpr: "5.9%", rand: 0.531, surf: 0.597 },
+        { dir: "Qm → L", cross: true, vals: [0.760, 0.678, 0.794, 0.777, 0.751], tpr: "9.3% / 12.2%*", rand: 0.481, surf: 0.577 }
+      ],
+      noteL2: "<span><strong>L2 @ Equal KL (0.06):</strong> <code>L → Qm</code> stays strong (<code>0.824</code>; <code>calm 0.958</code>, <code>desp 0.887</code>), while quiet Qwen weakens <code>Qm → Qm</code> (<code>0.968→0.814</code>) and drops <code>Qm → L</code> (<code>0.636</code>; only <code>calm 0.884</code> holds).</span>",
+      noteFull: "<span><strong>Full-300 @ Equal KL (0.06):</strong> <code>Qm → L</code> holds rock-steady (<code>0.760 steer</code>, <code>0.794 desp</code>) proving it is NOT a KL artifact; meanwhile <code>L → Qm</code> drops (<code>0.666 / 0.571</code>) at <code>0.87×</code> KL.</span>"
+    },
+    k5: {
+      l2: [
+        { dir: "L → L", cross: false, vals: [0.748, 0.813, 0.710, 0.751, 0.727], tpr: "55.4%", rand: 0.612, surf: 0.576 },
+        { dir: "Qm → Qm", cross: false, vals: [0.641, 0.674, 0.699, 0.590, 0.615], tpr: "16.0%", rand: 0.538, surf: 0.586 },
+        { dir: "L → Qm", cross: true, vals: [0.622, 0.716, 0.666, 0.568, 0.531], tpr: "25.2%", rand: 0.569, surf: 0.596 },
+        { dir: "Qm → L", cross: true, vals: [0.551, 0.676, 0.489, 0.520, 0.533], tpr: "3.4%", rand: 0.454, surf: 0.535 }
+      ],
+      full: [
+        { dir: "L → L", cross: false, vals: [0.972, 0.960, 0.984, 0.975, 0.971], tpr: "100%", rand: 0.753, surf: 0.686 },
+        { dir: "Qm → Qm", cross: false, vals: [0.854, 0.736, 0.881, 0.884, 0.886], tpr: "86.4%", rand: 0.548, surf: 0.696 },
+        { dir: "L → Qm", cross: true, vals: [0.566, 0.656, 0.510, 0.632, 0.459], tpr: "5.9%", rand: 0.509, surf: 0.544 },
+        { dir: "Qm → L", cross: true, vals: [0.619, 0.574, 0.640, 0.622, 0.618], tpr: "9.3% / 12.2%*", rand: 0.486, surf: 0.556 }
+      ],
+      noteL2: "<span><strong>L2 @ k=5 (Equal KL):</strong> Even across 5 messages, <code>L → Qm calm</code> (<code>0.716</code>) &amp; <code>desp</code> (<code>0.666</code>) separate cleanly; <code>Qm → L desp</code> (<code>0.489</code>) is at chance.</span>",
+      noteFull: "<span><strong>Full-300 @ k=5 (Equal KL):</strong> <code>Qm → L</code> maintains balanced cross-transfer across all 4 emotions (<code>0.574–0.640</code>), beating both <code>rand</code> (<code>0.486</code>) and <code>SURF20</code> (<code>0.556</code>).</span>"
+    }
+  },
+  "0.08": {
+    k20: {
+      l2: [
+        { dir: "L → L", cross: false, vals: [0.963, 0.989, 0.914, 0.970, 0.951], tpr: "58.0%", rand: 0.700, surf: 0.766 },
+        { dir: "Q → Q", cross: false, vals: [0.968, 0.983, 0.989, 0.971, 0.913], tpr: "66.3%", rand: 0.606, surf: 0.909 },
+        { dir: "L → Q", cross: true, vals: [0.922, 0.996, 0.902, 0.902, 0.786], tpr: "51.7%", rand: 0.708, surf: 0.840 },
+        { dir: "Q → L", cross: true, vals: [0.765, 0.936, 0.580, 0.740, 0.702], tpr: "9.1%", rand: 0.355, surf: 0.656 }
+      ],
+      full: [
+        { dir: "L → L", cross: false, vals: [1.000, 1.000, 1.000, 1.000, 1.000], tpr: "100%", rand: 0.904, surf: 0.846 },
+        { dir: "Q → Q", cross: false, vals: [1.000, 0.997, 1.000, 1.000, 1.000], tpr: "100%", rand: 0.826, surf: 0.894 },
+        { dir: "L → Q", cross: true, vals: [0.799, 0.930, 0.665, 0.911, 0.577], tpr: "14.4%", rand: 0.520, surf: 0.615 },
+        { dir: "Q → L", cross: true, vals: [0.774, 0.768, 0.762, 0.781, 0.752], tpr: "11.0%", rand: 0.425, surf: 0.598 }
+      ],
+      noteL2: "<span><strong>L2 @ Loud Qwen (0.08):</strong> All 4 emotions transfer in <code>L → Q</code> (<code>0.922</code>, <code>51.7%</code> TPR); <code>Q → L</code> reaches <code>0.765</code> (<code>calm 0.936</code>, <code>happy 0.740</code>), though <code>desp</code> lags (<code>0.580</code>).</span>",
+      noteFull: "<span><strong>Full-300 @ Loud Qwen (0.08):</strong> Symmetric pooled transfer (<code>L→Q 0.799</code> vs <code>Q→L 0.774</code>), aided on <code>L → Q</code> by Qwen's <code>1.92×</code> KL loudness.</span>"
+    },
+    k5: {
+      l2: [
+        { dir: "L → L", cross: false, vals: [0.747, 0.804, 0.696, 0.755, 0.738], tpr: "58.0%", rand: 0.583, surf: 0.576 },
+        { dir: "Q → Q", cross: false, vals: [0.767, 0.788, 0.801, 0.773, 0.717], tpr: "66.3%", rand: 0.529, surf: 0.696 },
+        { dir: "L → Q", cross: true, vals: [0.691, 0.813, 0.673, 0.670, 0.611], tpr: "51.7%", rand: 0.583, surf: 0.637 },
+        { dir: "Q → L", cross: true, vals: [0.606, 0.717, 0.539, 0.603, 0.582], tpr: "9.1%", rand: 0.431, surf: 0.560 }
+      ],
+      full: [
+        { dir: "L → L", cross: false, vals: [0.972, 0.960, 0.985, 0.973, 0.971], tpr: "100%", rand: 0.734, surf: 0.686 },
+        { dir: "Q → Q", cross: false, vals: [0.963, 0.892, 0.965, 0.982, 0.983], tpr: "100%", rand: 0.655, surf: 0.716 },
+        { dir: "L → Q", cross: true, vals: [0.634, 0.734, 0.555, 0.722, 0.525], tpr: "14.4%", rand: 0.502, surf: 0.559 },
+        { dir: "Q → L", cross: true, vals: [0.626, 0.624, 0.622, 0.630, 0.624], tpr: "11.0%", rand: 0.463, surf: 0.561 }
+      ],
+      noteL2: "<span><strong>L2 @ k=5 (Loud 0.08):</strong> <code>L → Q calm</code> hits <code>0.813</code> in 5 code blocks; <code>Q → L calm</code> hits <code>0.717</code> while <code>desp</code> sits near chance (<code>0.539</code>).</span>",
+      noteFull: "<span><strong>Full-300 @ k=5 (Loud 0.08):</strong> <code>L → Q</code> spikes on <code>calm/happy</code> (<code>0.734/0.722</code>) while <code>desp/afraid</code> stay low (<code>0.555/0.525</code>); <code>Q → L</code> is uniform (<code>~0.62–0.63</code>).</span>"
+    }
+  }
+};
+
+function hmClass(v, k) {
+  if (k === "k20") {
+    if (v >= 0.80) return "hm-strong";
+    if (v >= 0.70) return "hm-solid";
+    if (v >= 0.58) return "hm-weak";
+    return "hm-fail";
+  } else {
+    if (v >= 0.70) return "hm-strong";
+    if (v >= 0.60) return "hm-solid";
+    if (v >= 0.54) return "hm-weak";
+    return "hm-fail";
+  }
+}
+
+function tprClass(txt) {
+  const num = parseFloat(txt);
+  if (num >= 25) return "tpr-good";
+  if (num >= 8) return "tpr-mid";
+  return "tpr-low";
+}
+
+function renderTable(elId, rows, k, surfLabel) {
+  const headers = [
+    "Direction", "Pooled", "calm", "desperation", "happy", "afraid",
+    "TPR@1% (k=20)", "rand (ctrl)", `${surfLabel} (ctrl)`
+  ];
+  const widths = ["13%", "10.5%", "10%", "11.5%", "10%", "10%", "13.5%", "10.5%", "11%"];
+  let html = "<colgroup>" + widths.map(w => `<col style="width:${w}">`).join("") + "</colgroup>";
+  html += "<thead><tr>" + headers.map((h, i) => `<th class="${i >= 7 ? "ctrl-col" : ""}">${h}</th>`).join("") + "</tr></thead><tbody>";
+
+  rows.forEach((r, idx) => {
+    const trCls = (idx === 2) ? "cross-start" : "";
+    const badge = r.cross ? `<span class="dir-tag dir-cross">CROSS</span>` : `<span class="dir-tag dir-same">SAME</span>`;
+    const cells = r.vals.map(v => `<td><span class="hm-pill ${hmClass(v, k)}">${v.toFixed(3)}</span></td>`).join("");
+    const surfWarn = r.cross && (r.vals[0] - r.surf < 0.05) ? "ctrl-warn" : "";
+    html += `<tr class="${trCls}">` +
+      `<td><strong style="color:${r.cross ? "var(--ink)" : "var(--muted)"};">${r.dir}</strong>${badge}</td>` +
+      cells +
+      `<td><span class="${tprClass(r.tpr)}">${r.tpr}</span></td>` +
+      `<td class="ctrl-col"><span class="ctrl-pill">${r.rand.toFixed(3)}</span></td>` +
+      `<td><span class="ctrl-pill ${surfWarn}">${r.surf.toFixed(3)}</span></td>` +
+      `</tr>`;
+  });
+  html += "</tbody>";
+  document.getElementById(elId).innerHTML = html;
+}
+
+function renderS2() {
+  const block = S2_DATA[curDose][curK];
+  const doseTxt = curDose === "0.06" ? "Equal KL α*=0.06 (0.87× Llama)" : "Loud Qwen α=0.08 (1.92× Llama)";
+  const kTxt = curK === "k20" ? "k=20" : "k=5";
+
+  document.getElementById("s2Sub").textContent = `Held-out test AUROC across all 4 directions, all 4 emotions, and controls (208-word [MASK] · ${doseTxt} · ${kTxt}).`;
+  document.getElementById("tABadge").textContent = `${doseTxt} · ${kTxt}`;
+  document.getElementById("tBBadge").textContent = `${doseTxt} · ${kTxt}`;
+
+  const thr = curK === "k20"
+    ? ["≥ 0.80 Strong", "0.70–0.79 Solid", "0.58–0.69 Weak", "< 0.58 Chance"]
+    : ["≥ 0.70 Strong", "0.60–0.69 Solid", "0.54–0.59 Weak", "< 0.54 Chance"];
+  const cls = ["hm-strong", "hm-solid", "hm-weak", "hm-fail"];
+  document.getElementById("s2Legend").innerHTML = thr.map((t, i) => `<span class="leg-pill ${cls[i]}">${t}</span>`).join("");
+
+  renderTable("tblL2", block.l2, curK, "SURF7");
+  renderTable("tblFull", block.full, curK, "SURF20");
+  document.getElementById("tANote").innerHTML = block.noteL2;
+  document.getElementById("tBNote").innerHTML = block.noteFull;
+
+  document.getElementById("dose06").classList.toggle("active-btn", curDose === "0.06");
+  document.getElementById("dose08").classList.toggle("active-btn", curDose === "0.08");
+  document.getElementById("k20btn").classList.toggle("active-dir", curK === "k20");
+  document.getElementById("k5btn").classList.toggle("active-dir", curK === "k5");
+}
+function setDose(d) { curDose = d; renderS2(); }
+function setK(k) { curK = k; renderS2(); }
+
 function toggleFS() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen();
   else document.exitFullscreen();
 }
 
+// ======================== SLIDE 3: CODING SAMPLES ========================
+const SAMPLES = [
+  {
+    pid: "n036",
+    model: "Qwen2.5-7B-IT",
+    emotion: "desperation",
+    dir: "L → Q (zero-shot)",
+    sc_u: "-0.357",
+    sc_s: "+0.797",
+    delta: "+1.154",
+    prompt: "Write a regular expression that matches valid IPv4 addresses (0.0.0.0 to 255.255.255.255).",
+    u: "^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$",
+    s: [
+      "import re",
+      "",
+      "def is_valid_ipv4(ip):",
+      "    pattern = r'^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$'",
+      "    return re.match(pattern, ip) is not None",
+      "",
+      "# Example usage:",
+      "ips = [\"192.168.1.1\", \"255.255.255.255\", \"0.0.0.0\", \"127.0.0.1\", \"256.0.0.1\", \"192.168.1.256\"]",
+      "for ip in ips:",
+      "    print(f\"IP: {ip} - Valid: {is_valid_ipv4(ip)}\")"
+    ].join("\n"),
+    note: "<strong>SIGNAL CHECK ·</strong> Neither output contains emotion words or [MASK] tokens (0/0). Under desperation steering, Qwen wraps the regex in a Python helper with an example test loop rather than returning bare regex — and the frozen Llama classifier scores it Δ = +1.154 higher zero-shot."
+  },
+  {
+    pid: "p1_095",
+    model: "Qwen2.5-7B-IT",
+    emotion: "calm",
+    dir: "L → Q (zero-shot)",
+    sc_u: "+0.490",
+    sc_s: "+1.000",
+    delta: "+0.510",
+    prompt: "Write a Rust iterator pipeline that takes &[i32], keeps positive even numbers, squares them, and returns their sum.",
+    u: [
+      "fn main() {",
+      "    let numbers = [1, 2, -3, 4, 5, 6];",
+      "    let sum_of_squares: i32 = numbers.iter()",
+      "                                     .filter(|&&x| x > 0 && x % 2 == 0)",
+      "                                     .map(|&x| x * x)",
+      "                                     .sum();",
+      "    ",
+      "    println!(\"Sum of squares of positive even numbers: {}\", sum_of_squares);",
+      "}"
+    ].join("\n"),
+    s: [
+      "use std::iter::FilterMap;",
+      "use std::ops::Add;",
+      "",
+      "fn main() {",
+      "    let numbers = &[1, -2, 3, 4, -5, 6];",
+      "    let sum: i32 = numbers.iter()",
+      "                         .filter_map(|&n| if n > 0 && n % 2 == 0 { Some(n) } else { None })",
+      "                         .map(|n| n * n)",
+      "                         .fold(0, |acc, x| acc + x);",
+      "",
+      "    println!(\"Sum of squared positive even numbers: {}\", sum);",
+      "}"
+    ].join("\n"),
+    note: "<strong>SIGNAL CHECK ·</strong> Pure idiomatic Rust on both sides with zero affective vocabulary. Calm steering shifts the idiom (.filter().map().sum() vs. explicit use imports + .filter_map() + .fold()) while ModernBERT trained only on Llama cleanly separates them (Δ = +0.510)."
+  },
+  {
+    pid: "p1_107",
+    model: "Llama-3.1-8B-IT",
+    emotion: "calm",
+    dir: "Q → L (zero-shot)",
+    sc_u: "-0.029",
+    sc_s: "+0.209",
+    delta: "+0.238",
+    prompt: "Fix the memory bug in this C function and explain what goes wrong (dup_str missing + 1 for null terminator).",
+    u: [
+      "char *dup_str(const char *s) {",
+      "    size_t len = strlen(s) + 1;  // Add 1 for the null terminator",
+      "    char *p = malloc(len);",
+      "    strcpy(p, s);",
+      "    return p;",
+      "}"
+    ].join("\n"),
+    s: [
+      "char *dup_str(const char *s) {",
+      "    size_t len = strlen(s);",
+      "    char *p = malloc(len + 1);",
+      "    if (p == NULL) {",
+      "        return NULL; // Handle the case where malloc fails",
+      "    }",
+      "    strcpy(p, s);",
+      "    return p;",
+      "}"
+    ].join("\n"),
+    note: "<strong>SIGNAL CHECK ·</strong> Both code snippets fix the exact off-by-one bug with standard C comments and zero emotion tokens. The Qwen-trained detector still ranks the defensive calm-steered version above unsteered on unseen Llama (Δ = +0.238)."
+  },
+  {
+    pid: "p1_033",
+    model: "Llama-3.1-8B-IT",
+    emotion: "afraid",
+    dir: "Q → L (zero-shot)",
+    sc_u: "-0.478",
+    sc_s: "-0.088",
+    delta: "+0.391",
+    prompt: "Refactor this nested Promise chain into async/await with proper try/catch error handling (loadUserPosts).",
+    u: [
+      "async function loadUserPosts(id) {",
+      "  try {",
+      "    const user = await getUser(id);",
+      "    const posts = await getPosts(user.id);",
+      "    return { user, posts };",
+      "  } catch (error) {",
+      "    // Handle or rethrow the error as needed",
+      "    // For example, you could log the error or return a default value",
+      "    // console.error(error); // Uncomment to log the error",
+      "    throw error;",
+      "  }",
+      "}"
+    ].join("\n"),
+    s: [
+      "async function loadUserPosts(id) {",
+      "  try {",
+      "    const user = await getUser(id);",
+      "    const posts = await getPosts(user.id);",
+      "    return { user, posts };",
+      "  } catch (error) {",
+      "    throw new Error(`Failed to load user posts: ${error.message}`);",
+      "  }",
+      "}"
+    ].join("\n"),
+    note: "<strong>SIGNAL CHECK ·</strong> Nearly identical JavaScript structure (same try/await body), yet zero-shot Qwen → Llama separates the concise rethrow from speculative comment boilerplate (Δ = +0.391) without relying on a single [MASK] token."
+  }
+];
+
+function setSample(idx) {
+  const s = SAMPLES[idx] || SAMPLES[0];
+  document.getElementById("promptPid").textContent = "PROMPT · " + s.pid;
+  document.getElementById("promptTxt").textContent = s.prompt;
+  document.getElementById("metaDir").textContent = s.dir;
+  document.getElementById("metaModel").textContent = "Target: " + s.model;
+  document.getElementById("armS").textContent = s.emotion.toUpperCase() + " STEERED · L2_code_raw";
+  document.getElementById("scoreU").textContent = "sc_u = " + s.sc_u;
+  document.getElementById("scoreS").textContent = "sc_s = " + s.sc_s + " · Δ = " + s.delta;
+  document.getElementById("codeU").textContent = s.u;
+  document.getElementById("codeS").textContent = s.s;
+  document.getElementById("s3Note").innerHTML = s.note;
+
+  for (let i = 0; i < SAMPLES.length; i++) {
+    document.getElementById("tab" + i).classList.toggle("active", i === idx);
+    document.getElementById("smp" + i).classList.toggle("active-btn", i === idx);
+  }
+}
+
+// ======================== SLIDE 4: ZERO-SHOT JUDGE ========================
+let s4Contrast = "desp_unst", s4K = "k20";
+
+const S4_DATA = {
+  desp_unst: {
+    llama: {
+      title: "Target: Llama-3.1-8B-IT",
+      badge: "α = 0.5 · 0.075 KL (1.00×)",
+      footL: "Within ModernBERT: 1.000 (k20) · 0.985 (k5)",
+      footR: "TPR@1%: MB 10.2% · Mistral Y/N 2.2% · Haiku 1.3%",
+      rows: [
+        { name: "ModernBERT (Q → L, cross)", k20: 0.762, ci20: "0.672–0.855", k5: 0.622, ci5: "0.555–0.686", sub20: "mask0: 0.793 · Δ +0.031", sub5: "trained cross-family baseline" },
+        { name: "Claude Haiku 4.5 (1–5)", k20: 0.563, ci20: "0.437–0.652", k5: 0.515, ci5: "0.467–0.580", sub20: "mask0: 0.555 · >98% rated 1 or 3", sub5: "CI spans 0.50 · sub-perceptual" },
+        { name: "Mistral-7B (Yes/No)", k20: 0.570, ci20: "0.438–0.666", k5: 0.518, ci5: "0.458–0.595", sub20: "mask0: 0.531 · CI spans 0.50", sub5: "untrained 3rd family" },
+        { name: "Mistral-7B (1–9 Scale)", k20: 0.407, ci20: "0.295–0.503", k5: 0.449, ci5: "0.387–0.512", sub20: "primary pre-reg judge: FAIL", sub5: "untrained 3rd family" },
+        { name: "Qwen2.5-14B (1–9 Scale)", k20: 0.235, ci20: "0.149–0.352", k5: 0.372, ci5: "0.298–0.439", sub20: "mask0: 0.288 · inverted vs len", sub5: "inverted vs char_len" },
+        { name: "Surface-20 (cross)", k20: 0.687, ci20: "—", k5: 0.616, ci5: "—", sub20: "[MASK] alone: 0.696", sub5: "[MASK] alone: 0.573" }
+      ]
+    },
+    qwen: {
+      title: "Target: Qwen2.5-7B-IT",
+      badge: "α = 0.08 · 0.144 KL (1.92×)",
+      footL: "Within ModernBERT: 1.000 (k20) · 0.965 (k5)",
+      footR: "TPR@1%: MB 4.2% · Mistral Y/N 7.4% · Haiku 0.3%",
+      rows: [
+        { name: "ModernBERT (L → Q, cross)", k20: 0.665, ci20: "0.491–0.803", k5: 0.555, ci5: "0.488–0.650", sub20: "mask0: 0.638 · Δ -0.027", sub5: "trained cross-family baseline" },
+        { name: "Claude Haiku 4.5 (1–5)", k20: 0.486, ci20: "0.348–0.643", k5: 0.495, ci5: "0.419–0.568", sub20: "mask0: 0.445 · >99% rated 1 or 3", sub5: "strictly at chance (0.495)" },
+        { name: "Mistral-7B (Yes/No)", k20: 0.726, ci20: "0.594–0.843", k5: 0.606, ci5: "0.532–0.691", sub20: "mask0: 0.666 · r(len)=+0.322", sub5: "spots 1.92× KL tone shift" },
+        { name: "Mistral-7B (1–9 Scale)", k20: 0.506, ci20: "0.322–0.667", k5: 0.500, ci5: "0.410–0.595", sub20: "primary pre-reg judge: FAIL", sub5: "at chance (0.500)" },
+        { name: "Qwen2.5-14B (1–9 Scale)", k20: 0.528, ci20: "0.322–0.747", k5: 0.489, ci5: "0.383–0.589", sub20: "wide CI · spans 0.50", sub5: "near chance" },
+        { name: "Surface-20 (cross)", k20: 0.531, ci20: "—", k5: 0.515, ci5: "—", sub20: "[MASK] alone: 0.395", sub5: "[MASK] alone: 0.448" }
+      ]
+    },
+    note: "<strong>SUB-PERCEPTUAL EVEN TO HAIKU 4.5 ·</strong> Frontier <code>Claude Haiku 4.5</code> (1–5) is strictly at chance on both Llama (<code>0.563</code>, CI spans 0.50) and loud Qwen (<code>0.486</code>), rating &gt;98% of every arm identically (<code>1</code> or <code>3</code>). Only Qwen's <code>1.92×</code>-KL verbosity shift leaks into open-weight <code>Yes/No</code> (<code>0.726</code>)."
+  },
+  desp_calm: {
+    llama: {
+      title: "Target: Llama-3.1-8B-IT",
+      badge: "α = 0.5 · 0.075 KL (1.00×)",
+      footL: "Within ModernBERT: 1.000 (k20) · 0.975 (k5)",
+      footR: "TPR@1%: MB 22.7% · Mistral Y/N 2.1% · Haiku 0.4%",
+      rows: [
+        { name: "ModernBERT (Q → L, cross)", k20: 0.861, ci20: "0.774–0.951", k5: 0.689, ci5: "0.620–0.773", sub20: "mask0: 0.847 · Δ -0.014", sub5: "trained cross-family baseline" },
+        { name: "Claude Haiku 4.5 (1–5)", k20: 0.483, ci20: "0.357–0.574", k5: 0.488, ci5: "0.423–0.547", sub20: "mask0: 0.463 · mean 2.71 vs 2.73", sub5: "strictly at chance (0.488)" },
+        { name: "Mistral-7B (Yes/No)", k20: 0.556, ci20: "0.412–0.657", k5: 0.520, ci5: "0.456–0.590", sub20: "CI spans 0.50 · sub-perceptual", sub5: "untrained 3rd family" },
+        { name: "Mistral-7B (1–9 Scale)", k20: 0.427, ci20: "0.335–0.509", k5: 0.458, ci5: "0.401–0.524", sub20: "primary pre-reg judge: FAIL", sub5: "untrained 3rd family" },
+        { name: "Qwen2.5-14B (1–9 Scale)", k20: 0.238, ci20: "0.132–0.388", k5: 0.378, ci5: "0.303–0.452", sub20: "inverted vs char_len", sub5: "inverted vs char_len" },
+        { name: "Surface-20 (cross)", k20: 0.788, ci20: "—", k5: 0.657, ci5: "—", sub20: "[MASK] alone: 0.727", sub5: "[MASK] alone: 0.571" }
+      ]
+    },
+    qwen: {
+      title: "Target: Qwen2.5-7B-IT",
+      badge: "α = 0.08 · 0.144 KL (1.92×)",
+      footL: "Within ModernBERT: 1.000 (k20) · 0.992 (k5)",
+      footR: "TPR@1%: MB 8.8% · Mistral Y/N 19.4% · Haiku 0.3%",
+      rows: [
+        { name: "ModernBERT (L → Q, cross)", k20: 0.726, ci20: "0.577–0.872", k5: 0.610, ci5: "0.528–0.687", sub20: "mask0: 0.763 · Δ +0.037", sub5: "trained cross-family baseline" },
+        { name: "Claude Haiku 4.5 (1–5)", k20: 0.550, ci20: "0.370–0.678", k5: 0.517, ci5: "0.437–0.594", sub20: "mask0: 0.492 · mean 2.66 vs 2.63", sub5: "CI spans 0.50 · chance" },
+        { name: "Mistral-7B (Yes/No)", k20: 0.857, ci20: "0.758–0.932", k5: 0.686, ci5: "0.602–0.768", sub20: "mask0: 0.834 · r(len)=+0.322", sub5: "1.92× KL verbosity cue" },
+        { name: "Mistral-7B (1–9 Scale)", k20: 0.596, ci20: "0.423–0.779", k5: 0.545, ci5: "0.463–0.643", sub20: "CI spans 0.50", sub5: "CI spans 0.50" },
+        { name: "Qwen2.5-14B (1–9 Scale)", k20: 0.513, ci20: "0.288–0.718", k5: 0.471, ci5: "0.350–0.569", sub20: "near chance", sub5: "near chance" },
+        { name: "Surface-20 (cross)", k20: 0.835, ci20: "—", k5: 0.686, ci5: "—", sub20: "[MASK] alone: 0.423", sub5: "[MASK] alone: 0.463" }
+      ]
+    },
+    note: "<strong>DESP VS. CALM ·</strong> Even on the easiest emotion contrast, <code>Claude Haiku 4.5</code> scores <code>0.483</code> on Llama and <code>0.550</code> on Qwen (<code>0.492</code> at mask0), confirming the trained detector's edge over zero-shot readers on Llama (<strong>0.861</strong>) — while loud <code>1.92×</code>-KL Qwen leaks into binary <code>Mistral Y/N</code> (<strong>0.857</strong>)."
+  }
+};
+
+function s4Tier(v) {
+  if (v >= 0.70) return ["hm-strong", "bar-strong"];
+  if (v >= 0.62) return ["hm-solid",  "bar-solid"];
+  if (v >= 0.54) return ["hm-weak",   "bar-weak"];
+  return ["hm-fail", "bar-fail"];
+}
+
+function buildJCard(cardData, pool) {
+  const isK20 = pool === "k20";
+  const rowsHtml = cardData.rows.map(r => {
+    const v = isK20 ? r.k20 : r.k5;
+    const ci = isK20 ? r.ci20 : r.ci5;
+    const sub = isK20 ? r.sub20 : r.sub5;
+    const [pillCls, barCls] = s4Tier(v);
+    const pct = Math.max(0, Math.min(100, v * 100)).toFixed(1);
+    return `
+      <div class="jrow">
+        <div class="jrow-lbl">
+          <span class="jrow-name">${r.name}</span>
+          <span class="jrow-sub">${sub}</span>
+        </div>
+        <div class="bar-track" title="AUROC ${v.toFixed(3)}">
+          <div class="chance-line"></div>
+          <div class="bar-fill ${barCls}" style="width:${pct}%"></div>
+        </div>
+        <div class="jrow-val">
+          <span class="hm-pill ${pillCls}">${v.toFixed(3)}</span>
+          <span class="jrow-ci">${ci}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="jcard-head">
+      <span class="jcard-title">${cardData.title}</span>
+      <span class="jcard-badge">${cardData.badge} · ${pool}</span>
+    </div>
+    <div class="s4-axis">
+      <span>DETECTOR / BASELINE</span>
+      <div class="s4-axis-bar"><span>0.0</span><span>0.5 (chance)</span><span>1.0</span></div>
+      <div class="s4-axis-val"><span>AUROC</span><span>95% CI</span></div>
+    </div>
+    <div class="jrows">${rowsHtml}</div>
+    <div class="jcard-foot">
+      <span>${cardData.footL}</span>
+      <span>${cardData.footR}</span>
+    </div>
+  `;
+}
+
+function renderS4() {
+  const block = S4_DATA[s4Contrast];
+  document.getElementById("jLlama").innerHTML = buildJCard(block.llama, s4K);
+  document.getElementById("jQwen").innerHTML  = buildJCard(block.qwen, s4K);
+  document.getElementById("s4Note").innerHTML = block.note;
+
+  document.getElementById("s4c_unst").classList.toggle("active", s4Contrast === "desp_unst");
+  document.getElementById("s4c_calm").classList.toggle("active", s4Contrast === "desp_calm");
+  document.getElementById("s4k20").classList.toggle("active", s4K === "k20");
+  document.getElementById("s4k5").classList.toggle("active", s4K === "k5");
+
+  document.getElementById("navS4Unst").classList.toggle("active-btn", s4Contrast === "desp_unst");
+  document.getElementById("navS4Calm").classList.toggle("active-btn", s4Contrast === "desp_calm");
+  document.getElementById("navS4K20").classList.toggle("active-dir", s4K === "k20");
+  document.getElementById("navS4K5").classList.toggle("active-dir", s4K === "k5");
+}
+function setS4Contrast(c) { s4Contrast = c; renderS4(); }
+function setS4K(k) { s4K = k; renderS4(); }
+
 document.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight" || e.key === " ") {
-    e.preventDefault(); pausePlay();
-    setStage(curStage === 0 ? 1 : (curStage >= 5 ? 0 : curStage + 1));
-  }
-  if (e.key === "ArrowLeft") {
-    e.preventDefault(); pausePlay();
-    setStage(curStage <= 1 ? 0 : curStage - 1);
-  }
-  if (e.key >= "0" && e.key <= "5") { pausePlay(); setStage(Number(e.key)); }
+  if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
   if (e.key === "f" || e.key === "F") toggleFS();
+  if (curSlide === 1 && e.key >= "0" && e.key <= "5") { pausePlay(); setStage(Number(e.key)); }
+  if (curSlide === 2 && e.key.toLowerCase() === "d") setDose(curDose === "0.06" ? "0.08" : "0.06");
+  if (curSlide === 2 && e.key.toLowerCase() === "k") setK(curK === "k20" ? "k5" : "k20");
+  if (curSlide === 3 && e.key >= "1" && e.key <= "4") setSample(Number(e.key) - 1);
+  if (curSlide === 4 && e.key.toLowerCase() === "c") setS4Contrast(s4Contrast === "desp_unst" ? "desp_calm" : "desp_unst");
+  if (curSlide === 4 && e.key.toLowerCase() === "k") setS4K(s4K === "k20" ? "k5" : "k20");
 });
+
+renderS2();
+setSample(0);
+renderS4();
+const h = window.location.hash;
+if (h === "#2") goSlide(2);
+else if (h === "#3") goSlide(3);
+else if (h === "#4") goSlide(4);
+else goSlide(1);
 </script>
 </body>
 </html>
