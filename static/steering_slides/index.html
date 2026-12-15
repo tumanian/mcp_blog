@@ -1076,7 +1076,7 @@
       </div>
 
       <div class="s2-foot">
-        <span>Margin ≤ +0.05 vs SURF highlighted in ochre · rand = 4-seed norm-matched random steering control</span>
+        <span>Margin ≤ +0.05 vs SURF highlighted in ochre · SURF7/20 = surface &amp; formatting linear baseline</span>
         <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 2 / 4</span>
       </div>
     </section>
@@ -1377,7 +1377,7 @@ const S2_DATA = {
         { dir: "Qm → L", cross: true, vals: [0.619, 0.574, 0.640, 0.622, 0.618], tpr: "9.3% / 12.2%*", rand: 0.486, surf: 0.556 }
       ],
       noteL2: "<span><strong>L2 @ k=5 (Equal KL):</strong> Even across 5 messages, <code>L → Qm calm</code> (<code>0.716</code>) &amp; <code>desp</code> (<code>0.666</code>) separate cleanly; <code>Qm → L desp</code> (<code>0.489</code>) is at chance.</span>",
-      noteFull: "<span><strong>Full-300 @ k=5 (Equal KL):</strong> <code>Qm → L</code> maintains balanced cross-transfer across all 4 emotions (<code>0.574–0.640</code>), beating both <code>rand</code> (<code>0.486</code>) and <code>SURF20</code> (<code>0.556</code>).</span>"
+      noteFull: "<span><strong>Full-300 @ k=5 (Equal KL):</strong> <code>Qm → L</code> maintains balanced cross-transfer across all 4 emotions (<code>0.574–0.640</code>), beating <code>SURF20</code> (<code>0.556</code>).</span>"
     }
   },
   "0.08": {
@@ -1440,9 +1440,9 @@ function tprClass(txt) {
 function renderTable(elId, rows, k, surfLabel) {
   const headers = [
     "Direction", "Pooled", "calm", "desperation", "happy", "afraid",
-    "rand (ctrl)", `${surfLabel} (ctrl)`
+    `${surfLabel} (ctrl)`
   ];
-  const widths = ["15%", "12%", "11.5%", "13%", "11.5%", "11.5%", "12.5%", "13%"];
+  const widths = ["17%", "13.5%", "13.5%", "14.5%", "13.5%", "13.5%", "14.5%"];
   let html = "<colgroup>" + widths.map(w => `<col style="width:${w}">`).join("") + "</colgroup>";
   html += "<thead><tr>" + headers.map((h, i) => `<th class="${i === 6 ? "ctrl-col" : ""}">${h}</th>`).join("") + "</tr></thead><tbody>";
 
@@ -1454,8 +1454,7 @@ function renderTable(elId, rows, k, surfLabel) {
     html += `<tr class="${trCls}">` +
       `<td><strong style="color:${r.cross ? "var(--ink)" : "var(--muted)"};">${r.dir}</strong>${badge}</td>` +
       cells +
-      `<td class="ctrl-col"><span class="ctrl-pill">${r.rand.toFixed(3)}</span></td>` +
-      `<td><span class="ctrl-pill ${surfWarn}">${r.surf.toFixed(3)}</span></td>` +
+      `<td class="ctrl-col"><span class="ctrl-pill ${surfWarn}">${r.surf.toFixed(3)}</span></td>` +
       `</tr>`;
   });
   html += "</tbody>";
