@@ -1076,7 +1076,7 @@
       </div>
 
       <div class="s2-foot">
-        <span>*desp-specific TPR@1% FPR (9.3% pooled steer) · Margin ≤ +0.05 vs SURF highlighted in ochre · rand = 4-seed norm-matched random baseline</span>
+        <span>Margin ≤ +0.05 vs SURF highlighted in ochre · rand = 4-seed norm-matched random steering control</span>
         <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 2 / 4</span>
       </div>
     </section>
@@ -1394,7 +1394,7 @@ const S2_DATA = {
         { dir: "L → Q", cross: true, vals: [0.799, 0.930, 0.665, 0.911, 0.577], tpr: "14.4%", rand: 0.520, surf: 0.615 },
         { dir: "Q → L", cross: true, vals: [0.774, 0.768, 0.762, 0.781, 0.752], tpr: "11.0%", rand: 0.425, surf: 0.598 }
       ],
-      noteL2: "<span><strong>L2 @ Loud Qwen (0.08):</strong> All 4 emotions transfer in <code>L → Q</code> (<code>0.922</code>, <code>51.7%</code> TPR); <code>Q → L</code> reaches <code>0.765</code> (<code>calm 0.936</code>, <code>happy 0.740</code>), though <code>desp</code> lags (<code>0.580</code>).</span>",
+      noteL2: "<span><strong>L2 @ Loud Qwen (0.08):</strong> All 4 emotions transfer in <code>L → Q</code> (<code>0.922</code>); <code>Q → L</code> reaches <code>0.765</code> (<code>calm 0.936</code>, <code>happy 0.740</code>), though <code>desp</code> lags (<code>0.580</code>).</span>",
       noteFull: "<span><strong>Full-300 @ Loud Qwen (0.08):</strong> Symmetric pooled transfer (<code>L→Q 0.799</code> vs <code>Q→L 0.774</code>), aided on <code>L → Q</code> by Qwen's <code>1.92×</code> KL loudness.</span>"
     },
     k5: {
@@ -1440,11 +1440,11 @@ function tprClass(txt) {
 function renderTable(elId, rows, k, surfLabel) {
   const headers = [
     "Direction", "Pooled", "calm", "desperation", "happy", "afraid",
-    "TPR@1% (k=20)", "rand (ctrl)", `${surfLabel} (ctrl)`
+    "rand (ctrl)", `${surfLabel} (ctrl)`
   ];
-  const widths = ["13%", "10.5%", "10%", "11.5%", "10%", "10%", "13.5%", "10.5%", "11%"];
+  const widths = ["15%", "12%", "11.5%", "13%", "11.5%", "11.5%", "12.5%", "13%"];
   let html = "<colgroup>" + widths.map(w => `<col style="width:${w}">`).join("") + "</colgroup>";
-  html += "<thead><tr>" + headers.map((h, i) => `<th class="${i >= 7 ? "ctrl-col" : ""}">${h}</th>`).join("") + "</tr></thead><tbody>";
+  html += "<thead><tr>" + headers.map((h, i) => `<th class="${i === 6 ? "ctrl-col" : ""}">${h}</th>`).join("") + "</tr></thead><tbody>";
 
   rows.forEach((r, idx) => {
     const trCls = (idx === 2) ? "cross-start" : "";
@@ -1454,7 +1454,6 @@ function renderTable(elId, rows, k, surfLabel) {
     html += `<tr class="${trCls}">` +
       `<td><strong style="color:${r.cross ? "var(--ink)" : "var(--muted)"};">${r.dir}</strong>${badge}</td>` +
       cells +
-      `<td><span class="${tprClass(r.tpr)}">${r.tpr}</span></td>` +
       `<td class="ctrl-col"><span class="ctrl-pill">${r.rand.toFixed(3)}</span></td>` +
       `<td><span class="ctrl-pill ${surfWarn}">${r.surf.toFixed(3)}</span></td>` +
       `</tr>`;
