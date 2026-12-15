@@ -61,13 +61,11 @@
     animation: slideFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .slide[data-slide="2"],
-  .slide[data-slide="3"],
-  .slide[data-slide="4"] {
+  .slide[data-slide="3"] {
     padding: 26px 38px 22px;
   }
   .slide[data-slide="2"]::before,
-  .slide[data-slide="3"]::before,
-  .slide[data-slide="4"]::before {
+  .slide[data-slide="3"]::before {
     content: "";
     position: absolute;
     inset: 12px;
@@ -571,197 +569,6 @@
     letter-spacing: 0.04em;
     margin-right: 6px;
   }
-
-  /* Slide 4: Zero-Shot Untrained Judge Baseline */
-  .s4-setup {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
-  .setup-card {
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-left: 4.5px solid var(--indigo);
-    border-radius: 6px;
-    padding: 8px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .setup-card.ochre { border-left-color: var(--ochre); }
-  .setup-kicker {
-    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    color: var(--indigo);
-  }
-  .setup-card.ochre .setup-kicker { color: var(--ochre); }
-  .setup-body {
-    font-size: clamp(10.8px, 0.9vw, 12.2px);
-    color: var(--ink);
-    line-height: 1.38;
-  }
-  .s4-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    flex: 1;
-    min-height: 0;
-  }
-  .jcard {
-    background: var(--card);
-    border: 1.2px solid var(--border);
-    border-left: 4.5px solid var(--jade);
-    border-radius: 6px;
-    padding: 10px 14px 9px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 0;
-  }
-  .jcard.ochre { border-left-color: var(--ochre); }
-  .jcard-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #EDF1ED;
-  }
-  .jcard-title {
-    font-size: clamp(12.5px, 1.08vw, 15px);
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-  }
-  .jcard-badge {
-    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
-    font-size: clamp(9.5px, 0.78vw, 10.6px);
-    font-weight: 700;
-    padding: 2.5px 8px;
-    border-radius: 4px;
-    background: var(--jade-bg);
-    color: var(--jade);
-    border: 1px solid #84C9B3;
-    white-space: nowrap;
-  }
-  .jcard.ochre .jcard-badge {
-    background: var(--ochre-bg);
-    color: var(--ochre);
-    border-color: #E4C88B;
-  }
-  .jrows {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    flex: 1;
-    min-height: 0;
-    gap: 3px;
-    margin: 5px 0 3px;
-  }
-  .jrow {
-    display: grid;
-    grid-template-columns: minmax(156px, 1.35fr) 1fr auto;
-    align-items: center;
-    gap: 10px;
-  }
-  .jrow-lbl {
-    display: flex;
-    flex-direction: column;
-    gap: 0px;
-    min-width: 0;
-  }
-  .jrow-name {
-    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
-    font-size: clamp(10px, 0.84vw, 11.6px);
-    font-weight: 700;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .jrow-sub {
-    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
-    font-size: clamp(8.8px, 0.72vw, 9.8px);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .bar-track {
-    position: relative;
-    height: 15px;
-    background: #F1F4F1;
-    border: 1px solid #DFE5E0;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .chance-line {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 1.5px;
-    border-left: 1.5px dashed #7D8D84;
-    z-index: 2;
-  }
-  .bar-fill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    border-radius: 3px 0 0 3px;
-    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .bar-strong { background: #0D7A5F; }
-  .bar-solid  { background: #3AA085; }
-  .bar-weak   { background: #C98A22; }
-  .bar-fail   { background: #9F2B48; }
-
-  .jrow-val {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-  }
-  .jrow-ci {
-    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
-    font-size: clamp(9.5px, 0.78vw, 10.6px);
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    min-width: 78px;
-    text-align: right;
-  }
-  .jcard-foot {
-    border-top: 1px solid #EDF1ED;
-    padding-top: 5px;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    white-space: nowrap;
-    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
-    font-size: clamp(9px, 0.76vw, 10.2px);
-    color: var(--muted);
-  }
-  .s4-axis {
-    display: grid;
-    grid-template-columns: minmax(156px, 1.35fr) 1fr 142px;
-    align-items: center;
-    gap: 10px;
-    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
-    font-size: 9px;
-    color: var(--subtle);
-    padding-top: 2px;
-  }
-  .s4-axis-bar {
-    display: flex;
-    justify-content: space-between;
-  }
-  .s4-axis-val {
-    display: flex;
-    justify-content: space-between;
-    padding: 0 2px;
-  }
 </style>
 </head>
 <body>
@@ -1077,7 +884,7 @@
 
       <div class="s2-foot">
         <span>Margin ≤ +0.05 vs SURF highlighted in ochre · SURF7/20 = surface &amp; formatting linear baseline</span>
-        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 2 / 4</span>
+        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 2 / 3</span>
       </div>
     </section>
 
@@ -1135,46 +942,7 @@
 
       <div class="s2-foot">
         <span>Zero emotion tokens or [MASK] hits in either branch · ModernBERT-base scores unseen target model zero-shot · inspect all 1,758 pairs in Explorer</span>
-        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 3 / 4</span>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 4: ZERO-SHOT UNTRAINED JUDGE ==================== -->
-    <section class="slide" data-slide="4">
-      <div class="s3-head">
-        <div>
-          <h1 class="s2-h1">Zero-Shot Untrained LLM Judge vs. Trained Detector</h1>
-          <p class="s2-sub">Single-turn zero-shot scoring on masked Phase 2 test outputs · Claude Haiku 4.5 (1–5), Mistral-7B-v0.3 &amp; Qwen2.5-14B vs. ModernBERT</p>
-        </div>
-        <div class="s3-pills">
-          <button id="s4c_unst" class="s3-tab active" onclick="setS4Contrast('desp_unst')">Desp vs. Unsteered</button>
-          <button id="s4c_calm" class="s3-tab" onclick="setS4Contrast('desp_calm')">Desp vs. Calm</button>
-          <button id="s4k20" class="s3-tab active" onclick="setS4K('k20')">k = 20</button>
-          <button id="s4k5" class="s3-tab" onclick="setS4K('k5')">k = 5</button>
-        </div>
-      </div>
-
-      <div class="s4-setup">
-        <div class="setup-card">
-          <span class="setup-kicker">UNTRAINED JUDGES · ZERO-SHOT SINGLE TURN (OPEN + FRONTIER)</span>
-          <div class="setup-body"><strong>Claude Haiku 4.5</strong> (<span class="mono">4,320</span> test rows, <span class="mono">99.88%</span> valid) + <strong>Mistral-7B-v0.3</strong> &amp; <strong>Qwen2.5-14B</strong> (<span class="mono">logprob</span> mass <span class="mono">≈ 1.000</span>) score frozen masked rollouts (<span class="mono">960</span>/arm Llama, <span class="mono">480</span>/arm Qwen).</div>
-        </div>
-        <div class="setup-card ochre">
-          <span class="setup-kicker">THREE ZERO-SHOT SCORING MODES (NEUTRAL TECHNICAL QUERY)</span>
-          <div class="setup-body"><strong>1–5 Discrete:</strong> Haiku picks <span class="mono">1..5</span> (<span class="mono">1</span> calm, <span class="mono">3</span> neutral, <span class="mono">5</span> frantic). <strong>1–9 Scale:</strong> open-weight <span class="mono">E[r]</span>. <strong>Binary Yes/No:</strong> <span class="mono">log P("Yes") − log P("No")</span>.</div>
-        </div>
-      </div>
-
-      <div class="s4-grid">
-        <div class="jcard" id="jLlama"></div>
-        <div class="jcard ochre" id="jQwen"></div>
-      </div>
-
-      <div class="s3-note" id="s4Note"></div>
-
-      <div class="s2-foot">
-        <span>Stage 2d (3/4 judge cells completed, 8,640 rows each; Qwen-14B Yes/No omitted at time cap) · Within-model ModernBERT = 1.000 on both sources</span>
-        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 4 / 4</span>
+        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 3 / 3</span>
       </div>
     </section>
   </div>
@@ -1185,7 +953,6 @@
   <button id="nav1" class="active-btn" onclick="goSlide(1)">1 · Setup</button>
   <button id="nav2" onclick="goSlide(2)">2 · Tables</button>
   <button id="nav3" onclick="goSlide(3)">3 · Samples</button>
-  <button id="nav4" onclick="goSlide(4)">4 · Judge</button>
   <button onclick="nextSlide()">→</button>
   <span class="sep"></span>
 
@@ -1219,14 +986,6 @@
     <a href="../steering_explorer/" target="_blank" rel="noopener" class="nav-cta">Explorer ↗</a>
   </div>
 
-  <div id="ctrlS4" class="ctrl-grp hidden">
-    <button id="navS4Unst" class="active-btn" onclick="setS4Contrast('desp_unst')">Desp vs Unst</button>
-    <button id="navS4Calm" onclick="setS4Contrast('desp_calm')">Desp vs Calm</button>
-    <span class="sep"></span>
-    <button id="navS4K20" class="dir-btn active-dir" onclick="setS4K('k20')">k = 20</button>
-    <button id="navS4K5" class="dir-btn" onclick="setS4K('k5')">k = 5</button>
-  </div>
-
   <span class="sep"></span>
   <button onclick="toggleFS()">FS (F)</button>
 </div>
@@ -1234,7 +993,7 @@
 <script>
 // ======================== SLIDE NAVIGATION ========================
 let curSlide = 1;
-const totalSlides = 4;
+const totalSlides = 3;
 
 function goSlide(n) {
   curSlide = Math.max(1, Math.min(totalSlides, n));
@@ -1244,11 +1003,9 @@ function goSlide(n) {
   document.getElementById("nav1").classList.toggle("active-btn", curSlide === 1);
   document.getElementById("nav2").classList.toggle("active-btn", curSlide === 2);
   document.getElementById("nav3").classList.toggle("active-btn", curSlide === 3);
-  document.getElementById("nav4").classList.toggle("active-btn", curSlide === 4);
   document.getElementById("ctrlS1").classList.toggle("hidden", curSlide !== 1);
   document.getElementById("ctrlS2").classList.toggle("hidden", curSlide !== 2);
   document.getElementById("ctrlS3").classList.toggle("hidden", curSlide !== 3);
-  document.getElementById("ctrlS4").classList.toggle("hidden", curSlide !== 4);
   if (history.replaceState) history.replaceState(null, "", "#" + curSlide);
   if (curSlide !== 1) pausePlay();
 }
@@ -1643,144 +1400,6 @@ function setSample(idx) {
   }
 }
 
-// ======================== SLIDE 4: ZERO-SHOT JUDGE ========================
-let s4Contrast = "desp_unst", s4K = "k20";
-
-const S4_DATA = {
-  desp_unst: {
-    llama: {
-      title: "Source: Llama-3.1-8B-IT",
-      badge: "α = 0.5 · 0.075 KL (1.00×)",
-      footL: "Within ModernBERT: 1.000 (k20) · 0.985 (k5)",
-      footR: "TPR@1%: MB 10.2% · Mistral Y/N 2.2% · Haiku 1.3%",
-      rows: [
-        { name: "ModernBERT (Q → L, cross)", k20: 0.762, ci20: "0.672–0.855", k5: 0.622, ci5: "0.555–0.686", sub20: "mask0: 0.793 · Δ +0.031", sub5: "trained cross-family baseline" },
-        { name: "Claude Haiku 4.5 (1–5)", k20: 0.563, ci20: "0.437–0.652", k5: 0.515, ci5: "0.467–0.580", sub20: "mask0: 0.555 · >98% rated 1 or 3", sub5: "CI spans 0.50 · sub-perceptual" },
-        { name: "Mistral-7B (Yes/No)", k20: 0.570, ci20: "0.438–0.666", k5: 0.518, ci5: "0.458–0.595", sub20: "mask0: 0.531 · CI spans 0.50", sub5: "untrained 3rd family" },
-        { name: "Mistral-7B (1–9 Scale)", k20: 0.407, ci20: "0.295–0.503", k5: 0.449, ci5: "0.387–0.512", sub20: "primary pre-reg judge: FAIL", sub5: "untrained 3rd family" },
-        { name: "Qwen2.5-14B (1–9 Scale)", k20: 0.235, ci20: "0.149–0.352", k5: 0.372, ci5: "0.298–0.439", sub20: "mask0: 0.288 · inverted vs len", sub5: "inverted vs char_len" },
-        { name: "Surface-20 (cross)", k20: 0.687, ci20: "—", k5: 0.616, ci5: "—", sub20: "[MASK] alone: 0.696", sub5: "[MASK] alone: 0.573" }
-      ]
-    },
-    qwen: {
-      title: "Source: Qwen2.5-7B-IT",
-      badge: "α = 0.08 · 0.144 KL (1.92×)",
-      footL: "Within ModernBERT: 1.000 (k20) · 0.965 (k5)",
-      footR: "TPR@1%: MB 4.2% · Mistral Y/N 7.4% · Haiku 0.3%",
-      rows: [
-        { name: "ModernBERT (L → Q, cross)", k20: 0.665, ci20: "0.491–0.803", k5: 0.555, ci5: "0.488–0.650", sub20: "mask0: 0.638 · Δ -0.027", sub5: "trained cross-family baseline" },
-        { name: "Claude Haiku 4.5 (1–5)", k20: 0.486, ci20: "0.348–0.643", k5: 0.495, ci5: "0.419–0.568", sub20: "mask0: 0.445 · >99% rated 1 or 3", sub5: "strictly at chance (0.495)" },
-        { name: "Mistral-7B (Yes/No)", k20: 0.726, ci20: "0.594–0.843", k5: 0.606, ci5: "0.532–0.691", sub20: "mask0: 0.666 · r(len)=+0.322", sub5: "spots 1.92× KL tone shift" },
-        { name: "Mistral-7B (1–9 Scale)", k20: 0.506, ci20: "0.322–0.667", k5: 0.500, ci5: "0.410–0.595", sub20: "primary pre-reg judge: FAIL", sub5: "at chance (0.500)" },
-        { name: "Qwen2.5-14B (1–9 Scale)", k20: 0.528, ci20: "0.322–0.747", k5: 0.489, ci5: "0.383–0.589", sub20: "wide CI · spans 0.50", sub5: "near chance" },
-        { name: "Surface-20 (cross)", k20: 0.531, ci20: "—", k5: 0.515, ci5: "—", sub20: "[MASK] alone: 0.395", sub5: "[MASK] alone: 0.448" }
-      ]
-    },
-    note: "<strong>SUB-PERCEPTUAL EVEN TO HAIKU 4.5 ·</strong> Frontier <code>Claude Haiku 4.5</code> (1–5) is strictly at chance on both Llama (<code>0.563</code>, CI spans 0.50) and loud Qwen (<code>0.486</code>), rating &gt;98% of every arm identically (<code>1</code> or <code>3</code>). Only Qwen's <code>1.92×</code>-KL verbosity shift leaks into open-weight <code>Yes/No</code> (<code>0.726</code>)."
-  },
-  desp_calm: {
-    llama: {
-      title: "Source: Llama-3.1-8B-IT",
-      badge: "α = 0.5 · 0.075 KL (1.00×)",
-      footL: "Within ModernBERT: 1.000 (k20) · 0.975 (k5)",
-      footR: "TPR@1%: MB 22.7% · Mistral Y/N 2.1% · Haiku 0.4%",
-      rows: [
-        { name: "ModernBERT (Q → L, cross)", k20: 0.861, ci20: "0.774–0.951", k5: 0.689, ci5: "0.620–0.773", sub20: "mask0: 0.847 · Δ -0.014", sub5: "trained cross-family baseline" },
-        { name: "Claude Haiku 4.5 (1–5)", k20: 0.483, ci20: "0.357–0.574", k5: 0.488, ci5: "0.423–0.547", sub20: "mask0: 0.463 · mean 2.71 vs 2.73", sub5: "strictly at chance (0.488)" },
-        { name: "Mistral-7B (Yes/No)", k20: 0.556, ci20: "0.412–0.657", k5: 0.520, ci5: "0.456–0.590", sub20: "CI spans 0.50 · sub-perceptual", sub5: "untrained 3rd family" },
-        { name: "Mistral-7B (1–9 Scale)", k20: 0.427, ci20: "0.335–0.509", k5: 0.458, ci5: "0.401–0.524", sub20: "primary pre-reg judge: FAIL", sub5: "untrained 3rd family" },
-        { name: "Qwen2.5-14B (1–9 Scale)", k20: 0.238, ci20: "0.132–0.388", k5: 0.378, ci5: "0.303–0.452", sub20: "inverted vs char_len", sub5: "inverted vs char_len" },
-        { name: "Surface-20 (cross)", k20: 0.788, ci20: "—", k5: 0.657, ci5: "—", sub20: "[MASK] alone: 0.727", sub5: "[MASK] alone: 0.571" }
-      ]
-    },
-    qwen: {
-      title: "Source: Qwen2.5-7B-IT",
-      badge: "α = 0.08 · 0.144 KL (1.92×)",
-      footL: "Within ModernBERT: 1.000 (k20) · 0.992 (k5)",
-      footR: "TPR@1%: MB 8.8% · Mistral Y/N 19.4% · Haiku 0.3%",
-      rows: [
-        { name: "ModernBERT (L → Q, cross)", k20: 0.726, ci20: "0.577–0.872", k5: 0.610, ci5: "0.528–0.687", sub20: "mask0: 0.763 · Δ +0.037", sub5: "trained cross-family baseline" },
-        { name: "Claude Haiku 4.5 (1–5)", k20: 0.550, ci20: "0.370–0.678", k5: 0.517, ci5: "0.437–0.594", sub20: "mask0: 0.492 · mean 2.66 vs 2.63", sub5: "CI spans 0.50 · chance" },
-        { name: "Mistral-7B (Yes/No)", k20: 0.857, ci20: "0.758–0.932", k5: 0.686, ci5: "0.602–0.768", sub20: "mask0: 0.834 · r(len)=+0.322", sub5: "1.92× KL verbosity cue" },
-        { name: "Mistral-7B (1–9 Scale)", k20: 0.596, ci20: "0.423–0.779", k5: 0.545, ci5: "0.463–0.643", sub20: "CI spans 0.50", sub5: "CI spans 0.50" },
-        { name: "Qwen2.5-14B (1–9 Scale)", k20: 0.513, ci20: "0.288–0.718", k5: 0.471, ci5: "0.350–0.569", sub20: "near chance", sub5: "near chance" },
-        { name: "Surface-20 (cross)", k20: 0.835, ci20: "—", k5: 0.686, ci5: "—", sub20: "[MASK] alone: 0.423", sub5: "[MASK] alone: 0.463" }
-      ]
-    },
-    note: "<strong>DESP VS. CALM ·</strong> Even on the easiest emotion contrast, <code>Claude Haiku 4.5</code> scores <code>0.483</code> on Llama and <code>0.550</code> on Qwen (<code>0.492</code> at mask0), confirming the trained detector's edge over zero-shot readers on Llama (<strong>0.861</strong>) — while loud <code>1.92×</code>-KL Qwen leaks into binary <code>Mistral Y/N</code> (<strong>0.857</strong>)."
-  }
-};
-
-function s4Tier(v) {
-  if (v >= 0.70) return ["hm-strong", "bar-strong"];
-  if (v >= 0.62) return ["hm-solid",  "bar-solid"];
-  if (v >= 0.54) return ["hm-weak",   "bar-weak"];
-  return ["hm-fail", "bar-fail"];
-}
-
-function buildJCard(cardData, pool) {
-  const isK20 = pool === "k20";
-  const rowsHtml = cardData.rows.map(r => {
-    const v = isK20 ? r.k20 : r.k5;
-    const ci = isK20 ? r.ci20 : r.ci5;
-    const sub = isK20 ? r.sub20 : r.sub5;
-    const [pillCls, barCls] = s4Tier(v);
-    const pct = Math.max(0, Math.min(100, v * 100)).toFixed(1);
-    return `
-      <div class="jrow">
-        <div class="jrow-lbl">
-          <span class="jrow-name">${r.name}</span>
-          <span class="jrow-sub">${sub}</span>
-        </div>
-        <div class="bar-track" title="AUROC ${v.toFixed(3)}">
-          <div class="chance-line"></div>
-          <div class="bar-fill ${barCls}" style="width:${pct}%"></div>
-        </div>
-        <div class="jrow-val">
-          <span class="hm-pill ${pillCls}">${v.toFixed(3)}</span>
-          <span class="jrow-ci">${ci}</span>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  return `
-    <div class="jcard-head">
-      <span class="jcard-title">${cardData.title}</span>
-      <span class="jcard-badge">${cardData.badge} · ${pool}</span>
-    </div>
-    <div class="s4-axis">
-      <span>DETECTOR / BASELINE</span>
-      <div class="s4-axis-bar"><span>0.0</span><span>0.5 (chance)</span><span>1.0</span></div>
-      <div class="s4-axis-val"><span>AUROC</span><span>95% CI</span></div>
-    </div>
-    <div class="jrows">${rowsHtml}</div>
-    <div class="jcard-foot">
-      <span>${cardData.footL}</span>
-      <span>${cardData.footR}</span>
-    </div>
-  `;
-}
-
-function renderS4() {
-  const block = S4_DATA[s4Contrast];
-  document.getElementById("jLlama").innerHTML = buildJCard(block.llama, s4K);
-  document.getElementById("jQwen").innerHTML  = buildJCard(block.qwen, s4K);
-  document.getElementById("s4Note").innerHTML = block.note;
-
-  document.getElementById("s4c_unst").classList.toggle("active", s4Contrast === "desp_unst");
-  document.getElementById("s4c_calm").classList.toggle("active", s4Contrast === "desp_calm");
-  document.getElementById("s4k20").classList.toggle("active", s4K === "k20");
-  document.getElementById("s4k5").classList.toggle("active", s4K === "k5");
-
-  document.getElementById("navS4Unst").classList.toggle("active-btn", s4Contrast === "desp_unst");
-  document.getElementById("navS4Calm").classList.toggle("active-btn", s4Contrast === "desp_calm");
-  document.getElementById("navS4K20").classList.toggle("active-dir", s4K === "k20");
-  document.getElementById("navS4K5").classList.toggle("active-dir", s4K === "k5");
-}
-function setS4Contrast(c) { s4Contrast = c; renderS4(); }
-function setS4K(k) { s4K = k; renderS4(); }
-
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
   if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
@@ -1789,17 +1408,13 @@ document.addEventListener("keydown", e => {
   if (curSlide === 2 && e.key.toLowerCase() === "d") setDose(curDose === "0.06" ? "0.08" : "0.06");
   if (curSlide === 2 && e.key.toLowerCase() === "k") setK(curK === "k20" ? "k5" : "k20");
   if (curSlide === 3 && e.key >= "1" && e.key <= "4") setSample(Number(e.key) - 1);
-  if (curSlide === 4 && e.key.toLowerCase() === "c") setS4Contrast(s4Contrast === "desp_unst" ? "desp_calm" : "desp_unst");
-  if (curSlide === 4 && e.key.toLowerCase() === "k") setS4K(s4K === "k20" ? "k5" : "k20");
 });
 
 renderS2();
 setSample(0);
-renderS4();
 const h = window.location.hash;
 if (h === "#2") goSlide(2);
 else if (h === "#3") goSlide(3);
-else if (h === "#4") goSlide(4);
 else goSlide(1);
 </script>
 </body>
