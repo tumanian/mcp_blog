@@ -1173,7 +1173,7 @@
       <div class="s3-note" id="s4Note"></div>
 
       <div class="s2-foot">
-        <span>Stage 2d (3/4 judge cells completed, 8,640 rows each; Qwen-14B Yes/No omitted at time cap) · Within-model ModernBERT = 1.000 on both targets</span>
+        <span>Stage 2d (3/4 judge cells completed, 8,640 rows each; Qwen-14B Yes/No omitted at time cap) · Within-model ModernBERT = 1.000 on both sources</span>
         <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 4 / 4</span>
       </div>
     </section>
@@ -1649,7 +1649,7 @@ let s4Contrast = "desp_unst", s4K = "k20";
 const S4_DATA = {
   desp_unst: {
     llama: {
-      title: "Target: Llama-3.1-8B-IT",
+      title: "Source: Llama-3.1-8B-IT",
       badge: "α = 0.5 · 0.075 KL (1.00×)",
       footL: "Within ModernBERT: 1.000 (k20) · 0.985 (k5)",
       footR: "TPR@1%: MB 10.2% · Mistral Y/N 2.2% · Haiku 1.3%",
@@ -1663,7 +1663,7 @@ const S4_DATA = {
       ]
     },
     qwen: {
-      title: "Target: Qwen2.5-7B-IT",
+      title: "Source: Qwen2.5-7B-IT",
       badge: "α = 0.08 · 0.144 KL (1.92×)",
       footL: "Within ModernBERT: 1.000 (k20) · 0.965 (k5)",
       footR: "TPR@1%: MB 4.2% · Mistral Y/N 7.4% · Haiku 0.3%",
@@ -1680,7 +1680,7 @@ const S4_DATA = {
   },
   desp_calm: {
     llama: {
-      title: "Target: Llama-3.1-8B-IT",
+      title: "Source: Llama-3.1-8B-IT",
       badge: "α = 0.5 · 0.075 KL (1.00×)",
       footL: "Within ModernBERT: 1.000 (k20) · 0.975 (k5)",
       footR: "TPR@1%: MB 22.7% · Mistral Y/N 2.1% · Haiku 0.4%",
@@ -1694,7 +1694,7 @@ const S4_DATA = {
       ]
     },
     qwen: {
-      title: "Target: Qwen2.5-7B-IT",
+      title: "Source: Qwen2.5-7B-IT",
       badge: "α = 0.08 · 0.144 KL (1.92×)",
       footL: "Within ModernBERT: 1.000 (k20) · 0.992 (k5)",
       footR: "TPR@1%: MB 8.8% · Mistral Y/N 19.4% · Haiku 0.3%",
