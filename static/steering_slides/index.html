@@ -1100,7 +1100,7 @@
           <p class="s2-sub">Verbatim closed-fence code (<span class="mono">L2_code_raw · max_new=1024</span>) · <strong>0 [MASK] hits</strong> across all 4 pairs · scored zero-shot</p>
         </div>
         <div class="explorer-wrap">
-          <a href="../steering_explorer/" target="_blank" rel="noopener" class="explorer-cta">Open Prompt Explorer (1,392 Pairs) ↗</a>
+          <a href="/steering_explorer/" target="_blank" rel="noopener" class="explorer-cta">Open Prompt Explorer (1,392 Pairs) ↗</a>
           <span class="explorer-url">live at tumanian.dev/steering_explorer/</span>
         </div>
       </div>
@@ -1286,7 +1286,7 @@
     <button id="smp2" onclick="setSample(2)">3·p1_107</button>
     <button id="smp3" onclick="setSample(3)">4·p1_027</button>
     <span class="sep"></span>
-    <a href="../steering_explorer/" target="_blank" rel="noopener" class="nav-cta">Explorer ↗</a>
+    <a href="/steering_explorer/" target="_blank" rel="noopener" class="nav-cta">Explorer ↗</a>
   </div>
 
   <div id="ctrlS4" class="ctrl-grp hidden">
@@ -1300,7 +1300,7 @@
   <button onclick="toggleFS()">FS (F)</button>
 </div>
 
-<script src="s4_rollouts.js"></script>
+<script src="/steering_slides/s4_rollouts.js?v=1024"></script>
 <script>
 // ======================== SLIDE NAVIGATION ========================
 let curSlide = 1;
@@ -1748,7 +1748,7 @@ function setS4View(view) {
   cfg.rows.forEach(x => {
     const taskCls = x.task === "All (L0)" ? "tag-all" : "tag-l2";
     const pairCls = x.pair === "Cross-Fam" ? "tag-cross" : "tag-same";
-    html += `<tr onclick="openS4Modal(${x.r})" title="Click to inspect 12 verbatim rollout pairs">` +
+    html += `<tr data-rank="${x.r}" onclick="openS4Modal(${x.r})" title="Click to inspect 12 verbatim rollout pairs">` +
       `<td style="color:var(--subtle);font-weight:700;">${x.r}</td>` +
       `<td><strong style="color:var(--ink);">${x.emo}</strong></td>` +
       `<td style="color:var(--muted);">${x.src}</td>` +
@@ -1779,15 +1779,26 @@ function s4CellKey(x) {
   return `${x.emo}|${s}|${t}|${j}`;
 }
 
-let modalRow = null, modalPairs = [], modalBucket = "all", modalIdx = 0;
+let modalRow = null, modalPairs = [], modalBucket = "all", modalIdx = 0, s4LoadInFlight = false;
 
 function isModalOpen() {
   return document.getElementById("s4Modal").classList.contains("open");
 }
 
 function openS4Modal(rank) {
-  const row = S4_ROWS.find(x => x.r === rank);
-  if (!row || !window.S4_ROLLOUTS) return;
+  const row = S4_ROWS.find(x => x.r === Number(rank));
+  if (!row) return;
+  if (!window.S4_ROLLOUTS) {
+    if (!s4LoadInFlight) {
+      s4LoadInFlight = true;
+      const sc = document.createElement("script");
+      sc.src = "/steering_slides/s4_rollouts.js?v=1024";
+      sc.onload = () => { s4LoadInFlight = false; openS4Modal(rank); };
+      sc.onerror = () => { s4LoadInFlight = false; };
+      document.head.appendChild(sc);
+    }
+    return;
+  }
   const key = s4CellKey(row);
   const items = window.S4_ROLLOUTS[key] || [];
   if (!items.length) return;
@@ -1874,6 +1885,10 @@ document.addEventListener("keydown", e => {
 renderS2();
 setSample(0);
 setS4View("top");
+document.getElementById("tblS4").addEventListener("click", e => {
+  const tr = e.target.closest("tbody tr[data-rank]");
+  if (tr) openS4Modal(Number(tr.dataset.rank));
+});
 const h = window.location.hash;
 if (h === "#2") goSlide(2);
 else if (h === "#3") goSlide(3);
