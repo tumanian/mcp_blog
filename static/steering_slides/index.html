@@ -61,11 +61,13 @@
     animation: slideFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .slide[data-slide="2"],
-  .slide[data-slide="3"] {
+  .slide[data-slide="3"],
+  .slide[data-slide="4"] {
     padding: 26px 38px 22px;
   }
   .slide[data-slide="2"]::before,
-  .slide[data-slide="3"]::before {
+  .slide[data-slide="3"]::before,
+  .slide[data-slide="4"]::before {
     content: "";
     position: absolute;
     inset: 12px;
@@ -569,6 +571,76 @@
     letter-spacing: 0.04em;
     margin-right: 6px;
   }
+
+  /* Slide 4: 4-Emotion Zero-Shot Yes/No Sorted by k=5 AUC */
+  .s4-card {
+    padding: 8px 13px 7px;
+  }
+  table.s4-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    flex: 1;
+  }
+  table.s4-tbl th {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(8.6px, 0.72vw, 9.8px);
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    padding: 2px 3px 4px;
+    border-bottom: 1.5px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  table.s4-tbl th.sort-col {
+    color: var(--jade);
+    background: #EFF8F4;
+    border-radius: 3px 3px 0 0;
+  }
+  table.s4-tbl td {
+    text-align: center;
+    padding: 2px 2.5px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: clamp(9.2px, 0.79vw, 10.8px);
+    border-bottom: 1px solid #EEF2EE;
+    vertical-align: middle;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  table.s4-tbl td.sort-col {
+    background: #F6FBF9;
+  }
+  table.s4-tbl tbody tr:last-child td { border-bottom: none; }
+  table.s4-tbl th:nth-child(2), table.s4-tbl td:nth-child(2),
+  table.s4-tbl th:nth-child(3), table.s4-tbl td:nth-child(3) {
+    text-align: left;
+    padding-left: 4px;
+  }
+  table.s4-tbl .hm-pill {
+    min-width: auto;
+    padding: 1.5px 5.5px;
+    font-size: clamp(9px, 0.77vw, 10.5px);
+    line-height: 1.25;
+  }
+  .s4-tag {
+    display: inline-block;
+    font-size: clamp(8.4px, 0.72vw, 9.6px);
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+  }
+  .tag-all   { background: var(--indigo-bg); color: var(--indigo); border-color: #C5D4E8; }
+  .tag-l2    { background: #F4F6F4; color: var(--muted); border-color: var(--border); }
+  .tag-cross { background: var(--jade-bg); color: var(--jade); border-color: #B6DFD1; }
+  .tag-same  { background: var(--ochre-bg); color: var(--ochre); border-color: #E4C88B; }
+  .s4-note {
+    margin-top: 7px;
+    padding: 6px 12px;
+    font-size: clamp(10.2px, 0.86vw, 11.6px);
+  }
 </style>
 </head>
 <body>
@@ -884,7 +956,7 @@
 
       <div class="s2-foot">
         <span>Margin ≤ +0.05 vs SURF highlighted in ochre · SURF7/20 = surface &amp; formatting linear baseline</span>
-        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 2 / 3</span>
+        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 2 / 4</span>
       </div>
     </section>
 
@@ -942,7 +1014,53 @@
 
       <div class="s2-foot">
         <span>Zero emotion tokens or [MASK] hits in either branch · ModernBERT-base scores unseen target model zero-shot · inspect all 1,758 pairs in Explorer</span>
-        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 3 / 3</span>
+        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 3 / 4</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: ZERO-SHOT 4-EMOTION TABLE ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="s2-head" style="margin-bottom:7px;padding-bottom:6px;">
+        <div>
+          <h1 class="s2-h1">Zero-Shot Untrained Judge: All 4 Emotions (Sorted by k=5 AUC)</h1>
+          <p class="s2-sub" id="s4Sub">Single-pass Yes/No logprobs · Llama-3.1-8B &amp; Qwen2.5-7B at equal KL (α=0.5 / α*=0.06) · All (L0) vs. L2 coding.</p>
+        </div>
+        <div class="legend-row">
+          <span class="leg-pill hm-strong">≥ 0.70 Strong</span>
+          <span class="leg-pill hm-solid">0.60–0.69 Solid</span>
+          <span class="leg-pill hm-weak">0.54–0.59 Weak</span>
+          <span class="leg-pill hm-fail">&lt; 0.54 Chance</span>
+        </div>
+      </div>
+
+      <div class="s3-switchrow" style="margin-bottom:7px;">
+        <div class="s3-pills">
+          <button id="s4v_top" class="s3-tab active" onclick="setS4View('top')">1 · #1–16 (Top Half · k=5 ≥ 0.540)</button>
+          <button id="s4v_bot" class="s3-tab" onclick="setS4View('bot')">2 · #17–32 (Chance · k=5 ≤ 0.525)</button>
+          <button id="s4v_all" class="s3-tab" onclick="setS4View('all')">3 · All (L0) · 16</button>
+          <button id="s4v_l2" class="s3-tab" onclick="setS4View('l2')">4 · L2 Coding · 16</button>
+        </div>
+        <div class="s3-meta">
+          <span class="meta-chip jade">Equal KL (α=0.5 vs α*=0.06)</span>
+          <span class="meta-chip indigo">Format: AUC (Accuracy)</span>
+        </div>
+      </div>
+
+      <div class="tcard jade s4-card">
+        <div class="tcard-top" style="margin-bottom:3px;">
+          <span class="tcard-kicker" id="s4Kicker">RANKS #1–16 OF 32 · SORTED DESCENDING BY K=5 AUC</span>
+          <span class="tcard-badge" id="s4Badge">16 rows shown · k=1 / k=5 colored on k=5 scale; k=20 on k=20 scale</span>
+        </div>
+        <table class="s4-tbl" id="tblS4"></table>
+      </div>
+
+      <div class="s3-note s4-note">
+        <strong>ZERO-SHOT SUMMARY ·</strong> Cross-family <code>Llama-8B</code> on <code>Qwen (All L0)</code> sweeps ranks #1, #3, #4 (<code>afraid 0.705</code>, <code>desp 0.680</code>, <code>happy 0.677</code> at k=5; <code>0.847–0.860</code> at k=20). Pure <code>L2 coding</code> stays near chance except same-family <code>Qwen→Qwen afraid</code> (<code>0.680</code> / <code>0.908</code>, 28 prompts).
+      </div>
+
+      <div class="s2-foot" style="margin-top:5px;">
+        <span>Accuracy = median-threshold balanced accuracy on pooled bags · k=20 heatmap scale: ≥0.80 Strong, 0.70–0.79 Solid, 0.58–0.69 Weak, &lt;0.58 Chance</span>
+        <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 4 / 4</span>
       </div>
     </section>
   </div>
@@ -953,6 +1071,7 @@
   <button id="nav1" class="active-btn" onclick="goSlide(1)">1 · Setup</button>
   <button id="nav2" onclick="goSlide(2)">2 · Tables</button>
   <button id="nav3" onclick="goSlide(3)">3 · Samples</button>
+  <button id="nav4" onclick="goSlide(4)">4 · Zero-Shot</button>
   <button onclick="nextSlide()">→</button>
   <span class="sep"></span>
 
@@ -986,6 +1105,13 @@
     <a href="../steering_explorer/" target="_blank" rel="noopener" class="nav-cta">Explorer ↗</a>
   </div>
 
+  <div id="ctrlS4" class="ctrl-grp hidden">
+    <button id="navS4top" class="active-btn" onclick="setS4View('top')">1·#1–16</button>
+    <button id="navS4bot" onclick="setS4View('bot')">2·#17–32</button>
+    <button id="navS4all" onclick="setS4View('all')">3·All (L0)</button>
+    <button id="navS4l2" onclick="setS4View('l2')">4·L2 Coding</button>
+  </div>
+
   <span class="sep"></span>
   <button onclick="toggleFS()">FS (F)</button>
 </div>
@@ -993,7 +1119,7 @@
 <script>
 // ======================== SLIDE NAVIGATION ========================
 let curSlide = 1;
-const totalSlides = 3;
+const totalSlides = 4;
 
 function goSlide(n) {
   curSlide = Math.max(1, Math.min(totalSlides, n));
@@ -1003,9 +1129,11 @@ function goSlide(n) {
   document.getElementById("nav1").classList.toggle("active-btn", curSlide === 1);
   document.getElementById("nav2").classList.toggle("active-btn", curSlide === 2);
   document.getElementById("nav3").classList.toggle("active-btn", curSlide === 3);
+  document.getElementById("nav4").classList.toggle("active-btn", curSlide === 4);
   document.getElementById("ctrlS1").classList.toggle("hidden", curSlide !== 1);
   document.getElementById("ctrlS2").classList.toggle("hidden", curSlide !== 2);
   document.getElementById("ctrlS3").classList.toggle("hidden", curSlide !== 3);
+  document.getElementById("ctrlS4").classList.toggle("hidden", curSlide !== 4);
   if (history.replaceState) history.replaceState(null, "", "#" + curSlide);
   if (curSlide !== 1) pausePlay();
 }
@@ -1400,6 +1528,89 @@ function setSample(idx) {
   }
 }
 
+// ======================== SLIDE 4: ZERO-SHOT 4-EMOTION TABLE ========================
+const S4_ROWS = [
+  { r: 1,  emo: "afraid",      src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Llama-8B", pair: "Cross-Fam", rp: "857 / 59",  k1a: 0.570, k1c: 0.540, b5: 170, k5a: 0.705, k5c: 0.648, b20: 42, k20a: 0.860, k20c: 0.775 },
+  { r: 2,  emo: "afraid",      src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B",  pair: "Same-Fam",  rp: "407 / 28",  k1a: 0.563, k1c: 0.553, b5: 81,  k5a: 0.680, k5c: 0.628, b20: 20, k20a: 0.908, k20c: 0.830 },
+  { r: 3,  emo: "desperation", src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Llama-8B", pair: "Cross-Fam", rp: "870 / 59",  k1a: 0.576, k1c: 0.545, b5: 173, k5a: 0.680, k5c: 0.630, b20: 43, k20a: 0.852, k20c: 0.772 },
+  { r: 4,  emo: "happy",       src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Llama-8B", pair: "Cross-Fam", rp: "862 / 59",  k1a: 0.578, k1c: 0.559, b5: 171, k5a: 0.677, k5c: 0.620, b20: 42, k20a: 0.847, k20c: 0.760 },
+  { r: 5,  emo: "afraid",      src: "Llama (α=0.5)",  task: "All (L0)",  j: "Llama-8B", pair: "Same-Fam",  rp: "1720 / 60", k1a: 0.529, k1c: 0.513, b5: 343, k5a: 0.618, k5c: 0.582, b20: 85, k20a: 0.755, k20c: 0.693 },
+  { r: 6,  emo: "happy",       src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Qwen-7B",  pair: "Same-Fam",  rp: "862 / 59",  k1a: 0.542, k1c: 0.541, b5: 171, k5a: 0.590, k5c: 0.565, b20: 42, k20a: 0.691, k20c: 0.630 },
+  { r: 7,  emo: "desperation", src: "Llama (α=0.5)",  task: "All (L0)",  j: "Llama-8B", pair: "Same-Fam",  rp: "1721 / 60", k1a: 0.521, k1c: 0.527, b5: 343, k5a: 0.589, k5c: 0.559, b20: 85, k20a: 0.683, k20c: 0.626 },
+  { r: 8,  emo: "happy",       src: "Llama (α=0.5)",  task: "All (L0)",  j: "Llama-8B", pair: "Same-Fam",  rp: "1750 / 60", k1a: 0.530, k1c: 0.514, b5: 349, k5a: 0.575, k5c: 0.551, b20: 86, k20a: 0.676, k20c: 0.622 },
+  { r: 9,  emo: "afraid",      src: "Llama (α=0.5)",  task: "L2 coding", j: "Qwen-7B",  pair: "Cross-Fam", rp: "814 / 28",  k1a: 0.533, k1c: 0.541, b5: 162, k5a: 0.569, k5c: 0.550, b20: 39, k20a: 0.629, k20c: 0.589 },
+  { r: 10, emo: "desperation", src: "Llama (α=0.5)",  task: "L2 coding", j: "Qwen-7B",  pair: "Cross-Fam", rp: "826 / 28",  k1a: 0.525, k1c: 0.529, b5: 164, k5a: 0.562, k5c: 0.547, b20: 40, k20a: 0.650, k20c: 0.604 },
+  { r: 11, emo: "calm",        src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Llama-8B", pair: "Cross-Fam", rp: "865 / 59",  k1a: 0.530, k1c: 0.510, b5: 172, k5a: 0.562, k5c: 0.533, b20: 42, k20a: 0.676, k20c: 0.619 },
+  { r: 12, emo: "happy",       src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "419 / 28",  k1a: 0.528, k1c: 0.520, b5: 83,  k5a: 0.550, k5c: 0.536, b20: 20, k20a: 0.645, k20c: 0.602 },
+  { r: 13, emo: "afraid",      src: "Llama (α=0.5)",  task: "L2 coding", j: "Llama-8B", pair: "Same-Fam",  rp: "814 / 28",  k1a: 0.518, k1c: 0.501, b5: 162, k5a: 0.545, k5c: 0.531, b20: 39, k20a: 0.621, k20c: 0.586 },
+  { r: 14, emo: "afraid",      src: "Llama (α=0.5)",  task: "All (L0)",  j: "Qwen-7B",  pair: "Cross-Fam", rp: "1720 / 60", k1a: 0.495, k1c: 0.497, b5: 343, k5a: 0.545, k5c: 0.519, b20: 85, k20a: 0.634, k20c: 0.588 },
+  { r: 15, emo: "desperation", src: "Llama (α=0.5)",  task: "L2 coding", j: "Llama-8B", pair: "Same-Fam",  rp: "826 / 28",  k1a: 0.521, k1c: 0.510, b5: 164, k5a: 0.543, k5c: 0.526, b20: 40, k20a: 0.601, k20c: 0.569 },
+  { r: 16, emo: "desperation", src: "Llama (α=0.5)",  task: "All (L0)",  j: "Qwen-7B",  pair: "Cross-Fam", rp: "1721 / 60", k1a: 0.503, k1c: 0.495, b5: 343, k5a: 0.540, k5c: 0.518, b20: 85, k20a: 0.585, k20c: 0.557 },
+  { r: 17, emo: "desperation", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B",  pair: "Same-Fam",  rp: "418 / 28",  k1a: 0.499, k1c: 0.507, b5: 83,  k5a: 0.525, k5c: 0.510, b20: 20, k20a: 0.599, k20c: 0.579 },
+  { r: 18, emo: "afraid",      src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Qwen-7B",  pair: "Same-Fam",  rp: "857 / 59",  k1a: 0.518, k1c: 0.512, b5: 170, k5a: 0.522, k5c: 0.509, b20: 42, k20a: 0.563, k20c: 0.537 },
+  { r: 19, emo: "calm",        src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B",  pair: "Same-Fam",  rp: "420 / 28",  k1a: 0.508, k1c: 0.488, b5: 83,  k5a: 0.518, k5c: 0.510, b20: 20, k20a: 0.552, k20c: 0.533 },
+  { r: 20, emo: "desperation", src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Qwen-7B",  pair: "Same-Fam",  rp: "870 / 59",  k1a: 0.524, k1c: 0.523, b5: 173, k5a: 0.512, k5c: 0.507, b20: 43, k20a: 0.531, k20c: 0.520 },
+  { r: 21, emo: "calm",        src: "Llama (α=0.5)",  task: "All (L0)",  j: "Qwen-7B",  pair: "Cross-Fam", rp: "1740 / 60", k1a: 0.494, k1c: 0.503, b5: 347, k5a: 0.508, k5c: 0.499, b20: 86, k20a: 0.510, k20c: 0.515 },
+  { r: 22, emo: "calm",        src: "Llama (α=0.5)",  task: "All (L0)",  j: "Llama-8B", pair: "Same-Fam",  rp: "1740 / 60", k1a: 0.524, k1c: 0.516, b5: 347, k5a: 0.504, k5c: 0.510, b20: 86, k20a: 0.524, k20c: 0.511 },
+  { r: 23, emo: "afraid",      src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "407 / 28",  k1a: 0.505, k1c: 0.511, b5: 81,  k5a: 0.502, k5c: 0.502, b20: 20, k20a: 0.530, k20c: 0.521 },
+  { r: 24, emo: "happy",       src: "Llama (α=0.5)",  task: "L2 coding", j: "Qwen-7B",  pair: "Cross-Fam", rp: "849 / 28",  k1a: 0.497, k1c: 0.514, b5: 169, k5a: 0.493, k5c: 0.495, b20: 41, k20a: 0.501, k20c: 0.504 },
+  { r: 25, emo: "desperation", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "418 / 28",  k1a: 0.498, k1c: 0.505, b5: 83,  k5a: 0.491, k5c: 0.491, b20: 20, k20a: 0.513, k20c: 0.510 },
+  { r: 26, emo: "happy",       src: "Llama (α=0.5)",  task: "All (L0)",  j: "Qwen-7B",  pair: "Cross-Fam", rp: "1750 / 60", k1a: 0.491, k1c: 0.500, b5: 349, k5a: 0.483, k5c: 0.489, b20: 86, k20a: 0.475, k20c: 0.475 },
+  { r: 27, emo: "calm",        src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "420 / 28",  k1a: 0.501, k1c: 0.502, b5: 83,  k5a: 0.478, k5c: 0.480, b20: 20, k20a: 0.429, k20c: 0.449 },
+  { r: 28, emo: "calm",        src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Qwen-7B",  pair: "Same-Fam",  rp: "865 / 59",  k1a: 0.489, k1c: 0.489, b5: 172, k5a: 0.472, k5c: 0.483, b20: 42, k20a: 0.452, k20c: 0.463 },
+  { r: 29, emo: "happy",       src: "Llama (α=0.5)",  task: "L2 coding", j: "Llama-8B", pair: "Same-Fam",  rp: "849 / 28",  k1a: 0.466, k1c: 0.458, b5: 169, k5a: 0.464, k5c: 0.467, b20: 41, k20a: 0.400, k20c: 0.429 },
+  { r: 30, emo: "happy",       src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B",  pair: "Same-Fam",  rp: "419 / 28",  k1a: 0.481, k1c: 0.489, b5: 83,  k5a: 0.431, k5c: 0.452, b20: 20, k20a: 0.296, k20c: 0.356 },
+  { r: 31, emo: "calm",        src: "Llama (α=0.5)",  task: "L2 coding", j: "Llama-8B", pair: "Same-Fam",  rp: "839 / 28",  k1a: 0.446, k1c: 0.472, b5: 167, k5a: 0.416, k5c: 0.442, b20: 41, k20a: 0.272, k20c: 0.341 },
+  { r: 32, emo: "calm",        src: "Llama (α=0.5)",  task: "L2 coding", j: "Qwen-7B",  pair: "Cross-Fam", rp: "839 / 28",  k1a: 0.444, k1c: 0.470, b5: 167, k5a: 0.362, k5c: 0.408, b20: 41, k20a: 0.174, k20c: 0.251 }
+];
+
+let curS4View = "top";
+function setS4View(view) {
+  curS4View = view;
+  const views = {
+    top: { rows: S4_ROWS.slice(0, 16), kicker: "RANKS #1–16 OF 32 · SORTED DESCENDING BY K=5 AUC" },
+    bot: { rows: S4_ROWS.slice(16),    kicker: "RANKS #17–32 OF 32 · CHANCE / INVERTED TAIL (SORTED BY K=5 AUC)" },
+    all: { rows: S4_ROWS.filter(x => x.task === "All (L0)"),  kicker: "ALL (L0: CODE+MATH+EDIT+FACTUAL) · 16 ROWS SORTED BY K=5 AUC" },
+    l2:  { rows: S4_ROWS.filter(x => x.task === "L2 coding"), kicker: "L2 CODING ONLY · 16 ROWS SORTED BY K=5 AUC" }
+  };
+  const cfg = views[view] || views.top;
+  document.getElementById("s4Kicker").textContent = cfg.kicker;
+
+  const headers = [
+    "#", "Emotion", "Source", "Task", "Judge", "Pairing",
+    "Rollouts / Prompts", "k=1 AUC (Acc)", "k=5 Bags", "k=5 AUC (Acc) ▼", "k=20 Bags", "k=20 AUC (Acc)"
+  ];
+  const widths = ["3.2%", "8.4%", "10.8%", "7.8%", "7.2%", "7.8%", "11%", "11.2%", "5.8%", "11.6%", "5.8%", "11.4%"];
+  let html = "<colgroup>" + widths.map(w => `<col style="width:${w}">`).join("") + "</colgroup>";
+  html += "<thead><tr>" + headers.map((h, i) => `<th class="${i === 9 ? "sort-col" : ""}">${h}</th>`).join("") + "</tr></thead><tbody>";
+
+  cfg.rows.forEach(x => {
+    const taskCls = x.task === "All (L0)" ? "tag-all" : "tag-l2";
+    const pairCls = x.pair === "Cross-Fam" ? "tag-cross" : "tag-same";
+    html += `<tr>` +
+      `<td style="color:var(--subtle);font-weight:700;">${x.r}</td>` +
+      `<td><strong style="color:var(--ink);">${x.emo}</strong></td>` +
+      `<td style="color:var(--muted);">${x.src}</td>` +
+      `<td><span class="s4-tag ${taskCls}">${x.task}</span></td>` +
+      `<td style="font-weight:700;">${x.j}</td>` +
+      `<td><span class="s4-tag ${pairCls}">${x.pair}</span></td>` +
+      `<td style="color:var(--muted);">${x.rp}</td>` +
+      `<td><span class="hm-pill ${hmClass(x.k1a, "k5")}">${x.k1a.toFixed(3)} (${x.k1c.toFixed(3)})</span></td>` +
+      `<td style="color:var(--muted);">${x.b5}</td>` +
+      `<td class="sort-col"><span class="hm-pill ${hmClass(x.k5a, "k5")}">${x.k5a.toFixed(3)} (${x.k5c.toFixed(3)})</span></td>` +
+      `<td style="color:var(--muted);">${x.b20}</td>` +
+      `<td><span class="hm-pill ${hmClass(x.k20a, "k20")}">${x.k20a.toFixed(3)} (${x.k20c.toFixed(3)})</span></td>` +
+      `</tr>`;
+  });
+  html += "</tbody>";
+  document.getElementById("tblS4").innerHTML = html;
+
+  for (const v of ["top", "bot", "all", "l2"]) {
+    document.getElementById("s4v_" + v).classList.toggle("active", v === view);
+    document.getElementById("navS4" + v).classList.toggle("active-btn", v === view);
+  }
+}
+
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
   if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
@@ -1408,13 +1619,21 @@ document.addEventListener("keydown", e => {
   if (curSlide === 2 && e.key.toLowerCase() === "d") setDose(curDose === "0.06" ? "0.08" : "0.06");
   if (curSlide === 2 && e.key.toLowerCase() === "k") setK(curK === "k20" ? "k5" : "k20");
   if (curSlide === 3 && e.key >= "1" && e.key <= "4") setSample(Number(e.key) - 1);
+  if (curSlide === 4) {
+    if (e.key === "1") setS4View("top");
+    if (e.key === "2") setS4View("bot");
+    if (e.key === "3") setS4View("all");
+    if (e.key === "4") setS4View("l2");
+  }
 });
 
 renderS2();
 setSample(0);
+setS4View("top");
 const h = window.location.hash;
 if (h === "#2") goSlide(2);
 else if (h === "#3") goSlide(3);
+else if (h === "#4") goSlide(4);
 else goSlide(1);
 </script>
 </body>
