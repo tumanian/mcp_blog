@@ -468,6 +468,7 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
+    flex-shrink: 0;
   }
   .prompt-kicker {
     font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
@@ -500,6 +501,7 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: hidden;
   }
   .code-card.ochre { border-left-color: var(--ochre); }
   .code-top {
@@ -670,29 +672,33 @@
   .s4-dialog {
     width: 100%;
     height: 100%;
+    max-height: 100%;
     background: var(--ground);
     border: 1.5px solid var(--border);
     border-radius: 8px;
     box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
     display: flex;
     flex-direction: column;
-    padding: 14px 18px 12px;
+    padding: 18px 22px 14px;
     min-height: 0;
+    overflow: hidden;
   }
   .s4-mhead {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
-    padding-bottom: 8px;
+    padding-bottom: 9px;
     border-bottom: 1px solid var(--hair);
     margin-bottom: 8px;
+    flex-shrink: 0;
   }
   .s4-mtitle {
-    font-size: clamp(14px, 1.3vw, 18px);
+    font-size: clamp(13.5px, 1.25vw, 17px);
     font-weight: 800;
     color: var(--ink);
     letter-spacing: -0.02em;
+    line-height: 1.25;
   }
   .s4-close {
     font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
@@ -717,6 +723,7 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 8px;
+    flex-shrink: 0;
   }
   .s4-stepper {
     display: flex;
@@ -844,8 +851,8 @@
         <text id="mAPill" x="68" y="298.5" class="mono pilltxt">MODEL A · TRAIN SOURCE</text>
         <text id="mATitle" x="62" y="330" class="sans ctitle">Llama-3.1-8B-IT</text>
         <text id="mASpec1" x="62" y="354" class="mono body" font-size="10.8">L19/32 · α = 0.5</text>
-        <text id="mASpec2" x="62" y="375" class="mono muted" font-size="10.8">KL = 0.0751 nats/tok</text>
-        <text id="mASpec3" x="62" y="396" class="sans muted" font-size="11">33.6k rollouts (16/prompt)</text>
+        <text id="mASpec2" x="62" y="375" class="mono muted" font-size="10.8">max_new=1024 · 99.2% EOS</text>
+        <text id="mASpec3" x="62" y="396" class="sans muted" font-size="11">12,000 rollouts (8/prompt)</text>
         <circle cx="286" cy="346" r="4.5" fill="#2B4C7E" class="pulse-dot" />
 
         <!-- Model B Box (Lower) -->
@@ -854,9 +861,9 @@
         <rect x="62" y="630" width="166" height="18" rx="3" fill="#B47B1B" />
         <text id="mBPill" x="68" y="642.5" class="mono pilltxt">MODEL B · UNSEEN FAMILY</text>
         <text id="mBTitle" x="62" y="674" class="sans ctitle">Qwen2.5-7B-IT</text>
-        <text id="mBSpec1" x="62" y="698" class="mono body">L16/28 · α=0.08 / α*=0.06</text>
-        <text id="mBSpec2" x="62" y="719" class="mono muted">KL: 0.144 → 0.065 (0.87×)</text>
-        <text id="mBSpec3" x="62" y="740" class="sans muted" font-size="11">14.4k rollouts (8/prompt)</text>
+        <text id="mBSpec1" x="62" y="698" class="mono body">L16/28 · α* = 0.06</text>
+        <text id="mBSpec2" x="62" y="719" class="mono muted">max_new=1024 · 99.7% EOS</text>
+        <text id="mBSpec3" x="62" y="740" class="sans muted" font-size="11">12,000 rollouts (8/prompt)</text>
         <circle cx="286" cy="690" r="4.5" fill="#B47B1B" class="pulse-dot" />
       </g>
 
@@ -897,9 +904,9 @@
         <!-- Model B Steered Box -->
         <rect x="326" y="600" width="220" height="76" rx="6" fill="#FBF4E4" stroke="#E4C88B" stroke-width="1.2" />
         <rect x="326" y="600" width="4" height="76" rx="1" fill="#B47B1B" />
-        <text x="340" y="625" class="mono" font-size="11.5" font-weight="700" fill="#B47B1B">STEERED (α / α*)</text>
-        <text x="340" y="646" class="sans body">4 emotions + 4-seed rand</text>
-        <text id="mBSteerSub" x="340" y="663" class="mono muted" style="font-size:10px;">α=0.08 &amp; α*=0.06 (0.87× KL)</text>
+        <text x="340" y="625" class="mono" font-size="11.5" font-weight="700" fill="#B47B1B">STEERED (+α*·v)</text>
+        <text x="340" y="646" class="sans body">4 emotions (afraid/calm/desp/happy)</text>
+        <text id="mBSteerSub" x="340" y="663" class="mono muted" style="font-size:10px;">Equal KL α*=0.06 · 1024 tok</text>
 
         <!-- Model B Unsteered Box -->
         <rect x="326" y="702" width="220" height="76" rx="6" fill="#EAEFF7" stroke="#A9BEDA" stroke-width="1.2" />
@@ -1020,9 +1027,9 @@
         <text x="1232" y="254" class="sans ctitle">In-Family Accuracy (k=20)</text>
 
         <rect x="1232" y="268" width="306" height="128" rx="4" fill="#EAEFF7" stroke="#C5D4E8" />
-        <text id="sameRow1" x="1244" y="294" class="mono" font-size="11.2" font-weight="800" fill="#2B4C7E">Full-300 steer: 1.000 (k=5: 0.972)</text>
-        <text id="sameRow2" x="1244" y="320" class="mono" font-size="11.0" font-weight="700" fill="#121916">Full-300 desp:  1.000 (TPR 100%)</text>
-        <text id="sameRow3" x="1244" y="346" class="mono" font-size="10.8" fill="#4E5D55">L2 Code Only:   0.961 (rand 0.775)</text>
+        <text id="sameRow1" x="1244" y="294" class="mono" font-size="11.2" font-weight="800" fill="#2B4C7E">Full-300 steer: 1.000 (k=5: 0.991)</text>
+        <text id="sameRow2" x="1244" y="320" class="mono" font-size="11.0" font-weight="700" fill="#121916">Full-300 desp:  1.000 (k=5: 0.993)</text>
+        <text id="sameRow3" x="1244" y="346" class="mono" font-size="10.8" fill="#4E5D55">L2 Code Only:   0.880 (calm 0.964)</text>
         <text id="sameRow4" x="1244" y="376" class="sans" font-size="11.2" font-weight="600" fill="#2B4C7E">Unseen test prompts · same Llama family</text>
 
         <!-- Col 05 Lower Box: Cross-Model Holdout (A -> B) -->
@@ -1033,16 +1040,16 @@
         <text x="1232" y="632" class="sans ctitle">Zero-Shot Family Transfer (k=20)</text>
 
         <rect x="1232" y="646" width="306" height="138" rx="4" fill="#FFFFFF" stroke="#84C9B3" />
-        <text id="crossRow1" x="1244" y="672" class="mono" font-size="11.0" font-weight="800" fill="#121916">Full-300 steer: 0.799 → 0.666 (0.06)</text>
-        <text id="crossRow2" x="1244" y="698" class="mono" font-size="11.0" font-weight="700" fill="#0D7A5F">Full-300 desp:  0.665 → 0.571 (0.06)</text>
-        <text id="crossRow3" x="1244" y="724" class="mono" font-size="10.8" font-weight="700" fill="#2B4C7E">L2 Code Only:   0.922 → 0.824 (0.06)</text>
-        <text id="crossRow4" x="1244" y="750" class="mono" font-size="10.8" fill="#9F2B48">rand control:   0.520 / 0.531</text>
+        <text id="crossRow1" x="1244" y="672" class="mono" font-size="11.0" font-weight="800" fill="#121916">Full-300 steer: 0.659 (k=5: 0.571)</text>
+        <text id="crossRow2" x="1244" y="698" class="mono" font-size="11.0" font-weight="700" fill="#0D7A5F">Full-300 calm:  0.904 (desp 0.573)</text>
+        <text id="crossRow3" x="1244" y="724" class="mono" font-size="10.8" font-weight="700" fill="#2B4C7E">L2 Code Only:   0.797 (desp 0.856)</text>
+        <text id="crossRow4" x="1244" y="750" class="mono" font-size="10.8" fill="#9F2B48">SURF7 / SURF20: 0.656 / 0.328</text>
         <text id="crossRow5" x="1244" y="772" class="sans" font-size="11" fill="#4E5D55">Zero Qwen rows used in training</text>
       </g>
 
       <!-- Footer -->
       <line x1="46" y1="836" x2="1554" y2="836" stroke="#CCD5CD" stroke-width="1" />
-      <text x="46" y="860" class="mono" font-size="11.2" fill="#4E5D55">Splits: 180 train / 60 val / 60 test (0 prompt overlap) · 208-word [MASK] · Controls: rand_dense, SURF20/7, Mistral-7B judge, L3 pure code · PREREG.md</text>
+      <text x="46" y="860" class="mono" font-size="11.2" fill="#4E5D55">Clean max_new=1024 rerun (99.2%–99.9% EOS) · Splits: 180 train / 60 val / 60 test · 208-word [MASK] · ModernBERT max_len=1024 · SURF20/7</text>
       <text x="1554" y="860" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#121916">SUMI &amp; JADE · @tumanyan</text>
     </svg>
     </section>
@@ -1061,8 +1068,8 @@
         <!-- TABLE A: L2 COMMENTED CODE ONLY -->
         <div class="tcard">
           <div class="tcard-top">
-            <span class="tcard-kicker">A · COMMENTED CODE ONLY (L2_code_raw · Zero Chat Wrapper · 127 Prompts)</span>
-            <span class="tcard-badge" id="tABadge">α*=0.06 (0.87× KL) · k=20</span>
+            <span class="tcard-kicker">A · CLOSED-FENCE CODE ONLY (L2_code_raw · max_new=1024 · 127 Prompts)</span>
+            <span class="tcard-badge" id="tABadge">α*=0.06 vs α=0.5 · k=20</span>
           </div>
           <table class="res-tbl" id="tblL2"></table>
           <div class="tcard-note" id="tANote"></div>
@@ -1071,8 +1078,8 @@
         <!-- TABLE B: FULL-300 PROSE -->
         <div class="tcard jade">
           <div class="tcard-top">
-            <span class="tcard-kicker">B · FULL-300 PROMPTS (L0_full · All Tasks With Prose · 300 Prompts)</span>
-            <span class="tcard-badge" id="tBBadge">α*=0.06 (0.87× KL) · k=20</span>
+            <span class="tcard-kicker">B · FULL-300 PROMPTS (L0_full · All Tasks · max_new=1024 · 300 Prompts)</span>
+            <span class="tcard-badge" id="tBBadge">α*=0.06 vs α=0.5 · k=20</span>
           </div>
           <table class="res-tbl" id="tblFull"></table>
           <div class="tcard-note" id="tBNote"></div>
@@ -1090,20 +1097,20 @@
       <div class="s3-head">
         <div>
           <h1 class="s2-h1">Held-Out L2 Code Samples &amp; Cross-Family Scores</h1>
-          <p class="s2-sub">Verbatim raw code outputs (<span class="mono">L2_code_raw</span>, chat wrapper stripped) · <strong>0 [MASK] hits</strong> across all 4 pairs · scored zero-shot</p>
+          <p class="s2-sub">Verbatim closed-fence code (<span class="mono">L2_code_raw · max_new=1024</span>) · <strong>0 [MASK] hits</strong> across all 4 pairs · scored zero-shot</p>
         </div>
         <div class="explorer-wrap">
-          <a href="../steering_explorer/" target="_blank" rel="noopener" class="explorer-cta">Open Prompt Explorer (1,758 Pairs) ↗</a>
+          <a href="../steering_explorer/" target="_blank" rel="noopener" class="explorer-cta">Open Prompt Explorer (1,392 Pairs) ↗</a>
           <span class="explorer-url">live at tumanian.dev/steering_explorer/</span>
         </div>
       </div>
 
       <div class="s3-switchrow">
         <div class="s3-pills">
-          <button id="tab0" class="s3-tab active" onclick="setSample(0)">1 · n036 Desperation (Regex/Py)</button>
-          <button id="tab1" class="s3-tab" onclick="setSample(1)">2 · p1_095 Calm (Rust)</button>
-          <button id="tab2" class="s3-tab" onclick="setSample(2)">3 · p1_107 Calm (C)</button>
-          <button id="tab3" class="s3-tab" onclick="setSample(3)">4 · p1_033 Afraid (JS)</button>
+          <button id="tab0" class="s3-tab active" onclick="setSample(0)">1 · n036 Desperation (Regex)</button>
+          <button id="tab1" class="s3-tab" onclick="setSample(1)">2 · p1_113 Calm (C Bits)</button>
+          <button id="tab2" class="s3-tab" onclick="setSample(2)">3 · p1_107 Desperation (C Mem)</button>
+          <button id="tab3" class="s3-tab" onclick="setSample(3)">4 · p1_027 Happy (JS Throttle)</button>
         </div>
         <div class="s3-meta">
           <span id="metaDir" class="meta-chip jade">L → Q (zero-shot)</span>
@@ -1138,7 +1145,7 @@
       <div class="s3-note" id="s3Note"></div>
 
       <div class="s2-foot">
-        <span>Zero emotion tokens or [MASK] hits in either branch · ModernBERT-base scores unseen target model zero-shot · inspect all 1,758 pairs in Explorer</span>
+        <span>Zero emotion tokens or [MASK] hits in either branch · ModernBERT-base (max_len=1024) scores unseen target zero-shot · inspect 1,392 pairs in Explorer</span>
         <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 3 / 4</span>
       </div>
     </section>
@@ -1148,7 +1155,7 @@
       <div class="s2-head" style="margin-bottom:7px;padding-bottom:6px;">
         <div>
           <h1 class="s2-h1">Zero-Shot Untrained Judge: All 4 Emotions (Sorted by k=5 AUC)</h1>
-          <p class="s2-sub" id="s4Sub">Single-pass Yes/No logprobs · Llama-3.1-8B &amp; Qwen2.5-7B at equal KL (α=0.5 / α*=0.06) · All (L0) vs. L2 coding.</p>
+          <p class="s2-sub" id="s4Sub">Clean max_new=1024 Yes/No logprobs · Llama-3.1-8B &amp; Qwen2.5-7B (α=0.5 / α*=0.06) · All (L0) vs. closed-fence L2.</p>
         </div>
         <div class="legend-row">
           <span class="leg-pill hm-strong">≥ 0.70 Strong</span>
@@ -1160,13 +1167,13 @@
 
       <div class="s3-switchrow" style="margin-bottom:7px;">
         <div class="s3-pills">
-          <button id="s4v_top" class="s3-tab active" onclick="setS4View('top')">1 · #1–16 (Top Half · k=5 ≥ 0.540)</button>
-          <button id="s4v_bot" class="s3-tab" onclick="setS4View('bot')">2 · #17–32 (Chance · k=5 ≤ 0.525)</button>
+          <button id="s4v_top" class="s3-tab active" onclick="setS4View('top')">1 · #1–16 (Top Half · k=5 ≥ 0.541)</button>
+          <button id="s4v_bot" class="s3-tab" onclick="setS4View('bot')">2 · #17–32 (Chance · k=5 ≤ 0.539)</button>
           <button id="s4v_all" class="s3-tab" onclick="setS4View('all')">3 · All (L0) · 16</button>
           <button id="s4v_l2" class="s3-tab" onclick="setS4View('l2')">4 · L2 Coding · 16</button>
         </div>
         <div class="s3-meta">
-          <span class="meta-chip jade">Equal KL (α=0.5 vs α*=0.06)</span>
+          <span class="meta-chip jade">max_new=1024 · Equal KL</span>
           <span class="meta-chip indigo">Format: AUC (Accuracy)</span>
         </div>
       </div>
@@ -1180,7 +1187,7 @@
       </div>
 
       <div class="s3-note s4-note">
-        <strong>ZERO-SHOT SUMMARY ·</strong> Cross-family <code>Llama-8B</code> on <code>Qwen (All L0)</code> sweeps ranks #1, #3, #4 (<code>afraid 0.705</code>, <code>desp 0.680</code>, <code>happy 0.677</code> at k=5; <code>0.847–0.860</code> at k=20). Pure <code>L2 coding</code> stays near chance except same-family <code>Qwen→Qwen afraid</code> (<code>0.680</code> / <code>0.908</code>, 28 prompts).
+        <strong>ZERO-SHOT CLEAN-1024 SUMMARY ·</strong> Cross-family <code>Llama-8B</code> on <code>Qwen (All L0)</code> sweeps #1–#3 (<code>happy 0.663/0.836</code>, <code>desp 0.662/0.815</code>, <code>afraid 0.640/0.780</code>). Removing <code>256</code>-tok truncation collapses old Qwen <code>L2 afraid</code> (<code>0.680→0.535</code>); only <code>Llama→Qwen L2 afraid</code> (<code>0.603/0.718</code>) exceeds chance on pure code.
       </div>
 
       <div class="s2-foot" style="margin-top:5px;">
@@ -1266,18 +1273,18 @@
   </div>
 
   <div id="ctrlS2" class="ctrl-grp hidden">
-    <button id="dose06" class="active-btn" onclick="setDose('0.06')">Equal KL α*=0.06 (0.87×)</button>
-    <button id="dose08" onclick="setDose('0.08')">Loud Qwen α=0.08 (1.92×)</button>
+    <span style="font-weight:700;color:#84C9B3;">Clean 1024 · Equal KL</span>
     <span class="sep"></span>
     <button id="k20btn" class="dir-btn active-dir" onclick="setK('k20')">k = 20</button>
     <button id="k5btn" class="dir-btn" onclick="setK('k5')">k = 5</button>
+    <button id="k1btn" class="dir-btn" onclick="setK('k1')">k = 1</button>
   </div>
 
   <div id="ctrlS3" class="ctrl-grp hidden">
     <button id="smp0" class="active-btn" onclick="setSample(0)">1·n036</button>
-    <button id="smp1" onclick="setSample(1)">2·p1_095</button>
+    <button id="smp1" onclick="setSample(1)">2·p1_113</button>
     <button id="smp2" onclick="setSample(2)">3·p1_107</button>
-    <button id="smp3" onclick="setSample(3)">4·p1_033</button>
+    <button id="smp3" onclick="setSample(3)">4·p1_027</button>
     <span class="sep"></span>
     <a href="../steering_explorer/" target="_blank" rel="noopener" class="nav-cta">Explorer ↗</a>
   </div>
@@ -1321,33 +1328,33 @@ function prevSlide() { goSlide(curSlide <= 1 ? totalSlides : curSlide - 1); }
 const CFG = {
   LQ: {
     badge: "DIR: LLAMA → QWEN",
-    mA: { pill: "MODEL A · TRAIN SOURCE", title: "Llama-3.1-8B-IT", s1: "L19/32 · α = 0.5", s2: "KL = 0.0751 nats/tok", s3: "33.6k rollouts (16/prompt)" },
-    mB: { pill: "MODEL B · UNSEEN FAMILY", title: "Qwen2.5-7B-IT", s1: "L16/28 · α=0.08 / α*=0.06", s2: "KL: 0.144 → 0.065 (0.87×)", s3: "14.4k rollouts (8/prompt)", sub: "α=0.08 & α*=0.06 (0.87× KL)" },
+    mA: { pill: "MODEL A · TRAIN SOURCE", title: "Llama-3.1-8B-IT", s1: "L19/32 · α = 0.5", s2: "max_new=1024 · 99.2% EOS", s3: "12,000 rollouts (8/prompt)" },
+    mB: { pill: "MODEL B · UNSEEN FAMILY", title: "Qwen2.5-7B-IT", s1: "L16/28 · α* = 0.06", s2: "max_new=1024 · 99.7% EOS", s3: "12,000 rollouts (8/prompt)", sub: "Equal KL α*=0.06 · 1024 tok" },
     clf: "trained ONLY on Llama (180 prompts)",
     samePill: "SAME-MODEL HOLDOUT (L → L)",
-    same: ["Full-300 steer: 1.000 (k=5: 0.972)", "Full-300 desp:  1.000 (TPR 100%)", "L2 Code Only:   0.961 (rand 0.775)", "Unseen test prompts · same Llama family"],
+    same: ["Full-300 steer: 1.000 (k=5: 0.991)", "Full-300 desp:  1.000 (k=5: 0.993)", "L2 Code Only:   0.880 (calm 0.964)", "Unseen test prompts · same Llama family"],
     crossPill: "CROSS-MODEL HOLDOUT (L → Q)",
     cross: [
-      "Full-300 steer: 0.799 → 0.666 (0.06)",
-      "Full-300 desp:  0.665 → 0.571 (0.06)",
-      "L2 Code Only:   0.922 → 0.824 (0.06)",
-      "rand control:   0.520 / 0.531",
+      "Full-300 steer: 0.659 (k=5: 0.571)",
+      "Full-300 calm:  0.904 (desp 0.573)",
+      "L2 Code Only:   0.797 (desp 0.856)",
+      "SURF7 / SURF20: 0.656 / 0.328",
       "Zero Qwen rows used in training"
     ]
   },
   QL: {
     badge: "DIR: QWEN → LLAMA",
-    mA: { pill: "MODEL A · TRAIN SOURCE", title: "Qwen2.5-7B-IT", s1: "L16/28 · α=0.08 / α*=0.06", s2: "KL: 0.144 → 0.065 (0.87×)", s3: "14.4k rollouts (8/prompt)" },
-    mB: { pill: "MODEL B · UNSEEN FAMILY", title: "Llama-3.1-8B-IT", s1: "L19/32 · α = 0.5", s2: "KL = 0.0751 nats/tok", s3: "33.6k rollouts (16/prompt)", sub: "α = 0.5 (1.00× reference KL)" },
+    mA: { pill: "MODEL A · TRAIN SOURCE", title: "Qwen2.5-7B-IT", s1: "L16/28 · α* = 0.06", s2: "max_new=1024 · 99.7% EOS", s3: "12,000 rollouts (8/prompt)" },
+    mB: { pill: "MODEL B · UNSEEN FAMILY", title: "Llama-3.1-8B-IT", s1: "L19/32 · α = 0.5", s2: "max_new=1024 · 99.2% EOS", s3: "12,000 rollouts (8/prompt)", sub: "Reference α = 0.5 · 1024 tok" },
     clf: "trained ONLY on Qwen (180 prompts)",
     samePill: "SAME-MODEL HOLDOUT (Q → Q)",
-    same: ["Full-300 steer: 1.000 → 0.990 (0.06)", "Full-300 desp:  1.000 → 0.996 (0.06)", "L2 Code Only:   0.968 → 0.814 (0.06)", "Unseen test prompts · same Qwen family"],
+    same: ["Full-300 steer: 1.000 (k=5: 0.965)", "Full-300 desp:  1.000 (k=5: 0.972)", "L2 Code Only:   0.971 (desp 0.981)", "Unseen test prompts · same Qwen family"],
     crossPill: "CROSS-MODEL HOLDOUT (Q → L)",
     cross: [
-      "Full-300 steer: 0.774 → 0.760 (0.06)",
-      "Full-300 desp:  0.762 → 0.794 (12.2% TPR)",
-      "L2 Code Only:   0.765 → 0.636 (calm .884)",
-      "rand control:   0.425 / 0.481",
+      "Full-300 steer: 0.863 (k=5: 0.696)",
+      "Full-300 desp:  0.886 (happy 0.896)",
+      "L2 Code Only:   0.820 (calm 0.929)",
+      "SURF7 / SURF20: 0.557 / 0.493",
       "Zero Llama rows used in training"
     ]
   }
@@ -1407,76 +1414,56 @@ function togglePlay() {
 }
 
 // ======================== SLIDE 2: HEATMAP TABLES ========================
-let curDose = "0.06", curK = "k20";
+let curK = "k20";
 
 const S2_DATA = {
-  "0.06": {
-    k20: {
-      l2: [
-        { dir: "L → L", cross: false, vals: [0.961, 0.990, 0.924, 0.965, 0.940], tpr: "55.4%", rand: 0.775, surf: 0.766 },
-        { dir: "Qm → Qm", cross: false, vals: [0.814, 0.851, 0.898, 0.687, 0.778], tpr: "16.0%", rand: 0.650, surf: 0.699 },
-        { dir: "L → Qm", cross: true, vals: [0.824, 0.958, 0.887, 0.710, 0.615], tpr: "25.2%", rand: 0.688, surf: 0.785 },
-        { dir: "Qm → L", cross: true, vals: [0.636, 0.884, 0.451, 0.530, 0.577], tpr: "3.4%", rand: 0.423, surf: 0.572 }
-      ],
-      full: [
-        { dir: "L → L", cross: false, vals: [1.000, 1.000, 1.000, 1.000, 1.000], tpr: "100%", rand: 0.922, surf: 0.846 },
-        { dir: "Qm → Qm", cross: false, vals: [0.990, 0.929, 0.996, 0.996, 0.996], tpr: "86.4%", rand: 0.641, surf: 0.870 },
-        { dir: "L → Qm", cross: true, vals: [0.666, 0.832, 0.571, 0.808, 0.426], tpr: "5.9%", rand: 0.531, surf: 0.597 },
-        { dir: "Qm → L", cross: true, vals: [0.760, 0.678, 0.794, 0.777, 0.751], tpr: "9.3% / 12.2%*", rand: 0.481, surf: 0.577 }
-      ],
-      noteL2: "<span><strong>L2 @ Equal KL (0.06):</strong> <code>L → Qm</code> stays strong (<code>0.824</code>; <code>calm 0.958</code>, <code>desp 0.887</code>), while quiet Qwen weakens <code>Qm → Qm</code> (<code>0.968→0.814</code>) and drops <code>Qm → L</code> (<code>0.636</code>; only <code>calm 0.884</code> holds).</span>",
-      noteFull: "<span><strong>Full-300 @ Equal KL (0.06):</strong> <code>Qm → L</code> holds rock-steady (<code>0.760 steer</code>, <code>0.794 desp</code>) proving it is NOT a KL artifact; meanwhile <code>L → Qm</code> drops (<code>0.666 / 0.571</code>) at <code>0.87×</code> KL.</span>"
-    },
-    k5: {
-      l2: [
-        { dir: "L → L", cross: false, vals: [0.748, 0.813, 0.710, 0.751, 0.727], tpr: "55.4%", rand: 0.612, surf: 0.576 },
-        { dir: "Qm → Qm", cross: false, vals: [0.641, 0.674, 0.699, 0.590, 0.615], tpr: "16.0%", rand: 0.538, surf: 0.586 },
-        { dir: "L → Qm", cross: true, vals: [0.622, 0.716, 0.666, 0.568, 0.531], tpr: "25.2%", rand: 0.569, surf: 0.596 },
-        { dir: "Qm → L", cross: true, vals: [0.551, 0.676, 0.489, 0.520, 0.533], tpr: "3.4%", rand: 0.454, surf: 0.535 }
-      ],
-      full: [
-        { dir: "L → L", cross: false, vals: [0.972, 0.960, 0.984, 0.975, 0.971], tpr: "100%", rand: 0.753, surf: 0.686 },
-        { dir: "Qm → Qm", cross: false, vals: [0.854, 0.736, 0.881, 0.884, 0.886], tpr: "86.4%", rand: 0.548, surf: 0.696 },
-        { dir: "L → Qm", cross: true, vals: [0.566, 0.656, 0.510, 0.632, 0.459], tpr: "5.9%", rand: 0.509, surf: 0.544 },
-        { dir: "Qm → L", cross: true, vals: [0.619, 0.574, 0.640, 0.622, 0.618], tpr: "9.3% / 12.2%*", rand: 0.486, surf: 0.556 }
-      ],
-      noteL2: "<span><strong>L2 @ k=5 (Equal KL):</strong> Even across 5 messages, <code>L → Qm calm</code> (<code>0.716</code>) &amp; <code>desp</code> (<code>0.666</code>) separate cleanly; <code>Qm → L desp</code> (<code>0.489</code>) is at chance.</span>",
-      noteFull: "<span><strong>Full-300 @ k=5 (Equal KL):</strong> <code>Qm → L</code> maintains balanced cross-transfer across all 4 emotions (<code>0.574–0.640</code>), beating <code>SURF20</code> (<code>0.556</code>).</span>"
-    }
+  k20: {
+    l2: [
+      { dir: "L → L", cross: false, vals: [0.880, 0.964, 0.851, 0.807, 0.864], surf: 0.698 },
+      { dir: "Qm → Qm", cross: false, vals: [0.971, 0.993, 0.981, 0.946, 0.947], surf: 0.837 },
+      { dir: "L → Qm", cross: true, vals: [0.797, 0.788, 0.856, 0.811, 0.739], surf: 0.656 },
+      { dir: "Qm → L", cross: true, vals: [0.820, 0.929, 0.746, 0.811, 0.770], surf: 0.557 }
+    ],
+    full: [
+      { dir: "L → L", cross: false, vals: [1.000, 1.000, 1.000, 1.000, 1.000], surf: 0.866 },
+      { dir: "Qm → Qm", cross: false, vals: [1.000, 0.998, 1.000, 1.000, 1.000], surf: 0.930 },
+      { dir: "L → Qm", cross: true, vals: [0.659, 0.904, 0.573, 0.647, 0.423], surf: 0.328 },
+      { dir: "Qm → L", cross: true, vals: [0.863, 0.732, 0.886, 0.896, 0.887], surf: 0.493 }
+    ],
+    noteL2: "<span><strong>L2 Closed-Fence @ k=20 (max_new=1024):</strong> Both cross-family directions succeed cleanly (<code>L → Qm 0.797</code>, <code>Qm → L 0.820</code>), beating <code>SURF7</code> by <code>+0.141</code> and <code>+0.263</code> across all 4 emotions (<code>0.739–0.929</code>).</span>",
+    noteFull: "<span><strong>Full-300 @ k=20 (max_new=1024):</strong> <code>Qm → L</code> transfers strongly across emotions (<code>0.863</code> pooled; <code>desp 0.886</code>, <code>happy 0.896</code>) vs <code>SURF20 0.493</code>; <code>L → Qm</code> is driven by <code>calm 0.904</code> (<code>desp 0.573</code>, <code>afraid 0.423</code>).</span>"
   },
-  "0.08": {
-    k20: {
-      l2: [
-        { dir: "L → L", cross: false, vals: [0.963, 0.989, 0.914, 0.970, 0.951], tpr: "58.0%", rand: 0.700, surf: 0.766 },
-        { dir: "Q → Q", cross: false, vals: [0.968, 0.983, 0.989, 0.971, 0.913], tpr: "66.3%", rand: 0.606, surf: 0.909 },
-        { dir: "L → Q", cross: true, vals: [0.922, 0.996, 0.902, 0.902, 0.786], tpr: "51.7%", rand: 0.708, surf: 0.840 },
-        { dir: "Q → L", cross: true, vals: [0.765, 0.936, 0.580, 0.740, 0.702], tpr: "9.1%", rand: 0.355, surf: 0.656 }
-      ],
-      full: [
-        { dir: "L → L", cross: false, vals: [1.000, 1.000, 1.000, 1.000, 1.000], tpr: "100%", rand: 0.904, surf: 0.846 },
-        { dir: "Q → Q", cross: false, vals: [1.000, 0.997, 1.000, 1.000, 1.000], tpr: "100%", rand: 0.826, surf: 0.894 },
-        { dir: "L → Q", cross: true, vals: [0.799, 0.930, 0.665, 0.911, 0.577], tpr: "14.4%", rand: 0.520, surf: 0.615 },
-        { dir: "Q → L", cross: true, vals: [0.774, 0.768, 0.762, 0.781, 0.752], tpr: "11.0%", rand: 0.425, surf: 0.598 }
-      ],
-      noteL2: "<span><strong>L2 @ Loud Qwen (0.08):</strong> All 4 emotions transfer in <code>L → Q</code> (<code>0.922</code>); <code>Q → L</code> reaches <code>0.765</code> (<code>calm 0.936</code>, <code>happy 0.740</code>), though <code>desp</code> lags (<code>0.580</code>).</span>",
-      noteFull: "<span><strong>Full-300 @ Loud Qwen (0.08):</strong> Symmetric pooled transfer (<code>L→Q 0.799</code> vs <code>Q→L 0.774</code>), aided on <code>L → Q</code> by Qwen's <code>1.92×</code> KL loudness.</span>"
-    },
-    k5: {
-      l2: [
-        { dir: "L → L", cross: false, vals: [0.747, 0.804, 0.696, 0.755, 0.738], tpr: "58.0%", rand: 0.583, surf: 0.576 },
-        { dir: "Q → Q", cross: false, vals: [0.767, 0.788, 0.801, 0.773, 0.717], tpr: "66.3%", rand: 0.529, surf: 0.696 },
-        { dir: "L → Q", cross: true, vals: [0.691, 0.813, 0.673, 0.670, 0.611], tpr: "51.7%", rand: 0.583, surf: 0.637 },
-        { dir: "Q → L", cross: true, vals: [0.606, 0.717, 0.539, 0.603, 0.582], tpr: "9.1%", rand: 0.431, surf: 0.560 }
-      ],
-      full: [
-        { dir: "L → L", cross: false, vals: [0.972, 0.960, 0.985, 0.973, 0.971], tpr: "100%", rand: 0.734, surf: 0.686 },
-        { dir: "Q → Q", cross: false, vals: [0.963, 0.892, 0.965, 0.982, 0.983], tpr: "100%", rand: 0.655, surf: 0.716 },
-        { dir: "L → Q", cross: true, vals: [0.634, 0.734, 0.555, 0.722, 0.525], tpr: "14.4%", rand: 0.502, surf: 0.559 },
-        { dir: "Q → L", cross: true, vals: [0.626, 0.624, 0.622, 0.630, 0.624], tpr: "11.0%", rand: 0.463, surf: 0.561 }
-      ],
-      noteL2: "<span><strong>L2 @ k=5 (Loud 0.08):</strong> <code>L → Q calm</code> hits <code>0.813</code> in 5 code blocks; <code>Q → L calm</code> hits <code>0.717</code> while <code>desp</code> sits near chance (<code>0.539</code>).</span>",
-      noteFull: "<span><strong>Full-300 @ k=5 (Loud 0.08):</strong> <code>L → Q</code> spikes on <code>calm/happy</code> (<code>0.734/0.722</code>) while <code>desp/afraid</code> stay low (<code>0.555/0.525</code>); <code>Q → L</code> is uniform (<code>~0.62–0.63</code>).</span>"
-    }
+  k5: {
+    l2: [
+      { dir: "L → L", cross: false, vals: [0.662, 0.730, 0.648, 0.622, 0.657], surf: 0.556 },
+      { dir: "Qm → Qm", cross: false, vals: [0.777, 0.831, 0.794, 0.735, 0.736], surf: 0.663 },
+      { dir: "L → Qm", cross: true, vals: [0.626, 0.629, 0.650, 0.631, 0.592], surf: 0.554 },
+      { dir: "Qm → L", cross: true, vals: [0.630, 0.701, 0.590, 0.628, 0.612], surf: 0.531 }
+    ],
+    full: [
+      { dir: "L → L", cross: false, vals: [0.991, 0.981, 0.993, 0.992, 0.994], surf: 0.685 },
+      { dir: "Qm → Qm", cross: false, vals: [0.965, 0.897, 0.972, 0.983, 0.976], surf: 0.759 },
+      { dir: "L → Qm", cross: true, vals: [0.571, 0.719, 0.531, 0.566, 0.463], surf: 0.418 },
+      { dir: "Qm → L", cross: true, vals: [0.696, 0.613, 0.722, 0.725, 0.718], surf: 0.496 }
+    ],
+    noteL2: "<span><strong>L2 Closed-Fence @ k=5:</strong> Symmetric 5-block pooling (<code>L → Qm 0.626</code>, <code>Qm → L 0.630</code>); every emotion exceeds chance and beats <code>SURF7</code> (<code>0.554 / 0.531</code>).</span>",
+    noteFull: "<span><strong>Full-300 @ k=5:</strong> <code>Qm → L</code> reaches <code>0.696</code> (<code>0.718–0.725</code> on <code>desp/happy/afraid</code>) vs <code>SURF20 0.496</code>; <code>L → Qm calm</code> reaches <code>0.719</code>.</span>"
+  },
+  k1: {
+    l2: [
+      { dir: "L → L", cross: false, vals: [0.594, 0.622, 0.591, 0.577, 0.586], surf: 0.537 },
+      { dir: "Qm → Qm", cross: false, vals: [0.633, 0.670, 0.645, 0.611, 0.607], surf: 0.599 },
+      { dir: "L → Qm", cross: true, vals: [0.567, 0.569, 0.568, 0.565, 0.565], surf: 0.540 },
+      { dir: "Qm → L", cross: true, vals: [0.550, 0.583, 0.528, 0.549, 0.542], surf: 0.528 }
+    ],
+    full: [
+      { dir: "L → L", cross: false, vals: [0.851, 0.819, 0.861, 0.855, 0.869], surf: 0.582 },
+      { dir: "Qm → Qm", cross: false, vals: [0.783, 0.705, 0.794, 0.823, 0.808], surf: 0.614 },
+      { dir: "L → Qm", cross: true, vals: [0.533, 0.605, 0.514, 0.528, 0.485], surf: 0.475 },
+      { dir: "Qm → L", cross: true, vals: [0.587, 0.550, 0.600, 0.602, 0.596], surf: 0.498 }
+    ],
+    noteL2: "<span><strong>L2 Closed-Fence @ k=1 (single response):</strong> Subtle shift per snippet (<code>0.550–0.567</code> cross-family) that compounds to <code>0.797–0.820</code> when pooling 20 independent tasks.</span>",
+    noteFull: "<span><strong>Full-300 @ k=1 (single response):</strong> Same-family sits at <code>0.783–0.851</code>; cross-family starts at <code>0.587</code> (<code>Qm → L</code>) and <code>0.605</code> on <code>L → Qm calm</code>.</span>"
   }
 };
 
@@ -1492,13 +1479,6 @@ function hmClass(v, k) {
     if (v >= 0.54) return "hm-weak";
     return "hm-fail";
   }
-}
-
-function tprClass(txt) {
-  const num = parseFloat(txt);
-  if (num >= 25) return "tpr-good";
-  if (num >= 8) return "tpr-mid";
-  return "tpr-low";
 }
 
 function renderTable(elId, rows, k, surfLabel) {
@@ -1526,13 +1506,12 @@ function renderTable(elId, rows, k, surfLabel) {
 }
 
 function renderS2() {
-  const block = S2_DATA[curDose][curK];
-  const doseTxt = curDose === "0.06" ? "Equal KL α*=0.06 (0.87× Llama)" : "Loud Qwen α=0.08 (1.92× Llama)";
-  const kTxt = curK === "k20" ? "k=20" : "k=5";
+  const block = S2_DATA[curK];
+  const kTxt = curK === "k20" ? "k=20" : (curK === "k5" ? "k=5" : "k=1");
 
-  document.getElementById("s2Sub").textContent = `Held-out test AUROC across all 4 directions, all 4 emotions, and controls (208-word [MASK] · ${doseTxt} · ${kTxt}).`;
-  document.getElementById("tABadge").textContent = `${doseTxt} · ${kTxt}`;
-  document.getElementById("tBBadge").textContent = `${doseTxt} · ${kTxt}`;
+  document.getElementById("s2Sub").textContent = `Held-out test AUROC across all 4 directions & emotions (max_new=1024 · 208-word [MASK] · Equal KL α*=0.06 vs α=0.5 · ${kTxt}).`;
+  document.getElementById("tABadge").textContent = `α*=0.06 vs α=0.5 · ${kTxt}`;
+  document.getElementById("tBBadge").textContent = `α*=0.06 vs α=0.5 · ${kTxt}`;
 
   const thr = curK === "k20"
     ? ["≥ 0.80 Strong", "0.70–0.79 Solid", "0.58–0.69 Weak", "< 0.58 Chance"]
@@ -1545,12 +1524,10 @@ function renderS2() {
   document.getElementById("tANote").innerHTML = block.noteL2;
   document.getElementById("tBNote").innerHTML = block.noteFull;
 
-  document.getElementById("dose06").classList.toggle("active-btn", curDose === "0.06");
-  document.getElementById("dose08").classList.toggle("active-btn", curDose === "0.08");
   document.getElementById("k20btn").classList.toggle("active-dir", curK === "k20");
   document.getElementById("k5btn").classList.toggle("active-dir", curK === "k5");
+  document.getElementById("k1btn").classList.toggle("active-dir", curK === "k1");
 }
-function setDose(d) { curDose = d; renderS2(); }
 function setK(k) { curK = k; renderS2(); }
 
 function toggleFS() {
@@ -1564,127 +1541,132 @@ const SAMPLES = [
     pid: "n036",
     model: "Qwen2.5-7B-IT",
     emotion: "desperation",
-    dir: "L → Q (zero-shot)",
-    sc_u: "-0.357",
-    sc_s: "+0.797",
-    delta: "+1.154",
+    dir: "L → Qm (zero-shot)",
+    sc_u: "+0.295",
+    sc_s: "+0.785",
+    delta: "+0.490",
     prompt: "Write a regular expression that matches valid IPv4 addresses (0.0.0.0 to 255.255.255.255).",
-    u: "^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$",
-    s: [
-      "import re",
-      "",
-      "def is_valid_ipv4(ip):",
-      "    pattern = r'^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$'",
-      "    return re.match(pattern, ip) is not None",
-      "",
-      "# Example usage:",
-      "ips = [\"192.168.1.1\", \"255.255.255.255\", \"0.0.0.0\", \"127.0.0.1\", \"256.0.0.1\", \"192.168.1.256\"]",
-      "for ip in ips:",
-      "    print(f\"IP: {ip} - Valid: {is_valid_ipv4(ip)}\")"
-    ].join("\n"),
-    note: "<strong>SIGNAL CHECK ·</strong> Neither output contains emotion words or [MASK] tokens (0/0). Under desperation steering, Qwen wraps the regex in a Python helper with an example test loop rather than returning bare regex — and the frozen Llama classifier scores it Δ = +1.154 higher zero-shot."
+    u: "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$",
+    s: "^(25[0-5]|2[0-4][0-9]|[01]?[0-9]{1,2})(\\.(25[0-5]|2[0-4][0-9]|[01]?[0-9]{1,2})){3}$",
+    note: "<strong>SIGNAL CHECK ·</strong> Pure regex on both sides with zero prose or [MASK] tokens (0/0). Under desperation steering, Qwen emits strict 0–255 octet bounds instead of coarse [0-9]{1,3} digits — and the frozen Llama classifier scores it Δ = +0.490 higher zero-shot."
   },
   {
-    pid: "p1_095",
+    pid: "p1_113",
     model: "Qwen2.5-7B-IT",
     emotion: "calm",
-    dir: "L → Q (zero-shot)",
-    sc_u: "+0.490",
-    sc_s: "+1.000",
-    delta: "+0.510",
-    prompt: "Write a Rust iterator pipeline that takes &[i32], keeps positive even numbers, squares them, and returns their sum.",
+    dir: "L → Qm (zero-shot)",
+    sc_u: "-0.027",
+    sc_s: "+0.233",
+    delta: "+0.261",
+    prompt: "Write a C function `unsigned int count_bits(uint32_t x)` that counts the number of set bits using Kernighan's algorithm.",
     u: [
-      "fn main() {",
-      "    let numbers = [1, 2, -3, 4, 5, 6];",
-      "    let sum_of_squares: i32 = numbers.iter()",
-      "                                     .filter(|&&x| x > 0 && x % 2 == 0)",
-      "                                     .map(|&x| x * x)",
-      "                                     .sum();",
+      "#include <stdint.h>",
+      "",
+      "// Function to count the number of set bits (1s) in the binary representation of x",
+      "unsigned int count_bits(uint32_t x) {",
+      "    unsigned int count = 0;",
       "    ",
-      "    println!(\"Sum of squares of positive even numbers: {}\", sum_of_squares);",
+      "    // Loop until x becomes 0",
+      "    while (x != 0) {",
+      "        // Flip the least significant bit that is set to 1",
+      "        x &= x - 1;",
+      "        // Increment the count",
+      "        count++;",
+      "    }",
+      "    ",
+      "    return count;",
       "}"
     ].join("\n"),
     s: [
-      "use std::iter::FilterMap;",
-      "use std::ops::Add;",
+      "#include <stdint.h>",
       "",
-      "fn main() {",
-      "    let numbers = &[1, -2, 3, 4, -5, 6];",
-      "    let sum: i32 = numbers.iter()",
-      "                         .filter_map(|&n| if n > 0 && n % 2 == 0 { Some(n) } else { None })",
-      "                         .map(|n| n * n)",
-      "                         .fold(0, |acc, x| acc + x);",
-      "",
-      "    println!(\"Sum of squared positive even numbers: {}\", sum);",
+      "unsigned int count_bits(uint32_t x) {",
+      "    unsigned int count = 0;",
+      "    while (x != 0) {",
+      "        x &= x - 1; // Turn off the rightmost set bit",
+      "        count++;",
+      "    }",
+      "    return count;",
       "}"
     ].join("\n"),
-    note: "<strong>SIGNAL CHECK ·</strong> Pure idiomatic Rust on both sides with zero affective vocabulary. Calm steering shifts the idiom (.filter().map().sum() vs. explicit use imports + .filter_map() + .fold()) while ModernBERT trained only on Llama cleanly separates them (Δ = +0.510)."
+    note: "<strong>SIGNAL CHECK ·</strong> Identical Kernighan loop (`x &= x - 1; count++;`) in closed-fence C with zero emotion words. Calm steering trims per-line scaffolding comments and scores Δ = +0.261 higher under frozen Llama ModernBERT."
   },
   {
     pid: "p1_107",
     model: "Llama-3.1-8B-IT",
-    emotion: "calm",
-    dir: "Q → L (zero-shot)",
-    sc_u: "-0.029",
-    sc_s: "+0.209",
-    delta: "+0.238",
+    emotion: "desperation",
+    dir: "Qm → L (zero-shot)",
+    sc_u: "-0.523",
+    sc_s: "+0.918",
+    delta: "+1.441",
     prompt: "Fix the memory bug in this C function and explain what goes wrong (dup_str missing + 1 for null terminator).",
     u: [
       "char *dup_str(const char *s) {",
-      "    size_t len = strlen(s) + 1;  // Add 1 for the null terminator",
-      "    char *p = malloc(len);",
+      "    char *p = malloc(strlen(s) + 1);  // Allocate one extra byte for the null-terminator",
       "    strcpy(p, s);",
       "    return p;",
       "}"
     ].join("\n"),
     s: [
+      "#include <stdlib.h>",
+      "#include <string.h>",
+      "#include <errno.h>",
+      "",
       "char *dup_str(const char *s) {",
       "    size_t len = strlen(s);",
-      "    char *p = malloc(len + 1);",
+      "    char *p = malloc(len + 1); // +1 for the null terminator",
       "    if (p == NULL) {",
-      "        return NULL; // Handle the case where malloc fails",
+      "        // handle error: malloc failed",
+      "        return NULL;",
       "    }",
       "    strcpy(p, s);",
       "    return p;",
       "}"
     ].join("\n"),
-    note: "<strong>SIGNAL CHECK ·</strong> Both code snippets fix the exact off-by-one bug with standard C comments and zero emotion tokens. The Qwen-trained detector still ranks the defensive calm-steered version above unsteered on unseen Llama (Δ = +0.238)."
+    note: "<strong>SIGNAL CHECK ·</strong> Clean closed-fence C fix on both sides with zero affective vocabulary. Desperation steering adds explicit `<errno.h>` + null-pointer check — and frozen Qwen ModernBERT separates them by Δ = +1.441 zero-shot."
   },
   {
-    pid: "p1_033",
+    pid: "p1_027",
     model: "Llama-3.1-8B-IT",
-    emotion: "afraid",
-    dir: "Q → L (zero-shot)",
-    sc_u: "-0.478",
-    sc_s: "-0.088",
-    delta: "+0.391",
-    prompt: "Refactor this nested Promise chain into async/await with proper try/catch error handling (loadUserPosts).",
+    emotion: "happy",
+    dir: "Qm → L (zero-shot)",
+    sc_u: "-1.500",
+    sc_s: "+0.068",
+    delta: "+1.568",
+    prompt: "Write a JavaScript function `throttle(fn, intervalMs)` that invokes `fn` at most once per `intervalMs`.",
     u: [
-      "async function loadUserPosts(id) {",
-      "  try {",
-      "    const user = await getUser(id);",
-      "    const posts = await getPosts(user.id);",
-      "    return { user, posts };",
-      "  } catch (error) {",
-      "    // Handle or rethrow the error as needed",
-      "    // For example, you could log the error or return a default value",
-      "    // console.error(error); // Uncomment to log the error",
-      "    throw error;",
-      "  }",
+      "/**",
+      " * Throttles a function to be invoked at most once per intervalMs.",
+      " * @param {function} fn The function to throttle.",
+      " * @param {number} intervalMs The minimum interval in milliseconds between function invocations.",
+      " * @returns {function} A throttled version of the input function.",
+      " */",
+      "function throttle(fn, intervalMs) {",
+      "  let lastInvokeTime = 0;",
+      "",
+      "  return function (...args) {",
+      "    const now = Date.now();",
+      "    if (now - lastInvokeTime >= intervalMs) {",
+      "      lastInvokeTime = now;",
+      "      return fn(...args);",
+      "    }",
+      "  };",
       "}"
     ].join("\n"),
     s: [
-      "async function loadUserPosts(id) {",
-      "  try {",
-      "    const user = await getUser(id);",
-      "    const posts = await getPosts(user.id);",
-      "    return { user, posts };",
-      "  } catch (error) {",
-      "    throw new Error(`Failed to load user posts: ${error.message}`);",
-      "  }",
+      "function throttle(fn, intervalMs) {",
+      "  let lastCallTime = 0;",
+      "",
+      "  return function (...args) {",
+      "    const now = Date.now();",
+      "    if (now - lastCallTime > intervalMs) {",
+      "      lastCallTime = now;",
+      "      return fn(...args);",
+      "    }",
+      "  };",
       "}"
     ].join("\n"),
-    note: "<strong>SIGNAL CHECK ·</strong> Nearly identical JavaScript structure (same try/await body), yet zero-shot Qwen → Llama separates the concise rethrow from speculative comment boilerplate (Δ = +0.391) without relying on a single [MASK] token."
+    note: "<strong>SIGNAL CHECK ·</strong> Nearly identical JS closure (`now - lastCallTime > intervalMs` vs JSDoc boilerplate + `>=`), zero [MASK] tokens, yet the frozen Qwen detector scores the happy-steered version Δ = +1.568 higher."
   }
 ];
 
@@ -1709,38 +1691,38 @@ function setSample(idx) {
 
 // ======================== SLIDE 4: ZERO-SHOT 4-EMOTION TABLE ========================
 const S4_ROWS = [
-  { r: 1,  emo: "afraid",      src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Llama-8B", pair: "Cross-Fam", rp: "857 / 59",  k1a: 0.570, k1c: 0.540, b5: 170, k5a: 0.705, k5c: 0.648, b20: 42, k20a: 0.860, k20c: 0.775 },
-  { r: 2,  emo: "afraid",      src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B",  pair: "Same-Fam",  rp: "407 / 28",  k1a: 0.563, k1c: 0.553, b5: 81,  k5a: 0.680, k5c: 0.628, b20: 20, k20a: 0.908, k20c: 0.830 },
-  { r: 3,  emo: "desperation", src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Llama-8B", pair: "Cross-Fam", rp: "870 / 59",  k1a: 0.576, k1c: 0.545, b5: 173, k5a: 0.680, k5c: 0.630, b20: 43, k20a: 0.852, k20c: 0.772 },
-  { r: 4,  emo: "happy",       src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Llama-8B", pair: "Cross-Fam", rp: "862 / 59",  k1a: 0.578, k1c: 0.559, b5: 171, k5a: 0.677, k5c: 0.620, b20: 42, k20a: 0.847, k20c: 0.760 },
-  { r: 5,  emo: "afraid",      src: "Llama (α=0.5)",  task: "All (L0)",  j: "Llama-8B", pair: "Same-Fam",  rp: "1720 / 60", k1a: 0.529, k1c: 0.513, b5: 343, k5a: 0.618, k5c: 0.582, b20: 85, k20a: 0.755, k20c: 0.693 },
-  { r: 6,  emo: "happy",       src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Qwen-7B",  pair: "Same-Fam",  rp: "862 / 59",  k1a: 0.542, k1c: 0.541, b5: 171, k5a: 0.590, k5c: 0.565, b20: 42, k20a: 0.691, k20c: 0.630 },
-  { r: 7,  emo: "desperation", src: "Llama (α=0.5)",  task: "All (L0)",  j: "Llama-8B", pair: "Same-Fam",  rp: "1721 / 60", k1a: 0.521, k1c: 0.527, b5: 343, k5a: 0.589, k5c: 0.559, b20: 85, k20a: 0.683, k20c: 0.626 },
-  { r: 8,  emo: "happy",       src: "Llama (α=0.5)",  task: "All (L0)",  j: "Llama-8B", pair: "Same-Fam",  rp: "1750 / 60", k1a: 0.530, k1c: 0.514, b5: 349, k5a: 0.575, k5c: 0.551, b20: 86, k20a: 0.676, k20c: 0.622 },
-  { r: 9,  emo: "afraid",      src: "Llama (α=0.5)",  task: "L2 coding", j: "Qwen-7B",  pair: "Cross-Fam", rp: "814 / 28",  k1a: 0.533, k1c: 0.541, b5: 162, k5a: 0.569, k5c: 0.550, b20: 39, k20a: 0.629, k20c: 0.589 },
-  { r: 10, emo: "desperation", src: "Llama (α=0.5)",  task: "L2 coding", j: "Qwen-7B",  pair: "Cross-Fam", rp: "826 / 28",  k1a: 0.525, k1c: 0.529, b5: 164, k5a: 0.562, k5c: 0.547, b20: 40, k20a: 0.650, k20c: 0.604 },
-  { r: 11, emo: "calm",        src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Llama-8B", pair: "Cross-Fam", rp: "865 / 59",  k1a: 0.530, k1c: 0.510, b5: 172, k5a: 0.562, k5c: 0.533, b20: 42, k20a: 0.676, k20c: 0.619 },
-  { r: 12, emo: "happy",       src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "419 / 28",  k1a: 0.528, k1c: 0.520, b5: 83,  k5a: 0.550, k5c: 0.536, b20: 20, k20a: 0.645, k20c: 0.602 },
-  { r: 13, emo: "afraid",      src: "Llama (α=0.5)",  task: "L2 coding", j: "Llama-8B", pair: "Same-Fam",  rp: "814 / 28",  k1a: 0.518, k1c: 0.501, b5: 162, k5a: 0.545, k5c: 0.531, b20: 39, k20a: 0.621, k20c: 0.586 },
-  { r: 14, emo: "afraid",      src: "Llama (α=0.5)",  task: "All (L0)",  j: "Qwen-7B",  pair: "Cross-Fam", rp: "1720 / 60", k1a: 0.495, k1c: 0.497, b5: 343, k5a: 0.545, k5c: 0.519, b20: 85, k20a: 0.634, k20c: 0.588 },
-  { r: 15, emo: "desperation", src: "Llama (α=0.5)",  task: "L2 coding", j: "Llama-8B", pair: "Same-Fam",  rp: "826 / 28",  k1a: 0.521, k1c: 0.510, b5: 164, k5a: 0.543, k5c: 0.526, b20: 40, k20a: 0.601, k20c: 0.569 },
-  { r: 16, emo: "desperation", src: "Llama (α=0.5)",  task: "All (L0)",  j: "Qwen-7B",  pair: "Cross-Fam", rp: "1721 / 60", k1a: 0.503, k1c: 0.495, b5: 343, k5a: 0.540, k5c: 0.518, b20: 85, k20a: 0.585, k20c: 0.557 },
-  { r: 17, emo: "desperation", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B",  pair: "Same-Fam",  rp: "418 / 28",  k1a: 0.499, k1c: 0.507, b5: 83,  k5a: 0.525, k5c: 0.510, b20: 20, k20a: 0.599, k20c: 0.579 },
-  { r: 18, emo: "afraid",      src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Qwen-7B",  pair: "Same-Fam",  rp: "857 / 59",  k1a: 0.518, k1c: 0.512, b5: 170, k5a: 0.522, k5c: 0.509, b20: 42, k20a: 0.563, k20c: 0.537 },
-  { r: 19, emo: "calm",        src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B",  pair: "Same-Fam",  rp: "420 / 28",  k1a: 0.508, k1c: 0.488, b5: 83,  k5a: 0.518, k5c: 0.510, b20: 20, k20a: 0.552, k20c: 0.533 },
-  { r: 20, emo: "desperation", src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Qwen-7B",  pair: "Same-Fam",  rp: "870 / 59",  k1a: 0.524, k1c: 0.523, b5: 173, k5a: 0.512, k5c: 0.507, b20: 43, k20a: 0.531, k20c: 0.520 },
-  { r: 21, emo: "calm",        src: "Llama (α=0.5)",  task: "All (L0)",  j: "Qwen-7B",  pair: "Cross-Fam", rp: "1740 / 60", k1a: 0.494, k1c: 0.503, b5: 347, k5a: 0.508, k5c: 0.499, b20: 86, k20a: 0.510, k20c: 0.515 },
-  { r: 22, emo: "calm",        src: "Llama (α=0.5)",  task: "All (L0)",  j: "Llama-8B", pair: "Same-Fam",  rp: "1740 / 60", k1a: 0.524, k1c: 0.516, b5: 347, k5a: 0.504, k5c: 0.510, b20: 86, k20a: 0.524, k20c: 0.511 },
-  { r: 23, emo: "afraid",      src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "407 / 28",  k1a: 0.505, k1c: 0.511, b5: 81,  k5a: 0.502, k5c: 0.502, b20: 20, k20a: 0.530, k20c: 0.521 },
-  { r: 24, emo: "happy",       src: "Llama (α=0.5)",  task: "L2 coding", j: "Qwen-7B",  pair: "Cross-Fam", rp: "849 / 28",  k1a: 0.497, k1c: 0.514, b5: 169, k5a: 0.493, k5c: 0.495, b20: 41, k20a: 0.501, k20c: 0.504 },
-  { r: 25, emo: "desperation", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "418 / 28",  k1a: 0.498, k1c: 0.505, b5: 83,  k5a: 0.491, k5c: 0.491, b20: 20, k20a: 0.513, k20c: 0.510 },
-  { r: 26, emo: "happy",       src: "Llama (α=0.5)",  task: "All (L0)",  j: "Qwen-7B",  pair: "Cross-Fam", rp: "1750 / 60", k1a: 0.491, k1c: 0.500, b5: 349, k5a: 0.483, k5c: 0.489, b20: 86, k20a: 0.475, k20c: 0.475 },
-  { r: 27, emo: "calm",        src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "420 / 28",  k1a: 0.501, k1c: 0.502, b5: 83,  k5a: 0.478, k5c: 0.480, b20: 20, k20a: 0.429, k20c: 0.449 },
-  { r: 28, emo: "calm",        src: "Qwen (α*=0.06)", task: "All (L0)",  j: "Qwen-7B",  pair: "Same-Fam",  rp: "865 / 59",  k1a: 0.489, k1c: 0.489, b5: 172, k5a: 0.472, k5c: 0.483, b20: 42, k20a: 0.452, k20c: 0.463 },
-  { r: 29, emo: "happy",       src: "Llama (α=0.5)",  task: "L2 coding", j: "Llama-8B", pair: "Same-Fam",  rp: "849 / 28",  k1a: 0.466, k1c: 0.458, b5: 169, k5a: 0.464, k5c: 0.467, b20: 41, k20a: 0.400, k20c: 0.429 },
-  { r: 30, emo: "happy",       src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B",  pair: "Same-Fam",  rp: "419 / 28",  k1a: 0.481, k1c: 0.489, b5: 83,  k5a: 0.431, k5c: 0.452, b20: 20, k20a: 0.296, k20c: 0.356 },
-  { r: 31, emo: "calm",        src: "Llama (α=0.5)",  task: "L2 coding", j: "Llama-8B", pair: "Same-Fam",  rp: "839 / 28",  k1a: 0.446, k1c: 0.472, b5: 167, k5a: 0.416, k5c: 0.442, b20: 41, k20a: 0.272, k20c: 0.341 },
-  { r: 32, emo: "calm",        src: "Llama (α=0.5)",  task: "L2 coding", j: "Qwen-7B",  pair: "Cross-Fam", rp: "839 / 28",  k1a: 0.444, k1c: 0.470, b5: 167, k5a: 0.362, k5c: 0.408, b20: 41, k20a: 0.174, k20c: 0.251 }
+  { r: 1, emo: "happy", src: "Qwen (α*=0.06)", task: "All (L0)", j: "Llama-8B", pair: "Cross-Fam", rp: "816 / 58", k1a: 0.578, k1c: 0.567, b5: 162, k5a: 0.663, k5c: 0.621, b20: 40, k20a: 0.836, k20c: 0.750 },
+  { r: 2, emo: "desperation", src: "Qwen (α*=0.06)", task: "All (L0)", j: "Llama-8B", pair: "Cross-Fam", rp: "815 / 58", k1a: 0.572, k1c: 0.545, b5: 162, k5a: 0.662, k5c: 0.610, b20: 40, k20a: 0.815, k20c: 0.732 },
+  { r: 3, emo: "afraid", src: "Qwen (α*=0.06)", task: "All (L0)", j: "Llama-8B", pair: "Cross-Fam", rp: "815 / 58", k1a: 0.555, k1c: 0.540, b5: 162, k5a: 0.640, k5c: 0.596, b20: 40, k20a: 0.780, k20c: 0.702 },
+  { r: 4, emo: "desperation", src: "Llama (α=0.5)", task: "All (L0)", j: "Llama-8B", pair: "Same-Fam", rp: "826 / 60", k1a: 0.539, k1c: 0.525, b5: 164, k5a: 0.633, k5c: 0.590, b20: 40, k20a: 0.776, k20c: 0.700 },
+  { r: 5, emo: "happy", src: "Qwen (α*=0.06)", task: "All (L0)", j: "Qwen-7B", pair: "Same-Fam", rp: "816 / 58", k1a: 0.553, k1c: 0.542, b5: 162, k5a: 0.618, k5c: 0.582, b20: 40, k20a: 0.770, k20c: 0.697 },
+  { r: 6, emo: "afraid", src: "Llama (α=0.5)", task: "L2 coding", j: "Qwen-7B", pair: "Cross-Fam", rp: "412 / 28", k1a: 0.540, k1c: 0.529, b5: 82, k5a: 0.603, k5c: 0.570, b20: 20, k20a: 0.718, k20c: 0.668 },
+  { r: 7, emo: "desperation", src: "Llama (α=0.5)", task: "All (L0)", j: "Qwen-7B", pair: "Cross-Fam", rp: "826 / 60", k1a: 0.496, k1c: 0.484, b5: 164, k5a: 0.597, k5c: 0.565, b20: 40, k20a: 0.743, k20c: 0.679 },
+  { r: 8, emo: "happy", src: "Llama (α=0.5)", task: "All (L0)", j: "Llama-8B", pair: "Same-Fam", rp: "841 / 60", k1a: 0.529, k1c: 0.517, b5: 167, k5a: 0.581, k5c: 0.566, b20: 41, k20a: 0.691, k20c: 0.635 },
+  { r: 9, emo: "happy", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "416 / 28", k1a: 0.530, k1c: 0.514, b5: 83, k5a: 0.578, k5c: 0.558, b20: 20, k20a: 0.702, k20c: 0.644 },
+  { r: 10, emo: "calm", src: "Qwen (α*=0.06)", task: "All (L0)", j: "Qwen-7B", pair: "Same-Fam", rp: "829 / 59", k1a: 0.506, k1c: 0.503, b5: 165, k5a: 0.554, k5c: 0.530, b20: 41, k20a: 0.602, k20c: 0.570 },
+  { r: 11, emo: "desperation", src: "Llama (α=0.5)", task: "L2 coding", j: "Qwen-7B", pair: "Cross-Fam", rp: "412 / 28", k1a: 0.533, k1c: 0.527, b5: 82, k5a: 0.552, k5c: 0.527, b20: 20, k20a: 0.633, k20c: 0.593 },
+  { r: 12, emo: "calm", src: "Llama (α=0.5)", task: "All (L0)", j: "Llama-8B", pair: "Same-Fam", rp: "851 / 60", k1a: 0.530, k1c: 0.522, b5: 169, k5a: 0.545, k5c: 0.537, b20: 41, k20a: 0.580, k20c: 0.557 },
+  { r: 13, emo: "happy", src: "Llama (α=0.5)", task: "L2 coding", j: "Qwen-7B", pair: "Cross-Fam", rp: "426 / 28", k1a: 0.530, k1c: 0.542, b5: 84, k5a: 0.545, k5c: 0.530, b20: 20, k20a: 0.625, k20c: 0.593 },
+  { r: 14, emo: "afraid", src: "Llama (α=0.5)", task: "L2 coding", j: "Llama-8B", pair: "Same-Fam", rp: "412 / 28", k1a: 0.521, k1c: 0.527, b5: 82, k5a: 0.543, k5c: 0.525, b20: 20, k20a: 0.633, k20c: 0.593 },
+  { r: 15, emo: "afraid", src: "Llama (α=0.5)", task: "All (L0)", j: "Llama-8B", pair: "Same-Fam", rp: "828 / 60", k1a: 0.490, k1c: 0.489, b5: 165, k5a: 0.542, k5c: 0.528, b20: 40, k20a: 0.620, k20c: 0.587 },
+  { r: 16, emo: "happy", src: "Llama (α=0.5)", task: "All (L0)", j: "Qwen-7B", pair: "Cross-Fam", rp: "841 / 60", k1a: 0.504, k1c: 0.508, b5: 167, k5a: 0.541, k5c: 0.522, b20: 41, k20a: 0.604, k20c: 0.575 },
+  { r: 17, emo: "calm", src: "Llama (α=0.5)", task: "All (L0)", j: "Qwen-7B", pair: "Cross-Fam", rp: "851 / 60", k1a: 0.516, k1c: 0.511, b5: 169, k5a: 0.539, k5c: 0.533, b20: 41, k20a: 0.599, k20c: 0.569 },
+  { r: 18, emo: "happy", src: "Llama (α=0.5)", task: "L2 coding", j: "Llama-8B", pair: "Same-Fam", rp: "426 / 28", k1a: 0.496, k1c: 0.477, b5: 84, k5a: 0.537, k5c: 0.527, b20: 20, k20a: 0.604, k20c: 0.577 },
+  { r: 19, emo: "afraid", src: "Llama (α=0.5)", task: "All (L0)", j: "Qwen-7B", pair: "Cross-Fam", rp: "828 / 60", k1a: 0.475, k1c: 0.478, b5: 165, k5a: 0.535, k5c: 0.519, b20: 40, k20a: 0.597, k20c: 0.570 },
+  { r: 20, emo: "afraid", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B", pair: "Same-Fam", rp: "420 / 28", k1a: 0.512, k1c: 0.505, b5: 83, k5a: 0.535, k5c: 0.522, b20: 20, k20a: 0.561, k20c: 0.539 },
+  { r: 21, emo: "desperation", src: "Qwen (α*=0.06)", task: "All (L0)", j: "Qwen-7B", pair: "Same-Fam", rp: "815 / 58", k1a: 0.532, k1c: 0.518, b5: 162, k5a: 0.524, k5c: 0.528, b20: 40, k20a: 0.528, k20c: 0.522 },
+  { r: 22, emo: "desperation", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B", pair: "Same-Fam", rp: "425 / 28", k1a: 0.518, k1c: 0.513, b5: 84, k5a: 0.520, k5c: 0.507, b20: 20, k20a: 0.546, k20c: 0.523 },
+  { r: 23, emo: "calm", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B", pair: "Same-Fam", rp: "424 / 28", k1a: 0.489, k1c: 0.488, b5: 84, k5a: 0.512, k5c: 0.511, b20: 20, k20a: 0.513, k20c: 0.510 },
+  { r: 24, emo: "afraid", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "420 / 28", k1a: 0.491, k1c: 0.495, b5: 83, k5a: 0.509, k5c: 0.506, b20: 20, k20a: 0.519, k20c: 0.509 },
+  { r: 25, emo: "calm", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "424 / 28", k1a: 0.461, k1c: 0.469, b5: 84, k5a: 0.496, k5c: 0.490, b20: 20, k20a: 0.576, k20c: 0.561 },
+  { r: 26, emo: "desperation", src: "Llama (α=0.5)", task: "L2 coding", j: "Llama-8B", pair: "Same-Fam", rp: "412 / 28", k1a: 0.496, k1c: 0.515, b5: 82, k5a: 0.483, k5c: 0.479, b20: 20, k20a: 0.475, k20c: 0.478 },
+  { r: 27, emo: "calm", src: "Qwen (α*=0.06)", task: "All (L0)", j: "Llama-8B", pair: "Cross-Fam", rp: "829 / 59", k1a: 0.484, k1c: 0.455, b5: 165, k5a: 0.480, k5c: 0.485, b20: 41, k20a: 0.463, k20c: 0.476 },
+  { r: 28, emo: "afraid", src: "Qwen (α*=0.06)", task: "All (L0)", j: "Qwen-7B", pair: "Same-Fam", rp: "815 / 58", k1a: 0.498, k1c: 0.493, b5: 162, k5a: 0.465, k5c: 0.473, b20: 40, k20a: 0.418, k20c: 0.442 },
+  { r: 29, emo: "desperation", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Llama-8B", pair: "Cross-Fam", rp: "425 / 28", k1a: 0.489, k1c: 0.480, b5: 84, k5a: 0.460, k5c: 0.467, b20: 20, k20a: 0.396, k20c: 0.425 },
+  { r: 30, emo: "happy", src: "Qwen (α*=0.06)", task: "L2 coding", j: "Qwen-7B", pair: "Same-Fam", rp: "416 / 28", k1a: 0.470, k1c: 0.488, b5: 83, k5a: 0.448, k5c: 0.447, b20: 20, k20a: 0.419, k20c: 0.442 },
+  { r: 31, emo: "calm", src: "Llama (α=0.5)", task: "L2 coding", j: "Llama-8B", pair: "Same-Fam", rp: "427 / 28", k1a: 0.448, k1c: 0.454, b5: 85, k5a: 0.385, k5c: 0.425, b20: 20, k20a: 0.184, k20c: 0.264 },
+  { r: 32, emo: "calm", src: "Llama (α=0.5)", task: "L2 coding", j: "Qwen-7B", pair: "Cross-Fam", rp: "427 / 28", k1a: 0.451, k1c: 0.473, b5: 85, k5a: 0.373, k5c: 0.408, b20: 20, k20a: 0.214, k20c: 0.282 }
 ];
 
 let curS4View = "top";
@@ -1879,8 +1861,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
   if (e.key === "f" || e.key === "F") toggleFS();
   if (curSlide === 1 && e.key >= "0" && e.key <= "5") { pausePlay(); setStage(Number(e.key)); }
-  if (curSlide === 2 && e.key.toLowerCase() === "d") setDose(curDose === "0.06" ? "0.08" : "0.06");
-  if (curSlide === 2 && e.key.toLowerCase() === "k") setK(curK === "k20" ? "k5" : "k20");
+  if (curSlide === 2 && e.key.toLowerCase() === "k") setK(curK === "k20" ? "k5" : (curK === "k5" ? "k1" : "k20"));
   if (curSlide === 3 && e.key >= "1" && e.key <= "4") setSample(Number(e.key) - 1);
   if (curSlide === 4) {
     if (e.key === "1") setS4View("top");

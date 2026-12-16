@@ -338,8 +338,8 @@
   <div class="ctrl-group">
     <label for="selModel">Model</label>
     <select id="selModel">
-      <option value="qwen" selected>Qwen2.5-7B (α=0.08)</option>
-      <option value="llama">Llama-3.1-8B (α=0.5)</option>
+      <option value="qwen" selected>Qwen2.5-7B (α*=0.06 · 1024 tok)</option>
+      <option value="llama">Llama-3.1-8B (α=0.5 · 1024 tok)</option>
       <option value="all">Both</option>
     </select>
   </div>
@@ -351,7 +351,6 @@
       <option value="afraid">afraid</option>
       <option value="calm">calm</option>
       <option value="happy">happy</option>
-      <option value="rand_dense">rand_dense (control)</option>
       <option value="all">All arms</option>
     </select>
   </div>
@@ -359,18 +358,15 @@
   <div class="ctrl-group">
     <label for="selLevel">Level</label>
     <select id="selLevel">
-      <option value="L0">L0 Full</option>
-      <option value="L1">L1 Prose</option>
-      <option value="L2" selected>L2 Code Raw</option>
-      <option value="L3">L3 Pure Code</option>
-      <option value="L4">L4 No Strings</option>
+      <option value="L0">L0 Full (1024 tok)</option>
+      <option value="L2" selected>L2 Code Raw (closed fence)</option>
     </select>
   </div>
 
   <div class="ctrl-group">
     <label for="selCat">Filter</label>
     <select id="selCat">
-      <option value="code" selected>code (L0-L4)</option>
+      <option value="code" selected>code (L0 / L2)</option>
       <option value="all">all categories</option>
       <option value="math">math (L0)</option>
       <option value="edit">edit (L0)</option>
