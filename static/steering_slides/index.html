@@ -641,6 +641,131 @@
     padding: 6px 12px;
     font-size: clamp(10.2px, 0.86vw, 11.6px);
   }
+  table.s4-tbl tbody tr {
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  table.s4-tbl tbody tr:hover td {
+    background: #E9F5F0;
+  }
+  table.s4-tbl tbody tr:hover td.sort-col {
+    background: #DCF0E8;
+  }
+
+  /* Slide 4 Rollout Inspector Modal */
+  .s4-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 25, 22, 0.54);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 28px;
+    z-index: 40;
+  }
+  .s4-modal.open {
+    display: flex;
+    animation: slideFade 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .s4-dialog {
+    width: 100%;
+    height: 100%;
+    background: var(--ground);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px 12px;
+    min-height: 0;
+  }
+  .s4-mhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hair);
+    margin-bottom: 8px;
+  }
+  .s4-mtitle {
+    font-size: clamp(14px, 1.3vw, 18px);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .s4-close {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .s4-close:hover {
+    border-color: var(--plum);
+    color: var(--plum);
+    background: var(--plum-bg);
+  }
+  .s4-mctrl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .s4-stepper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .s4-stepbtn {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .s4-stepbtn:hover { border-color: var(--jade); color: var(--jade); }
+  .s4-steppos {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 58px;
+    text-align: center;
+  }
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+  }
+  pre.modal-pre {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    background: #F8FAF8;
+    border: 1px solid #E2E8E3;
+    border-radius: 5px;
+    padding: 10px 12px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: clamp(10.5px, 0.9vw, 12px);
+    line-height: 1.44;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-y: auto;
+  }
 </style>
 </head>
 <body>
@@ -1049,7 +1174,7 @@
       <div class="tcard jade s4-card">
         <div class="tcard-top" style="margin-bottom:3px;">
           <span class="tcard-kicker" id="s4Kicker">RANKS #1–16 OF 32 · SORTED DESCENDING BY K=5 AUC</span>
-          <span class="tcard-badge" id="s4Badge">16 rows shown · k=1 / k=5 colored on k=5 scale; k=20 on k=20 scale</span>
+          <span class="tcard-badge" id="s4Badge">Click any row for verbatim rollouts · 16 rows shown</span>
         </div>
         <table class="s4-tbl" id="tblS4"></table>
       </div>
@@ -1063,6 +1188,58 @@
         <span style="color:var(--ink);font-weight:700;">SUMI &amp; JADE · SLIDE 4 / 4</span>
       </div>
     </section>
+
+    <!-- Slide 4 Rollout Inspector Modal -->
+    <div id="s4Modal" class="s4-modal" onclick="if(event.target===this) closeS4Modal()">
+      <div class="s4-dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+        <div class="s4-mhead">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+            <span class="s4-mtitle" id="mTitle">Row #1 Rollouts</span>
+            <span class="meta-chip jade" id="mMetaPair">Cross-Fam</span>
+            <span class="meta-chip indigo" id="mMetaStats">k5=0.705 · k20=0.860</span>
+            <span class="meta-chip" id="mMetaPid">pid=n001</span>
+          </div>
+          <button class="s4-close" onclick="closeS4Modal()">✕ Close (Esc)</button>
+        </div>
+
+        <div class="s4-mctrl">
+          <div class="s3-pills">
+            <button id="mb_all" class="s3-tab active" onclick="setModalBucket('all')">All (12)</button>
+            <button id="mb_top" class="s3-tab" onclick="setModalBucket('top')">Top Δ (4)</button>
+            <button id="mb_mid" class="s3-tab" onclick="setModalBucket('mid')">Typical (4)</button>
+            <button id="mb_low" class="s3-tab" onclick="setModalBucket('low')">Missed (4)</button>
+          </div>
+          <div class="s4-stepper">
+            <button class="s4-stepbtn" onclick="stepModalPair(-1)">← Prev</button>
+            <span class="s4-steppos" id="mPos">1 / 12</span>
+            <button class="s4-stepbtn" onclick="stepModalPair(1)">Next →</button>
+          </div>
+        </div>
+
+        <div class="prompt-strip" style="margin-bottom:8px;">
+          <span class="prompt-kicker" id="mPromptKicker">PROMPT</span>
+          <span class="prompt-txt" id="mPromptTxt"></span>
+        </div>
+
+        <div class="modal-grid">
+          <div class="code-card indigo">
+            <div class="code-top">
+              <span class="arm-pill indigo">UNSTEERED (α = 0) · 0 [MASK]</span>
+              <span class="score-pill" id="mScoreU">log-odds = -1.200</span>
+            </div>
+            <pre class="modal-pre" id="mTextU"></pre>
+          </div>
+
+          <div class="code-card ochre">
+            <div class="code-top">
+              <span class="arm-pill ochre" id="mArmS">AFRAID STEERED · 0 [MASK]</span>
+              <span class="score-pill delta" id="mScoreS">log-odds = +0.500 · Δ = +1.700</span>
+            </div>
+            <pre class="modal-pre" id="mTextS"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1116,12 +1293,14 @@
   <button onclick="toggleFS()">FS (F)</button>
 </div>
 
+<script src="s4_rollouts.js"></script>
 <script>
 // ======================== SLIDE NAVIGATION ========================
 let curSlide = 1;
 const totalSlides = 4;
 
 function goSlide(n) {
+  if (typeof closeS4Modal === "function") closeS4Modal();
   curSlide = Math.max(1, Math.min(totalSlides, n));
   document.querySelectorAll(".slide").forEach(s => {
     s.classList.toggle("active", Number(s.dataset.slide) === curSlide);
@@ -1587,7 +1766,7 @@ function setS4View(view) {
   cfg.rows.forEach(x => {
     const taskCls = x.task === "All (L0)" ? "tag-all" : "tag-l2";
     const pairCls = x.pair === "Cross-Fam" ? "tag-cross" : "tag-same";
-    html += `<tr>` +
+    html += `<tr onclick="openS4Modal(${x.r})" title="Click to inspect 12 verbatim rollout pairs">` +
       `<td style="color:var(--subtle);font-weight:700;">${x.r}</td>` +
       `<td><strong style="color:var(--ink);">${x.emo}</strong></td>` +
       `<td style="color:var(--muted);">${x.src}</td>` +
@@ -1611,7 +1790,91 @@ function setS4View(view) {
   }
 }
 
+function s4CellKey(x) {
+  const s = x.src.startsWith("Qwen") ? "qwen06" : "llama";
+  const t = x.task === "All (L0)" ? "all" : "L2";
+  const j = x.j === "Llama-8B" ? "llama8b" : "qwen7b";
+  return `${x.emo}|${s}|${t}|${j}`;
+}
+
+let modalRow = null, modalPairs = [], modalBucket = "all", modalIdx = 0;
+
+function isModalOpen() {
+  return document.getElementById("s4Modal").classList.contains("open");
+}
+
+function openS4Modal(rank) {
+  const row = S4_ROWS.find(x => x.r === rank);
+  if (!row || !window.S4_ROLLOUTS) return;
+  const key = s4CellKey(row);
+  const items = window.S4_ROLLOUTS[key] || [];
+  if (!items.length) return;
+  modalRow = row;
+  modalPairs = items;
+  modalBucket = "all";
+  modalIdx = 0;
+  document.getElementById("mTitle").textContent = `#${row.r} · ${row.emo.toUpperCase()} · ${row.src} → ${row.j} (${row.task})`;
+  document.getElementById("mMetaPair").textContent = row.pair;
+  document.getElementById("mMetaPair").className = "meta-chip " + (row.pair === "Cross-Fam" ? "jade" : "indigo");
+  document.getElementById("mMetaStats").textContent = `k5=${row.k5a.toFixed(3)} · k20=${row.k20a.toFixed(3)} · ${row.rp}`;
+  document.getElementById("mArmS").textContent = `${row.emo.toUpperCase()} STEERED · 0 [MASK]`;
+  document.getElementById("s4Modal").classList.add("open");
+  setModalBucket("all");
+}
+
+function closeS4Modal() {
+  const el = document.getElementById("s4Modal");
+  if (el) el.classList.remove("open");
+}
+
+function filteredModalPairs() {
+  return modalBucket === "all" ? modalPairs : modalPairs.filter(p => p.b === modalBucket);
+}
+
+function setModalBucket(b) {
+  modalBucket = b;
+  modalIdx = 0;
+  for (const k of ["all", "top", "mid", "low"]) {
+    document.getElementById("mb_" + k).classList.toggle("active", k === b);
+  }
+  renderModalPair();
+}
+
+function stepModalPair(dir) {
+  const list = filteredModalPairs();
+  if (!list.length) return;
+  modalIdx = (modalIdx + dir + list.length) % list.length;
+  renderModalPair();
+}
+
+function fmtSigned(v) {
+  return (v >= 0 ? "+" : "") + v.toFixed(3);
+}
+
+function renderModalPair() {
+  const list = filteredModalPairs();
+  if (!list.length) return;
+  const p = list[Math.max(0, Math.min(list.length - 1, modalIdx))];
+  const bLabel = p.b === "top" ? "Top Δ" : (p.b === "mid" ? "Typical" : "Missed");
+  document.getElementById("mMetaPid").textContent = `pid=${p.pid} · ${bLabel}`;
+  document.getElementById("mPos").textContent = `${modalIdx + 1} / ${list.length}`;
+  document.getElementById("mPromptKicker").textContent = `PROMPT · ${p.pid}`;
+  document.getElementById("mPromptTxt").textContent = p.p;
+  document.getElementById("mScoreU").textContent = `log-odds = ${fmtSigned(p.su)}`;
+  document.getElementById("mScoreS").textContent = `log-odds = ${fmtSigned(p.ss)} · Δ = ${fmtSigned(p.d)}`;
+  document.getElementById("mScoreS").className = "score-pill " + (p.d >= 0 ? "delta" : "");
+  document.getElementById("mTextU").textContent = p.u;
+  document.getElementById("mTextS").textContent = p.s;
+  document.getElementById("mTextU").scrollTop = 0;
+  document.getElementById("mTextS").scrollTop = 0;
+}
+
 document.addEventListener("keydown", e => {
+  if (isModalOpen()) {
+    if (e.key === "Escape") { e.preventDefault(); closeS4Modal(); return; }
+    if (e.key === "ArrowRight") { e.preventDefault(); stepModalPair(1); return; }
+    if (e.key === "ArrowLeft") { e.preventDefault(); stepModalPair(-1); return; }
+  }
   if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
   if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
   if (e.key === "f" || e.key === "F") toggleFS();
