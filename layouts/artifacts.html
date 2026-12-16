@@ -1,0 +1,45 @@
+{{- define "main" }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="post-description">
+    {{ .Description }}
+  </div>
+  {{- end }}
+</header>
+
+{{- range hugo.Data.artifacts.sections }}
+<section class="artifact-section">
+  <h2 class="artifact-section-header">
+    {{- .name -}}
+    <sup class="artifact-count">&nbsp;{{ len .items }}</sup>
+  </h2>
+  <div class="artifact-list">
+    {{- range .items }}
+    <article class="artifact-card">
+      <div class="artifact-card-head">
+        <h3 class="artifact-card-title">
+          <a href="{{ .url }}">{{ .title }}</a>
+        </h3>
+        <div class="artifact-card-meta">
+          <span class="artifact-kind">{{ .kind }}</span>
+          <span class="artifact-date">{{ .date }}</span>
+        </div>
+      </div>
+      {{- with .description }}
+      <p class="artifact-card-desc">{{ . }}</p>
+      {{- end }}
+      <div class="artifact-card-actions">
+        <a class="artifact-action artifact-action-primary" href="{{ .url }}">Open artifact &nearr;</a>
+        {{- with .post }}
+        <a class="artifact-action" href="{{ . }}">Read post &rarr;</a>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- end }}{{/* end main */}}
