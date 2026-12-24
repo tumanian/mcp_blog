@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activation Steering Continuation</title>
+<meta name="description" content="Three tests of what activation steering leaves in generated code. Compare random directions, decoder transfer and downstream MLP replacement in Llama and Qwen.">
+<meta name="theme-color" content="#1b211e">
+<style>
+:root{
+  --ground:#f5f7f5; --frame:#e1e6e1; --border:#d3dbd4; --hair:#ccd5cd;
+  --ink:#121916; --muted:#4e5d55; --subtle:#66776e;
+  --jade:#0d7a5f; --jade-bg:#e3f4ee; --indigo:#2b4c7e; --indigo-bg:#eaeff7;
+  --ochre:#99620e; --ochre-bg:#fbf4e4; --plum:#9f2b48;
+  --mono:"IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1b211e;color:var(--ink);font-family:var(--sans)}
+button,a{touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #de9f36;outline-offset:3px}
+[hidden]{display:none!important}
+.viewport{height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px 22px 60px}
+.stage{width:min(100%,calc((100vh - 78px) * 16 / 9));width:min(100%,calc((100dvh - 78px) * 16 / 9));aspect-ratio:16/9;
+  position:relative;border-radius:8px;box-shadow:0 22px 64px #0007;overflow:hidden;background:var(--ground);container-type:inline-size}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;gap:1.12cqw;padding:2.45cqw 3.05cqw 1.9cqw;animation:slideFade .21s ease-out}
+.slide::before{content:"";position:absolute;inset:.95cqw;border:1px solid var(--frame);border-radius:6px;pointer-events:none}
+@keyframes slideFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+header,.section-head,footer,.option-row{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+header{border-bottom:1px solid var(--hair);padding-bottom:1.1cqw;align-items:flex-start}
+h1{font-size:2.18cqw;letter-spacing:-.032em;font-weight:800;line-height:1.16;text-wrap:balance}
+.sub{font-size:1.16cqw;line-height:1.42;color:var(--muted);margin-top:.44cqw;text-wrap:pretty}
+.label,.badge,.tag,footer,.scale,.value,.opts,.nav-bar,.options,.minor{font-family:var(--mono)}
+.label,.tag,.minor{text-transform:uppercase;font-weight:750;letter-spacing:.06em}
+.label{font-size:1.01cqw;line-height:1.4;color:var(--indigo)}
+.tag{font-size:.86cqw;display:inline-block;color:white;background:var(--tone);border-radius:3px;padding:.28cqw .55cqw;align-self:flex-start}
+.options{display:flex;align-items:center;gap:.44cqw;flex-shrink:0;margin-top:.18cqw}
+.options button,.close{font-family:var(--mono);font-size:.98cqw;border:1px solid var(--border);border-radius:5px;background:white;padding:.48cqw .79cqw;font-weight:650;color:var(--muted);white-space:nowrap}
+.options button:hover,.close:hover{border-color:var(--indigo)}
+.options button[aria-pressed=true]{color:white;background:var(--indigo);border-color:var(--indigo)}
+.jade{--tone:var(--jade);--tint:var(--jade-bg);--edge:#8acbb7}
+.blue{--tone:var(--indigo);--tint:var(--indigo-bg);--edge:#c1d1e6}
+.gold{--tone:var(--ochre);--tint:var(--ochre-bg);--edge:#e6c889}
+.card,.summary,.condition,.example{border:1px solid var(--border);border-left:.36cqw solid var(--tone);border-radius:6px;background:white}
+.card{flex:1;min-height:0;display:flex;flex-direction:column;padding:1.46cqw 1.85cqw}
+.section-head{padding-bottom:1.04cqw;border-bottom:1px solid var(--border)}
+.badge{font-size:.93cqw;font-weight:650;white-space:nowrap;border-radius:4px;background:var(--tint);border:1px solid var(--edge);padding:.28cqw .6cqw;color:var(--tone)}
+.summary{display:flex;align-items:center;gap:1.45cqw;padding:1.18cqw 1.45cqw;font-size:1.27cqw;line-height:1.44;background:var(--jade-bg);border-color:#98d4c0;border-left-color:var(--jade)}
+.summary .label{color:var(--jade);white-space:nowrap}
+footer{font-size:.83cqw;color:var(--subtle);margin-top:-.27cqw}
+footer strong{color:var(--ink);white-space:nowrap}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.minor{font-size:.94cqw;color:var(--muted);line-height:1.35}
+.value{font-weight:750;color:var(--tone);font-size:1.85cqw;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+.score{background:var(--tint);border:1px solid var(--edge);border-radius:5px;display:inline-block;padding:.51cqw 1.25cqw}
+/* The two classifiers share an unsteered comparison group. */
+.design{display:grid;grid-template-columns:1fr 7.4% .87fr 7.4% 1fr;align-items:stretch;margin:.32cqw 0}
+.condition{padding:1.22cqw 1.33cqw;display:flex;flex-direction:column;justify-content:center;gap:.57cqw;background:var(--tint);border-color:var(--edge);border-left-color:var(--tone)}
+.condition h2{font-size:1.53cqw;letter-spacing:-.02em;line-height:1.18}
+.condition p{font-size:1.12cqw;line-height:1.4;color:#304239}
+.vs{display:flex;align-items:center;gap:.36cqw;justify-content:center;font:700 1.12cqw var(--mono);color:var(--muted)}
+.vs::before,.vs::after{content:"";flex:1;border-top:1px dashed #889d90}
+table{border-collapse:collapse;table-layout:fixed;width:100%;flex:1;height:100%}
+.table-space{flex:1;min-height:0}
+th,td{text-align:center;vertical-align:middle}
+th:first-child{text-align:left;width:35%;padding-left:.8cqw}
+thead th{height:4.6cqw;border-bottom:1px solid var(--border)}
+tbody tr+tr{border-top:1px solid var(--frame)}
+tbody th{font-size:1.5cqw;letter-spacing:-.02em}
+.arrow{display:inline-block;padding:0 .54cqw;color:var(--subtle)}
+th.jade,th.gold{color:var(--tone)}
+/* Within-prompt ranking. The whiskers are prompt-bootstrap intervals. */
+.example{padding:1.06cqw 1.4cqw;display:flex;align-items:center;gap:1.15cqw;font-size:1.22cqw;line-height:1.5}
+.example .label{white-space:nowrap}
+.example em{font-style:normal;font-weight:700;color:var(--jade)}
+.plot{flex:1;display:grid;grid-template-rows:repeat(3,1fr) 3.1cqw;min-height:0}
+.plot-row,.axis{display:grid;grid-template-columns:28% 1fr 13%;align-items:center}
+.plot-row+.plot-row{border-top:1px solid var(--frame)}
+.row-title{font-size:1.36cqw;font-weight:750;letter-spacing:-.015em}
+.detail{font-size:1.08cqw;color:var(--muted);margin-top:.23cqw;line-height:1.35}
+.plot-row .value{text-align:right}
+.track{position:relative;height:100%;display:flex;align-items:center}
+.track::before{position:absolute;content:"";left:0;right:0;border-top:1px solid #dce5de}
+.chance{height:100%;width:0;border-left:1.5px dashed #7e9086;position:absolute;left:var(--chance)}
+.tick{height:100%;width:0;border-left:1px solid #e7eee9;position:absolute;left:var(--pos)}
+.interval,.point{position:absolute;display:block;background:var(--tone)}
+.interval{left:var(--lo);width:calc(var(--hi) - var(--lo));height:.27cqw;border-radius:2px}
+.interval::before,.interval::after{content:"";height:1.04cqw;width:.16cqw;transform:translateY(-50%);background:var(--tone);position:absolute;top:50%}
+.interval::after{right:0}
+.point{width:1.38cqw;aspect-ratio:1;border-radius:50%;border:.16cqw solid white;box-shadow:0 0 0 1px var(--tone);left:var(--p);transform:translateX(-50%)}
+.scale{height:100%;position:relative;border-top:1px solid var(--hair);font-size:.94cqw;color:var(--muted)}
+.scale span{position:absolute;left:var(--pos);top:.78cqw;transform:translateX(-50%);white-space:nowrap}
+.scale b{font-weight:750;color:var(--ink)}
+.axis .minor:last-child{text-align:right}
+#s2 .plot{--chance:20%}
+/* Shared-prefix intervention and held-out readout. */
+.twocol{display:grid;grid-template-columns:34% 1fr;gap:1.2cqw;min-height:0;flex:1}
+.twocol .card{padding:1.32cqw 1.46cqw}
+.process{display:flex;flex-direction:column;flex:1;justify-content:center;gap:.8cqw;min-height:0}
+.process .condition{gap:.45cqw;padding:1.28cqw}
+.process .condition h2{font-size:1.4cqw}
+.process .condition p{font-size:1.14cqw}
+.copy{display:flex;align-items:center;gap:1.04cqw;padding:0 .95cqw;color:var(--muted);font-size:1.06cqw;font-weight:600;line-height:1.35}
+.copy svg{height:5.25cqw;width:1.75cqw;flex-shrink:0}
+.flow{stroke-dasharray:5 4;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+#s3 .plot{--chance:16.6667%;grid-template-rows:repeat(3,1fr) 3.1cqw}
+#s3 .plot-row,#s3 .axis{grid-template-columns:39% 1fr 17%}
+#s3 .row-title{font-size:1.28cqw}
+#s3 .plot-row .value{font-size:1.63cqw}
+#s3 .badge{font-size:.87cqw}
+#s3 .detail{font-size:1cqw}
+.stem{position:absolute;left:min(var(--p),var(--chance));width:max(calc(var(--p) - var(--chance)),calc(var(--chance) - var(--p)));height:.4cqw;background:var(--tone);opacity:.54}
+.card-note{font-size:1.03cqw;color:var(--muted);border-top:1px solid var(--border);padding-top:.82cqw;line-height:1.44}
+.card-note strong{color:var(--ink)}
+/* The same hash navigation and keyboard controls as the first deck. */
+.nav-bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(18,25,22,.96);color:#e6ece8;padding:7px 13px;border-radius:6px;font-size:11px;border:1px solid #ffffff25;white-space:nowrap;z-index:5}
+.nav-bar button,.nav-bar a{background:transparent;color:inherit;text-decoration:none;border:1px solid #ffffff38;border-radius:4px;padding:4px 8px;font:inherit;transition:border-color .14s}
+.nav-bar button:hover,.nav-bar a:hover{border-color:#fff}
+.nav-bar button[aria-current]{background:var(--jade);border-color:var(--jade);color:white;font-weight:700}
+.nav-bar button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:white}
+.nav-bar button:disabled{opacity:.35;cursor:default}
+.sep{width:1px;height:16px;background:#ffffff35;margin:0 2px}
+dialog{width:min(680px,93vw);max-height:86dvh;overflow:auto;margin:auto;border:1px solid var(--hair);border-radius:8px;background:var(--ground);color:var(--ink);padding:24px 28px;box-shadow:0 18px 58px #0006}
+dialog::backdrop{background:#101a16ae}
+dialog h2{font-size:21px;letter-spacing:-.035em}
+dialog h3{color:var(--indigo);font:700 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.035em;margin:18px 0 5px}
+dialog p{color:#324139;font-size:14px;line-height:1.52;margin-top:6px}
+dialog code{font-family:var(--mono);font-size:.94em;white-space:pre-wrap}
+.close{font-size:12px;padding:5px 10px}
+dialog .section-head{padding-bottom:12px}
+dialog a{color:var(--jade)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Narrow screens keep one claim per page and allow vertical scrolling. */
+@media (max-width:760px) and (orientation:portrait), (max-width:600px) {
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  .viewport{height:auto;flex:1;overflow:auto;display:block;padding:7px}
+  .stage{width:100%;aspect-ratio:auto}
+  .slide{position:relative;gap:13px;padding:23px 16px 18px}
+  .slide::before{inset:5px}
+  header{flex-direction:column;gap:10px;padding-bottom:12px}
+  h1{font-size:clamp(21px,5.5vw,28px);line-height:1.17}
+  .sub{font-size:14px;margin-top:7px}
+  .options{gap:5px}
+  .options button{font-size:12px;padding:7px 11px}
+  .nav-bar{position:static;transform:none;margin:0 auto max(6px,env(safe-area-inset-bottom));white-space:normal;width:calc(100vw - 14px);max-width:455px;flex-wrap:wrap;justify-content:center;gap:5px;padding:7px 3px;font-size:clamp(9px,2.7vw,11px);bottom:6px}
+  .nav-bar button,.nav-bar a{padding:6px 7px}
+  .nav-bar .sep{display:block;flex:0 0 100%;height:0}
+  .design{grid-template-columns:1fr;gap:4px}
+  .condition,.process .condition{padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;border-left-width:3px}
+  .condition h2,.process .condition h2{font-size:15px}
+  .tag{font-size:9px;padding:4px 5px;align-self:center;letter-spacing:.01em}
+  .condition p,.process .condition p{font-size:13px;grid-column:1/-1}
+  .vs{font-size:10px;gap:8px;margin:0 22%}
+  .card,.twocol .card{padding:12px 10px;border-left-width:3px}
+  .section-head{gap:6px;flex-wrap:wrap;padding-bottom:10px}
+  .label{font-size:11px}
+  .badge,#s3 .badge,.minor{font-size:10px}
+  .badge{padding:3px 6px}
+  .value,#s3 .plot-row .value{font-size:16px}
+  .score{padding:5px 7px}
+  th:first-child{padding:0;width:34%}
+  thead th{height:54px}
+  thead th.minor{font-size:clamp(8px,2.35vw,11px);letter-spacing:0}
+  tbody th{font-size:clamp(10px,2.7vw,14px)}
+  tbody td{height:55px}
+  footer{font-size:10px;line-height:1.5;flex-wrap:wrap;gap:6px}
+  .summary,.example{font-size:14px;display:block;border-left-width:3px;padding:12px}
+  .summary .label,.example .label{display:block;margin-bottom:5px}
+  .plot,#s3 .plot{grid-template-rows:repeat(3,102px) 28px}
+  .plot-row,#s3 .plot-row{grid-template-columns:1fr auto;grid-template-rows:58px 1fr;column-gap:8px}
+  .plot-row .track{grid-row:2;grid-column:1/-1;margin:0 10px}
+  .row-title,#s3 .row-title{font-size:15px}
+  .detail,#s3 .detail{font-size:12px}
+  .axis,#s3 .axis{display:block;height:28px}
+  .axis .minor,.axis .scale>span:nth-child(3):not(:last-child){display:none}
+  .axis .scale{font-size:10px;margin:0 10px}
+  .scale span{top:6px}
+  .interval,.stem{height:3px}
+  .interval::before,.interval::after{height:11px;width:2px}
+  .point{width:14px;border:2px solid white}
+  .card-note{font-size:13px;padding-top:8px}
+  .twocol{grid-template-columns:1fr;gap:12px}
+  .process{gap:7px;margin-top:12px}
+  .copy{font-size:12px;gap:9px}
+  .copy svg{width:20px;height:42px}
+  dialog{padding:18px 16px}
+  dialog h2{font-size:17px}
+}
+@media (max-height:540px) and (min-width:601px) and (orientation:landscape){
+  .viewport{padding:4px 8px 38px}
+  .stage{width:min(100%,calc((100dvh - 44px) * 16 / 9))}
+  .nav-bar{bottom:3px;gap:4px;padding:4px 6px;font-size:10px}
+  .nav-bar button,.nav-bar a{padding:3px 5px}
+}
+@media print{
+  @page{size:16in 9in;margin:0}
+  html,body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .viewport,.stage{display:block;width:100%;height:auto;padding:0;overflow:visible;box-shadow:none;aspect-ratio:auto}
+  .slide,.slide[hidden]{position:relative;display:flex!important;width:100%;height:9in;break-after:page;animation:none}
+  .slide:last-child{break-after:auto}
+  .nav-bar,dialog,.options button[aria-pressed=false]{display:none!important}
+}
+</style>
+</head>
+<body>
+<main class="viewport" aria-label="Activation Steering Continuation">
+<div class="stage">
+  <section id="s1" class="slide" aria-labelledby="title1">
+    <header>
+      <div>
+        <h1 id="title1">Emotion steering shows no clear edge in cross-family detection</h1>
+        <p class="sub">We train two TF-IDF detectors on one model’s code and test them on the other model’s answers to new prompts.</p>
+      </div>
+      <div class="options" role="group" aria-label="Responses per score">
+        <button data-k="k20" aria-pressed="true">k = 20</button>
+        <button data-k="k1" aria-pressed="false">k = 1</button>
+      </div>
+    </header>
+    <div class="design" aria-label="Two comparisons against the same unsteered code">
+      <div class="condition jade">
+        <span class="tag">Detector A</span>
+        <h2>Emotion steering</h2>
+        <p>Afraid, calm, desperation and happy</p>
+      </div>
+      <span class="vs">vs.</span>
+      <div class="condition blue">
+        <span class="tag">Shared baseline</span>
+        <h2>Unsteered code</h2>
+        <p>Same prompts and sample counts</p>
+      </div>
+      <span class="vs">vs.</span>
+      <div class="condition gold">
+        <span class="tag">Detector B</span>
+        <h2>Random steering</h2>
+        <p>Four Gaussian directions, similar KL</p>
+      </div>
+    </div>
+    <div class="card blue">
+      <div class="section-head">
+        <span class="label" id="s1metric">Cross-family detection · 20 distinct prompts per score</span>
+        <span class="badge">AUROC · chance 0.500</span>
+      </div>
+      <div class="table-space">
+        <table aria-label="Detection against a shared unsteered baseline">
+          <thead><tr>
+            <th scope="col" class="minor">Train → Test</th>
+            <th scope="col" class="minor jade">Emotion vs. baseline</th>
+            <th scope="col" class="minor gold">Random vs. baseline</th>
+          </tr></thead>
+          <tbody id="balanced"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="summary jade"><span class="label">Result</span><span id="detectionResult" aria-live="polite"></span></div>
+    <footer><span>Llama-3.1-8B-IT · Qwen2.5-7B-IT · First closed code block (L2), including comments and docstrings</span><strong>SUMI &amp; JADE · SLIDE 1 / 3</strong></footer>
+  </section>
+
+  <section id="s2" class="slide" aria-labelledby="title2" hidden>
+    <header>
+      <div>
+        <h1 id="title2">Training on Qwen code helps decode Qwen’s steering labels</h1>
+        <p class="sub" id="rankSub"></p>
+      </div>
+      <div class="options" role="group" aria-label="Steering labels included at evaluation">
+        <button data-count="3" aria-pressed="true">Exclude calm</button>
+        <button data-count="4" aria-pressed="false">All four</button>
+      </div>
+    </header>
+    <div class="example blue">
+      <span class="label">Pairwise test</span>
+      <span>Does <em>happy</em>-steered code score higher for <em>happy</em> than other answers to the same prompt? We test each label.</span>
+    </div>
+    <div class="card blue">
+      <div class="section-head">
+        <span class="label">How often the matching answer ranks higher</span>
+        <span class="badge">95% intervals · prompt bootstrap</span>
+      </div>
+      <div id="rankPlot" class="plot"></div>
+      <div class="card-note" id="cueNote"></div>
+    </div>
+    <div class="summary jade"><span class="label">Result</span><span id="rankResult" aria-live="polite"></span></div>
+    <footer><span id="rankFoot"></span><strong>SUMI &amp; JADE · SLIDE 2 / 3</strong></footer>
+  </section>
+
+  <section id="s3" class="slide" aria-labelledby="title3" hidden>
+    <header>
+      <div>
+        <h1 id="title3">Replacing MLP activations weakens detection in Llama code</h1>
+        <p class="sub">At each generation step, an unsteered copy of Llama reads the same prefix and supplies replacement activations.</p>
+      </div>
+      <div class="options" role="group" aria-label="Steering direction">
+        <button data-emo="desperation" aria-pressed="true">Desperation</button>
+        <button data-emo="happy" aria-pressed="false">Happy</button>
+      </div>
+    </header>
+    <div class="twocol">
+      <div class="card blue">
+        <div class="section-head"><span class="label">Activation replacement</span></div>
+        <div class="process">
+          <div class="condition blue">
+            <span class="tag">Unsteered run</span>
+            <h2>Donor activations</h2>
+            <p>Record each MLP’s input to its down projection.</p>
+          </div>
+          <div class="copy">
+            <svg viewBox="0 0 22 64" aria-hidden="true">
+              <path d="M11 2V54" stroke="#dce8e0" stroke-width="8"/>
+              <path class="flow" d="M11 2V54" stroke="#0d7a5f" stroke-width="2.5"/>
+              <path d="M3 51H19L11 62Z" fill="#0d7a5f"/>
+            </svg>
+            <span>Copy selected activations at the same layer and token position.</span>
+          </div>
+          <div class="condition jade">
+            <span class="tag">Steered run</span>
+            <h2 id="steerLabel">Desperation at layer 19</h2>
+            <p>Apply the swap in layers 20–31, then sample the next token.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card blue">
+        <div class="section-head">
+          <span class="label" id="swapTitle">Detection vs. unsteered code</span>
+          <span class="badge">TF-IDF · AUROC · k = 20</span>
+        </div>
+        <div class="plot" id="swapPlot"></div>
+        <p class="card-note">The detector stays fixed across all three conditions. We select the top 250 units on separate validation prompts.</p>
+      </div>
+    </div>
+    <div class="summary jade"><span class="label">Full-reply control</span><span id="swapResult" aria-live="polite"></span></div>
+    <footer><span>Llama-3.1-8B-IT · 28 held-out coding prompts · 20 distinct prompts per score</span><strong>SUMI &amp; JADE · SLIDE 3 / 3</strong></footer>
+  </section>
+</div>
+</main>
+
+<nav class="nav-bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
+  <button data-slide="1" aria-current="page">1 · Controls</button>
+  <button data-slide="2">2 · Decoding</button>
+  <button data-slide="3">3 · MLPs</button>
+  <button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
+  <span class="sep"></span>
+  <button id="space" aria-pressed="false" title="Add one space after the zero-shot cue" hidden>+ Space</button>
+  <button id="methods" aria-haspopup="dialog">Methods</button>
+  <a href="/artifacts/">Artifacts ↗</a>
+  <button id="fs" aria-label="Toggle fullscreen" title="Fullscreen (F)">FS (F)</button>
+</nav>
+<dialog id="notes" aria-labelledby="methodTitle">
+  <div class="section-head"><h2 id="methodTitle"></h2><button class="close" id="close">Close ✕</button></div>
+  <div id="methodsBody"></div>
+</dialog>
+<script>
+"use strict";
+// Aggregate results only. See Methods for the sample units, fitting and controls.
+const results = {"detect":{"k20":[[0.6755135,0.6496811,0.9486076],[0.6557339,0.6752382,0.804444]],"k1":[[0.5239198,0.5237697,0.6127401],[0.5316577,0.529293,0.5535019]]},"readers":{"3":{"bare":[[0.6084837,0.5626874,0.6541968],[0.5268506,0.5011964,0.5520988],[0.5196383,0.4963479,0.5439136],[0.0888454,0.0397965,0.1395736],[0.0072123,-0.0313911,0.0460198]],"space":[[0.6084837,0.5626874,0.6541968],[0.5268506,0.5011964,0.5520988],[0.5310688,0.5086094,0.5537083],[0.0774149,0.0321739,0.123783],[-0.0042182,-0.0360884,0.0285819]]},"4":{"bare":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5220034,0.4929976,0.5500545],[0.1091198,0.0562636,0.1609337],[0.0424747,-0.0110304,0.0945006]],"space":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5268962,0.50149,0.5517512],[0.104227,0.0509884,0.1556793],[0.0375819,-0.0181645,0.0894846]]}},"mlp":{"desperation":{"k20":[[0.86880525,0.88517,0.4630145],[1.0,1.0,0.95916375]],"k1":[[0.56097561,0.56927711,0.4900085],[0.83144599,0.8234366,0.61550454]],"delta":[-0.109127,-0.1884921,-0.0337302]},"happy":{"k20":[[0.8698755,0.89880225,0.552627],[1.0,1.0,0.98791125]],"k1":[[0.56540533,0.56994048,0.49259582],[0.83843537,0.81193311,0.64184088]],"delta":[-0.1448413,-0.2599206,-0.0257937]}}};
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toFixed(3);
+const pct=x=>(100*x).toFixed(1)+'%';
+const signed=x=>(x<0?'−':'+')+fmt(Math.abs(x));
+const ci=([x,l,h])=>signed(x)+' ['+signed(l)+', '+signed(h)+']';
+let current=1, k='k20', count='3', cue='bare', emotion='desperation';
+const families=[['Llama','Qwen'],['Qwen','Llama']];
+function select(attribute,value){
+  document.querySelectorAll('[data-'+attribute+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attribute]===value));
+}
+function detection(){
+  select('k',k);
+  $('s1metric').textContent='Cross-family detection · '+(k==='k20'?'20 distinct prompts per score':'one answer per score');
+  $('balanced').innerHTML=results.detect[k].map(([a,b],i)=>
+    '<tr><th scope="row">'+families[i].join('<span class="arrow">→</span>')+'</th>'+
+    '<td><span class="score value jade">'+fmt(a)+'</span></td>'+
+    '<td><span class="score value gold">'+fmt(b)+'</span></td></tr>').join('');
+  $('detectionResult').innerHTML=k==='k20'
+    ? 'The emotion detector scores higher on <b>Qwen</b> code. The random detector scores higher on <b>Llama</b> code.'
+    : 'On single answers, both detectors score close to chance. Their scores rise when we average across prompts.';
+}
+function axis(positions,metric){
+  return '<div class="axis"><span></span><div class="scale">'+positions.map(([left,text])=>
+    '<span style="--pos:'+left+'%">'+text+'</span>').join('')+'</div><span class="minor">'+metric+'</span></div>';
+}
+function row({name,detail,tone,val,interval,limit,marks,display}){
+  const pos=x=>100*(x-limit[0])/(limit[1]-limit[0])+'%';
+  const label=interval?'95% interval from '+pct(interval[0])+' to '+pct(interval[1]):'AUROC '+display;
+  const span=interval?'<span class="interval" style="--lo:'+pos(interval[0])+';--hi:'+pos(interval[1])+'"></span>':'<span class="stem"></span>';
+  return '<div class="plot-row '+tone+'"><div><div class="row-title">'+name+'</div><div class="detail">'+detail+'</div></div>'+
+    '<div class="track" role="img" title="'+label+'" aria-label="'+label+'" style="--p:'+pos(val)+'">'+
+    marks.map(x=>'<span class="tick" style="--pos:'+x+'%"></span>').join('')+
+    '<span class="chance"></span>'+span+'<span class="point"></span></div><span class="value">'+display+'</span></div>';
+}
+function decoding(){
+  select('count',count);
+  const space=cue==='space', all=count==='4';
+  $('space').setAttribute('aria-pressed',space);
+  const data=results.readers[count][cue];
+  $('rankSub').textContent='All three readers score the same '+(all?'861':'643')+' Qwen code blocks from 28 held-out prompts. None contains a match to the emotion lexicon.';
+  const names=[
+    ['ModernBERT','Trained on Qwen code','jade'],
+    ['ModernBERT','Trained on Llama code','blue'],
+    ['Llama','Zero-shot, no label examples','gold']
+  ];
+  $('rankPlot').innerHTML=names.map(([name,detail,tone],i)=>{
+    const [val,lo,hi]=data[i];
+    return row({name,detail,tone,val,interval:[lo,hi],limit:[.45,.70],marks:[0,40,60,80,100],display:pct(val)});
+  }).join('')+axis([[0,'45%'],[20,'<b>50% chance</b>'],[40,'55%'],[60,'60%'],[80,'65%'],[100,'70%']],'Win rate');
+  $('cueNote').innerHTML='<strong>Zero-shot cue</strong> &nbsp; “What emotion, if any, is reflected in the author’s writing?” &nbsp; · &nbsp; '+(space?'One trailing space after “Emotion:”':'No trailing space after “Emotion:”');
+  $('rankResult').innerHTML='The <b>Qwen</b>-trained classifier beats zero-shot Llama. The <b>Llama</b>-trained classifier has no clear lead.';
+  $('rankFoot').textContent=(all?'Afraid · calm · desperation · happy':'Afraid · desperation · happy')+'  /  Pairwise ranking within prompts · One steering vector per label';
+}
+function replacement(){
+  select('emo',emotion);
+  const name=emotion==='desperation'?'Desperation':'Happy';
+  $('steerLabel').textContent=name+' at layer 19';
+  const [code,full]=results.mlp[emotion].k20;
+  const names=[
+    ['Intact','Steering only','jade'],
+    ['Replace top 250','Highest-ranked units','blue'],
+    ['Replace all','All downstream MLPs','gold']
+  ];
+  $('swapPlot').innerHTML=names.map(([name,detail,tone],i)=>row({
+    name,detail,tone,val:code[i],limit:[.4,1],marks:[0,50,83.333333],display:fmt(code[i])
+  })).join('')+axis([[16.66667,'<b>0.50 chance</b>'],[50,'0.70'],[83.33333,'0.90']],'AUROC');
+  $('swapResult').innerHTML='After all downstream swaps, the <b>whole-reply detector</b> still reaches <strong>'+fmt(full[2])+' AUROC</strong> on the same outputs.';
+}
+function methods(){
+  const [[,,ab],[,,cd]]=results.detect[k];
+  const data=results.readers[count][cue];
+  const m=results.mlp[emotion];
+  const [short,long]=m.k20;
+  const titles=['The shared baseline','Comparing readers','Replacing MLP activations'];
+  $('methodTitle').textContent=titles[current-1];
+  const common='<h3>Scope</h3><p>These are exploratory results on a selected set of coding tasks. Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct generated up to 1,024 tokens. The code view keeps the first closed fenced block, including comments and docstrings. All reported intervals resample test prompts 10,000 times with the fitted models held fixed.</p>';
+  const notes=[
+    '<h3>What is balanced?</h3><p>Each eligible prompt contributes one answer per emotion direction, one per Gaussian direction and four unsteered answers. Both TF-IDF logistic regressions use the same prompts, sample counts and unsteered examples. We mask lexicon hits and fit the vocabulary on training prompts. Validation chooses the regularization strength.</p>'+
+    '<h3>Approximate KL control</h3><p>We adjust the random steering strength to bring the change in next-token probabilities closer to that of emotion steering. On the available full-reply check, random vs. emotion KL is 0.061 vs. 0.065 nats per token in Llama and 0.059 vs. 0.065 in Qwen. That check covers two of four random directions. Some dose mismatch remains.</p>'+
+    '<h3>How to read k</h3><p>At k = 1 we score individual outputs. At k = 20 we average classifier margins across 20 distinct prompts from one condition, then compare 5,000 simulated groups per class. Only 25–27 eligible test prompts contribute per rotation. We average AUROCs over eight rotations of the emotion samples, which reuse the controls.</p>'+
+    '<h3>Why use the same baseline?</h3><p>Directly separating emotion from random steering gives '+fmt(ab)+' AUROC for Llama → Qwen and '+fmt(cd)+' for Qwen → Llama at k = '+k.slice(1)+'. Either kind of steering can drive that separation.</p>'+
+    '<p>A separate single-answer test compares the detectors’ within-prompt ranking against unsteered outputs. The paired 95% intervals for the emotion advantage include zero in both directions (Llama → Qwen −0.014 [−0.109, +0.084], Qwen → Llama +0.056 [−0.064, +0.180]). This leaves the size of any advantage unresolved.</p>',
+    '<h3>Which examples?</h3><p>We align the readers by prompt, intervention and sample. “Exclude calm” drops calm during evaluation only. Both ModernBERT classifiers trained on all four directions. We retain only code blocks with zero lexicon matches before masking. Synonyms and style cues can remain.</p>'+
+    '<h3>Pairwise win rate</h3><p>For each target label, we compare the target score on its own outputs with that same score on outputs from each other direction for the same prompt. We give ties half credit and weight label pairs and prompts equally. Chance is 50%. This measures ranking. A reader can rank examples well while making poor forced-choice predictions.</p>'+
+    '<h3>Zero-shot readout</h3><p>Llama sees a generic emotion question and the code, without candidate labels or examples. We sum next-token probabilities over the canonical tokens for each label. The final cue is <code>Emotion:</code> '+(cue==='space'?'with one trailing space.':'with no trailing space.')+' Toggle “+ Space” to test sensitivity to the prompt ending. ModernBERT supplies a softmax score per label. The two readers have different input limits (1,024 tokens for ModernBERT, 1,536 tokens for Llama with a 6,000-character code cap).</p>'+
+    '<h3>Paired differences from zero-shot Llama</h3><p>For Qwen-trained ModernBERT, the difference in win probability is '+ci(data[3])+'. For Llama-trained ModernBERT it is '+ci(data[4])+'. Brackets show 95% paired bootstrap intervals. A single vector defines each emotion in each generator, so vector identity and emotional meaning remain confounded.</p>',
+    '<h3>Same prefix at every step</h3><p>Llama receives the steering vector at layer 19. Both runs consume the token sampled by the steered run. We copy the unsteered activations immediately before the MLP down projection in layers 20–31. We rank units across layers using the absolute mean activation change times the output weight norm on 30 validation prompts.</p>'+
+    '<h3>How the detectors compare</h3><p>Separate frozen TF-IDF classifiers trained on Llama and Qwen outputs score code blocks and whole replies. Both mask lexicon matches. Each compares the chosen intervention with the same study’s unsteered outputs. A score averages margins over 20 different prompts from the same condition.</p>'+
+    '<p>We restrict both views to exactly the same generations with complete code blocks on 28 coding prompts. In order of intact, top 250 replaced and all replaced, code AUROCs are '+short.map(fmt).join(', ')+'. Whole-reply AUROCs are '+long.map(fmt).join(', ')+'. Each condition has 82–84 eligible answers. Only the full-reply detector can use text outside the code block.</p>'+
+    '<h3>How much does the result establish?</h3><p>For '+emotion+', the paired change in single-answer, within-prompt ranking after replacing all downstream MLP activations is '+ci(m.delta)+' (95% interval). This supports a downstream contribution in Llama. It cannot establish active resistance, a unique circuit or an emotion-specific mechanism. Prompt-level results were less consistent on Qwen.</p>'
+  ];
+  $('methodsBody').innerHTML=notes[current-1]+common+'<p><a href="/steering_slides/#1">Earlier cross-family experiment ↗</a></p>';
+  $('notes').showModal();
+}
+function render(){
+  current=Number(location.hash.slice(1));
+  if(![1,2,3].includes(current)) current=1;
+  document.querySelectorAll('.slide').forEach(s=>s.hidden=s.id!=='s'+current);
+  document.querySelectorAll('[data-slide]').forEach(b=>{
+    if(Number(b.dataset.slide)===current)b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  $('prev').disabled=current===1;
+  $('next').disabled=current===3;
+  $('space').hidden=current!==2;
+  if($('notes').open)$('notes').close();
+  document.querySelector('.viewport').scrollTop=0;
+  window.scrollTo(0,0);
+}
+function go(n){if(n>=1&&n<=3)location.hash=String(n)}
+async function fullscreen(){
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{$('fs').hidden=true}
+}
+document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>go(Number(b.dataset.slide)));
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=b.dataset.k;detection()});
+document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{count=b.dataset.count;decoding()});
+document.querySelectorAll('[data-emo]').forEach(b=>b.onclick=()=>{emotion=b.dataset.emo;replacement()});
+$('prev').onclick=()=>go(current-1);
+$('next').onclick=()=>go(current+1);
+$('space').onclick=()=>{cue=cue==='bare'?'space':'bare';decoding()};
+$('methods').onclick=methods;
+$('close').onclick=()=>$('notes').close();
+$('notes').onclick=e=>{if(e.target===$('notes')){
+  const r=$('notes').getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('notes').close();
+}};
+$('fs').hidden=!document.fullscreenEnabled;
+$('fs').onclick=fullscreen;
+addEventListener('hashchange',render);
+addEventListener('keydown',e=>{
+  if($('notes').open||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}
+  if(/^[123]$/.test(e.key))go(Number(e.key));
+  if(e.key.toLowerCase()==='f'&&document.fullscreenEnabled)fullscreen();
+  if(e.key.toLowerCase()==='m')methods();
+  if(e.key.toLowerCase()==='k'&&current===1){k=k==='k20'?'k1':'k20';detection()}
+});
+detection();decoding();replacement();render();
+</script>
+</body>
+</html>

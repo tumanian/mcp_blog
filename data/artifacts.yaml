@@ -1,6 +1,11 @@
 sections:
   - name: "Slides"
     items:
+      - title: "Activation Steering Continuation"
+        url: "/activation_steering_continuation/"
+        date: "Dec 2026"
+        kind: "3 slides"
+        description: "What can you infer from generated code? Compare emotion steering with random directions, test trained and zero-shot readers on the same Qwen outputs, and swap downstream MLP activations in Llama."
       - title: "Cross-Family Activation Steering"
         url: "/steering_slides/"
         date: "Dec 2026"
