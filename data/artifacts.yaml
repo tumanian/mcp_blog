@@ -4,7 +4,7 @@ sections:
       - title: "Activation Steering Continuation"
         url: "/activation_steering_continuation/"
         date: "Dec 2026"
-        kind: "3 slides"
+        kind: "4 slides"
         description: "Can classifiers distinguish emotion steering from random steering in code? We test four-way accuracy after calibration and compare supervised classifiers with zero-shot readers."
       - title: "Cross-Family Activation Steering"
         url: "/steering_slides/"

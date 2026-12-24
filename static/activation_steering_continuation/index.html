@@ -192,7 +192,7 @@ dialog a{color:var(--jade)}
   .slide:last-child{break-after:auto}
   .nav-bar,dialog,.options button[aria-pressed=false]{display:none!important}
 }
-/* Slide 1 has a single navigation position, with optional evidence views. */
+/* Detection has one navigation position with optional evidence views. */
 #s1{gap:.88cqw}
 #s1 header{padding-bottom:.82cqw}
 #s1 .view{min-height:0;flex:1;display:flex;flex-direction:column;gap:1cqw}
@@ -660,12 +660,237 @@ dialog a{color:var(--jade)}
  .l2Top{position:sticky;top:0;z-index:2;background:var(--ground)}
  .l2Task,.l2Bottom,.l2Top{padding-block:8px}
 }
+/* Adapted from the five-stage cross-family experiment. Positions on the
+   original 1600 × 900 canvas share a coordinate system with the arrows. */
+#intro{padding:0;display:block}
+#intro header,#intro footer{position:absolute;left:2.875cqw;right:2.875cqw}
+#intro header{top:2.16cqw;align-items:center;padding-bottom:.86cqw}
+#intro h1{font-size:1.97cqw}
+#intro .sub{font-size:1.06cqw;line-height:1.3}
+#intro footer{border-top:1px solid var(--hair);top:51.94cqw;padding-top:.75cqw;margin-top:0}
+#intro .options{margin-top:0}
+#introDirs button{font-size:.89cqw;padding:.51cqw .73cqw}
+#introDirs button[aria-pressed=true]{background:var(--jade);border-color:var(--jade)}
+#walkthrough button{font-size:.87cqw;padding:.35cqw .62cqw}
+#walkthrough #setupPlay{border-color:#93bcab;color:#08644d;min-width:5.9cqw}
+.schematic{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.schematic text{font:650 11.7px var(--mono);letter-spacing:.01em;fill:var(--muted)}
+.schematic .flow-dash{stroke-dasharray:8 6;animation:flowDash 1.35s linear infinite}
+@keyframes flowDash{to{stroke-dashoffset:-28}}
+#intro [data-stage]{transition:opacity .25s}
+#intro [data-stage].pending{opacity:.13}
+.setupPart{position:absolute;top:0;left:calc(var(--x)*.0625cqw);width:calc(var(--width)*.0625cqw)}
+.setupPart h2{position:absolute;top:8.28cqw;font:730 .83cqw/1.1 var(--mono);letter-spacing:.057em;color:#61766b;text-transform:uppercase;white-space:nowrap}
+.setupBox{position:absolute;top:calc(var(--y)*.0625cqw);height:calc(var(--h)*.0625cqw);width:100%;padding:0 .85cqw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.41cqw;background:white;border:.085cqw solid var(--border);border-left:.3cqw solid var(--tone);border-radius:.4cqw;color:var(--ink);line-height:1.25}
+.setupBox.plum{--tone:#9f3658;--tint:#fbecf0;--edge:#e7b9c7}
+.setupBox.gold{--tone:#a96c0a}
+.setupBox h3{font-size:1.22cqw;font-weight:770;letter-spacing:-.022em;line-height:1.17}
+.setupBox p{font-size:.942cqw;line-height:1.32;color:#34443d}
+.setupBox .tag{font-size:.756cqw;letter-spacing:.028em;padding:.2cqw .36cqw;line-height:1.12;white-space:nowrap}
+.setupBox .tiny{font:570 .85cqw/1.36 var(--mono);letter-spacing:-.012em}
+.sourceNode{gap:.67cqw}
+.sourceNode h3{font-size:1.28cqw}
+.steeringNode,.fitNode,.testNode.jade{background:var(--tint);border-color:var(--edge);border-left-color:var(--tone)}
+.steeringNode{padding-left:.73cqw;padding-right:.38cqw;gap:.41cqw}
+.steeringNode p{font-size:.91cqw}
+.steeringNode .tag b{font-weight:500;letter-spacing:0;text-transform:none}
+.sampleNode{gap:.22cqw}
+.sampleNode h3{font-size:1.05cqw}
+.sampleNode p{font-size:.915cqw}
+.extractNode{gap:.66cqw}
+.fitNode{gap:.53cqw;padding-inline:.96cqw}
+.fitNode h3{font-size:1.25cqw}
+.fitNode .weightRule{width:100%;height:.58cqw;border-radius:.15cqw;overflow:hidden;display:grid;grid-template-columns:2fr 1fr 1fr;gap:.12cqw}
+.weightRule i{background:#b47b1b}
+.weightRule i+i{background:#9f3658}
+.weightRule i+i+i{background:var(--indigo)}
+.fitNode .tiny{font-size:.87cqw;line-height:1.45}
+.fitNode .frozen{font:730 .76cqw var(--mono);color:#08644d;background:white;border:1px solid #8ccbb7;padding:.36cqw 0;text-align:center;border-radius:.25cqw;width:100%;text-transform:uppercase}
+.testNode{gap:.75cqw;padding:0 1cqw}
+.testNode h3{font-size:1.35cqw}
+.testNode h3 small{color:var(--muted);font:640 .82cqw var(--mono);margin-left:.55cqw}
+.setupStats{padding:.45cqw .78cqw;width:100%;border-radius:.3cqw;border:1px solid var(--edge);background:var(--tint)}
+.jade .setupStats{background:#fff}
+.setupStats div{display:flex;align-items:center;justify-content:space-between;gap:.37cqw;padding:.39cqw 0;color:var(--tone)}
+.setupStats div+div{border-top:1px solid var(--edge)}
+.setupStats dt{font:620 .96cqw/1.2 var(--sans);letter-spacing:-.015em}
+.setupStats dd{font:750 1.11cqw var(--mono)}
+#intro .testNode p{font:610 .83cqw/1.3 var(--mono);color:var(--muted)}
+#intro .mobileOnly{display:none}
+@media (min-width:601px) and (max-width:820px){
+ .nav-bar{gap:3px;padding:5px 6px;font-size:10px}
+ .nav-bar button,.nav-bar a{padding:4px}
+}
+@media (min-width:601px) and (max-width:680px) and (orientation:landscape){
+ .nav-bar{font-size:9px}
+ .nav-bar button,.nav-bar a{padding:4px 3px}
+}
+@media (max-width:760px) and (orientation:portrait),(max-width:600px){
+ .nav-bar{gap:4px;font-size:clamp(9px,2.5vw,11px)}
+ .nav-bar button,.nav-bar a{padding:6px 4px}
+ #intro{padding:22px 15px 17px}
+ #intro header,#intro footer{position:static;align-items:flex-start;gap:12px;padding:0 0 12px}
+ #intro footer{margin-top:17px;padding:12px 0 0}
+ #intro h1{font-size:clamp(21px,5.4vw,28px)}
+ #intro .sub{font-size:14px}
+ #introDirs button{font-size:12px;padding:7px 10px}
+ #intro .mobileOnly{display:inline}
+ #intro .schematic,#walkthrough{display:none}
+ .setupPart{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:auto;margin-top:16px}
+ .setupPart h2,.setupBox{position:static;width:auto;height:auto}
+ .setupPart h2{font-size:11px;grid-column:1/-1}
+ .setupBox,.steeringNode,.testNode,.fitNode{padding:10px 8px;border-left-width:3px;border-radius:5px;gap:5px}
+ .setupBox .tag{align-self:flex-start;font-size:clamp(8px,2.16vw,11px);white-space:normal;padding:3px 5px}
+ .setupBox h3,.sourceNode h3,.testNode h3,.fitNode h3{font-size:clamp(13px,3.55vw,17px)}
+ .setupBox p,.steeringNode p,.sampleNode p{font-size:clamp(11px,2.95vw,14px)}
+ .setupBox .tiny,.fitNode .tiny,#intro .testNode p{font-size:11px}
+ .setupBox.steeringNode{grid-row:var(--row)}
+ .setupBox.steeringNode.src{grid-column:1}
+ .setupBox.steeringNode.tgt{grid-column:2}
+ .steeringNode .tag b{display:block;margin-top:3px}
+ .setupBox.sampleNode,.setupBox.extractNode,.setupBox.fitNode{grid-column:1/-1}
+ .sampleNode h3{font-size:14px}
+ .fitNode .weightRule{height:8px;gap:2px;border-radius:2px}
+ .fitNode .frozen{font-size:10px;padding:5px;border-radius:3px}
+ .testNode h3 small{display:block;font-size:10px;margin:5px 0 0}
+ .setupStats{padding:4px 6px;border-radius:4px}
+ .setupStats div{padding:6px 0;gap:3px}
+ .setupStats dt{font-size:clamp(10px,2.7vw,14px)}
+ .setupStats dd{font-size:clamp(11px,3.1vw,14px)}
+ #intro [data-stage].pending{opacity:1}
+}
+@media(max-width:370px){
+ .setupPart[data-stage="5"]{grid-template-columns:minmax(0,1fr)}
+ .testNode h3 small{display:inline;margin-left:8px}
+ .setupBox.sourceNode{padding-inline:6px}
+ .sourceNode .tiny{font-size:10px}
+}
+@media print{#intro.slide[hidden]{display:block!important}#walkthrough{display:none}}
 </style>
 </head>
 <body>
 <main class="viewport" aria-label="Activation Steering Continuation">
 <div class="stage">
-  <section id="s1" class="slide" aria-labelledby="title1">
+  <section id="intro" class="slide" aria-labelledby="introTitle">
+    <header>
+      <div>
+        <h1 id="introTitle">Experimental setup for detecting activation steering in code</h1>
+        <p class="sub" id="introSub"></p>
+      </div>
+      <div class="options" id="introDirs" role="group" aria-label="Training family and transfer direction">
+        <button data-route="Llama" aria-pressed="true">Llama → Qwen</button>
+        <button data-route="Qwen" aria-pressed="false">Qwen → Llama</button>
+      </div>
+    </header>
+    <svg id="schematicSvg" class="schematic" aria-hidden="true" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="indigoToOchre" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2B4C7E" stop-opacity="0.20" />
+          <stop offset="100%" stop-color="#B47B1B" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="ochreToJade" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#B47B1B" stop-opacity="0.20" />
+          <stop offset="100%" stop-color="#0D7A5F" stop-opacity="0.26" />
+        </linearGradient>
+        <linearGradient id="indigoToJade" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2B4C7E" stop-opacity="0.20" />
+          <stop offset="100%" stop-color="#0D7A5F" stop-opacity="0.26" />
+        </linearGradient>
+        <marker id="arrOchre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B47B1B" />
+        </marker>
+        <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2B4C7E" />
+        </marker>
+        <marker id="arrJade" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0D7A5F" />
+        </marker>
+        <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4E5D55" />
+        </marker>
+        <marker id="arrPlum" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9F3658" />
+        </marker>
+      </defs>
+<g stroke="#D3DBD4" stroke-width="1" stroke-dasharray="4 5">
+        <line x1="306" y1="132" x2="306" y2="814" />
+        <line x1="566" y1="132" x2="566" y2="814" />
+        <line x1="886" y1="132" x2="886" y2="814" />
+        <line x1="1196" y1="132" x2="1196" y2="814" />
+      </g>
+      <line x1="46" y1="499" x2="1110" y2="499" stroke="#bccbc2" stroke-width="1.3" stroke-dasharray="6 4" />
+      <rect x="358" y="487" width="394" height="24" rx="4" fill="#F5F7F5" stroke="#cbd6ce" />
+      <text x="555" y="503" text-anchor="middle">DIFFERENT MODEL FAMILY · TEST ONLY</text>
+      <g data-stage="2">
+      <path d="M286 328 C306 328 306 228 323 228" stroke="#B47B1B" stroke-opacity=".16" stroke-width="12" fill="none" />
+      <path d="M286 328 C306 328 306 228 323 228" stroke="#B47B1B" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrOchre)" />
+      <path d="M286 328 C306 328 306 328 323 328" stroke="#9F3658" stroke-opacity=".16" stroke-width="12" fill="none" />
+      <path d="M286 328 C306 328 306 328 323 328" stroke="#9F3658" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrPlum)" />
+      <path d="M286 328 C306 328 306 428 323 428" stroke="#2B4C7E" stroke-opacity=".16" stroke-width="12" fill="none" />
+      <path d="M286 328 C306 328 306 428 323 428" stroke="#2B4C7E" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrIndigo)" />
+      <circle cx="286" cy="328" r="5" fill="#2B4C7E" />
+      <path d="M286 670 C306 670 306 570 323 570" stroke="#B47B1B" stroke-opacity=".16" stroke-width="12" fill="none" />
+      <path d="M286 670 C306 670 306 570 323 570" stroke="#B47B1B" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrOchre)" />
+      <path d="M286 670 C306 670 306 670 323 670" stroke="#9F3658" stroke-opacity=".16" stroke-width="12" fill="none" />
+      <path d="M286 670 C306 670 306 670 323 670" stroke="#9F3658" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrPlum)" />
+      <path d="M286 670 C306 670 306 770 323 770" stroke="#2B4C7E" stroke-opacity=".16" stroke-width="12" fill="none" />
+      <path d="M286 670 C306 670 306 770 323 770" stroke="#2B4C7E" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrIndigo)" />
+      <circle cx="286" cy="670" r="5" fill="#B47B1B" />
+      </g>
+      <g data-stage="3">
+      <path d="M546 228 H583" stroke="#B47B1B" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M546 228 H583" stroke="#B47B1B" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrOchre)" />
+      <path d="M546 570 C565 570 565 608 583 608" stroke="#B47B1B" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M546 570 C565 570 565 608 583 608" stroke="#B47B1B" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrOchre)" />
+      <path d="M546 328 H583" stroke="#9F3658" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M546 328 H583" stroke="#9F3658" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrPlum)" />
+      <path d="M546 670 C565 670 565 670 583 670" stroke="#9F3658" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M546 670 C565 670 565 670 583 670" stroke="#9F3658" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrPlum)" />
+      <path d="M546 428 H583" stroke="#2B4C7E" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M546 428 H583" stroke="#2B4C7E" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrIndigo)" />
+      <path d="M546 770 C565 770 565 732 583 732" stroke="#2B4C7E" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M546 770 C565 770 565 732 583 732" stroke="#2B4C7E" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrIndigo)" />
+      </g>
+      <g data-stage="4">
+      <path d="M866 228 C886 228 886 284 903 284" stroke="#B47B1B" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M866 228 C886 228 886 284 903 284" stroke="#B47B1B" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrOchre)" />
+      <path d="M866 328 C886 328 886 328 903 328" stroke="#9F3658" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M866 328 C886 328 886 328 903 328" stroke="#9F3658" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrPlum)" />
+      <path d="M866 428 C886 428 886 372 903 372" stroke="#2B4C7E" stroke-opacity=".16" stroke-width="14" fill="none" />
+      <path d="M866 428 C886 428 886 372 903 372" stroke="#2B4C7E" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrIndigo)" />
+      </g>
+      <g data-stage="5">
+      <path d="M726 184 V166 H1385 V188" fill="none" stroke="#586e61" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrMuted)"/>
+      <rect x="897" y="154" width="288" height="24" rx="4" fill="#F5F7F5" stroke="#ccd5cd"/>
+      <text id="setupSame" x="1041" y="170" text-anchor="middle"></text>
+      <path d="M1176 328 H1213" stroke="#0D7A5F" stroke-opacity=".16" stroke-width="18" fill="none" />
+      <path d="M1176 328 H1213" stroke="#0D7A5F" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrJade)" />
+      <path d="M1143 467 C1143 545 1153 607 1213 607" stroke="#0D7A5F" stroke-opacity=".16" stroke-width="18" fill="none" />
+      <path d="M1143 467 C1143 545 1153 607 1213 607" stroke="#0D7A5F" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrJade)" />
+      <rect x="903" y="526" width="218" height="26" rx="4" fill="#E3F4EE" stroke="#84C9B3"/>
+      <text x="1012" y="543" text-anchor="middle" style="fill:#0d755a">SAME FROZEN DETECTORS</text>
+      <path d="M1121 539 H1151" stroke="#84c9b3" stroke-width="1.25"/>
+      <path d="M866 685 C1000 685 1095 737 1213 737" stroke="#B47B1B" stroke-opacity=".16" stroke-width="18" fill="none" />
+      <path d="M866 685 C1000 685 1095 737 1213 737" stroke="#B47B1B" stroke-width="2.25" fill="none" class="flow-dash" marker-end="url(#arrOchre)" />
+      <rect x="910" y="649" width="263" height="26" rx="4" fill="#FBF4E4" stroke="#e6c889"/>
+      <text id="setupCross" x="1041.5" y="666" text-anchor="middle" style="fill:#865307"></text>
+      </g>
+    </svg>
+    <div id="setupMap"></div>
+    <footer>
+      <div class="options" id="walkthrough" role="group" aria-label="Reveal steps in the experiment">
+        <button data-step="0" aria-pressed="true">All</button>
+        <button data-step="1">1 · Models</button>
+        <button data-step="2">2 · Steering</button>
+        <button data-step="3">3 · Code</button>
+        <button data-step="4">4 · Training</button>
+        <button data-step="5">5 · Test</button>
+        <button id="setupPlay">▶ Play</button>
+      </div>
+      <strong>SUMI &amp; JADE · SLIDE 1 / 4</strong>
+    </footer>
+  </section>
+  <section id="s1" class="slide" aria-labelledby="title1" hidden>
     <header>
       <div>
         <h1 id="title1">Length and formatting help distinguish emotion from random steering</h1>
@@ -679,7 +904,7 @@ dialog a{color:var(--jade)}
         <button data-mixk="20">k = 20</button><button data-mixk="5">k = 5</button><button data-mixk="1">k = 1</button>
       </div>
     </header>
-    <div class="tabbar" aria-label="Slide one views">
+    <div class="tabbar" aria-label="Detection views">
       <div class="tabs options" role="group" aria-label="Experiments">
         <button data-view="main" aria-pressed="true">Detection</button>
         <button data-view="mix" aria-pressed="false">emotion vs (random + unsteered)</button>
@@ -789,7 +1014,7 @@ dialog a{color:var(--jade)}
       </div>
       <div class="summary jade"><span class="label">What it tests</span><span>How much can the detector recover from the shape of a code block without knowing which words or identifiers it contains?</span></div>
     </div>
-    <footer><span>Llama-3.1-8B-IT · Qwen2.5-7B-IT · First closed code block (L2), including comments and docstrings</span><strong>SUMI &amp; JADE · SLIDE 1 / 3</strong></footer>
+    <footer><span>Llama-3.1-8B-IT · Qwen2.5-7B-IT · First closed code block (L2), including comments and docstrings</span><strong>SUMI &amp; JADE · SLIDE 2 / 4</strong></footer>
   </section>
 
   <section id="s2" class="slide" aria-labelledby="title2" hidden>
@@ -804,7 +1029,7 @@ dialog a{color:var(--jade)}
       </div>
     </header>
     <div class="tabbar">
-      <div class="tabs options" role="group" aria-label="Slide two views">
+      <div class="tabs options" role="group" aria-label="Decoding views">
         <button data-decode="accuracy" aria-pressed="true">Four-way accuracy</button>
         <button data-decode="ranking" aria-pressed="false">Earlier pairwise ranking</button>
       </div>
@@ -867,7 +1092,7 @@ dialog a{color:var(--jade)}
     </div>
     <div class="summary jade"><span class="label">Result</span><span id="rankResult" aria-live="polite"></span></div>
     </div>
-    <footer><span id="rankFoot"></span><strong>SUMI &amp; JADE · SLIDE 2 / 3</strong></footer>
+    <footer><span id="rankFoot"></span><strong>SUMI &amp; JADE · SLIDE 3 / 4</strong></footer>
   </section>
 
   <section id="s3" class="slide" aria-labelledby="title3" hidden>
@@ -893,16 +1118,17 @@ dialog a{color:var(--jade)}
       <div class="card-note" id="readerNote"></div>
     </div>
     <div id="readerSummary" class="summary jade" hidden><span class="label">Result</span><span id="readerResult" aria-live="polite"></span></div>
-    <footer><span>L2 · 27 shared prompts · 20 answers per group · 95% prompt bootstrap intervals</span><strong>SUMI &amp; JADE · SLIDE 3 / 3</strong></footer>
+    <footer><span>L2 · 27 shared prompts · 20 answers per group · 95% prompt bootstrap intervals</span><strong>SUMI &amp; JADE · SLIDE 4 / 4</strong></footer>
   </section>
 </div>
 </main>
 
 <nav class="nav-bar" aria-label="Slide controls">
   <button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
-  <button data-slide="1" aria-current="page">1 · Transfer</button>
-  <button data-slide="2">2 · Decoding</button>
-  <button data-slide="3">3 · Zero-shot</button>
+  <button data-slide="1" aria-current="page">1 · Setup</button>
+  <button data-slide="2">2 · Transfer</button>
+  <button data-slide="3">3 · Decoding</button>
+  <button data-slide="4">4 · Zero-shot</button>
   <button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
   <span class="sep"></span>
   <button id="space" aria-pressed="false" title="Add one space after the zero-shot cue" hidden>+ Space</button>
@@ -1189,7 +1415,7 @@ function buildTokenRows(){
 function openView(v){
   if(v==='mix'&&view!=='mix')mixSize=k.slice(1);
   view=v;detection();
-  const target=v==='main'?'#1':'#1/'+v;
+  const target=v==='main'?'#2':'#2/'+v;
   if(location.hash!==target)history.replaceState(null,'',target);
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>openView(b.dataset.view));
@@ -1301,14 +1527,14 @@ function decoding(){
   select('decode',decodeView);
   $('rankingPanel').hidden=!showRank;
   $('accuracyPanel').hidden=$('accOptions').hidden=showRank;
-  $('space').hidden=current!==2||!showRank;
+  $('space').hidden=current!==3||!showRank;
   $('decodeMeasure').textContent=showRank?'L2 · Win rate · 50% chance':'L2 · Accuracy · 25% chance';
   if(!showRank)return accuracyTable();
   rankScores();
 }
 document.querySelectorAll('[data-decode]').forEach(b=>b.onclick=()=>{
   decodeView=b.dataset.decode;
-  history.replaceState(null,'',decodeView==='accuracy'?'#2':'#2/'+decodeView);
+  history.replaceState(null,'',decodeView==='accuracy'?'#3':'#3/'+decodeView);
   decoding();
 });
 document.querySelectorAll('[data-bagsize]').forEach(b=>b.onclick=()=>{
@@ -1384,7 +1610,7 @@ function readers(){
 }
 document.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>{
   readerView=b.dataset.read;
-  history.replaceState(null,'',readerView==='valence'?'#3':'#3/'+readerView);
+  history.replaceState(null,'',readerView==='valence'?'#4':'#4/'+readerView);
   readers();
 });
 $('showPrompt').onclick=()=>{
@@ -1401,7 +1627,7 @@ function readerMethods(){
   return '<h3>Matched code blocks</h3><p>Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct each read the first closed code block, including comments and docstrings. We keep blocks with zero emotion lexicon matches. The 27 previously examined prompts have eligible outputs for both generators in all five conditions. We exclude calm from the test.</p>'+
     '<h3>How we score tone</h3><p>We ask about tone without giving examples. For each snippet, we average each option’s log probability over all 24 orders. We keep every response, including “Not sure”. The Reader prompt button shows the full question. After averaging over 20 answers, “None” wins every group in every condition. AUROC instead uses continuous scores.</p>'+
     (control?'<h3>Random control</h3><p>We combine Positive and Negative with log-sum-exp, then subtract the same combination of None and Not sure. Each emotion group samples happy, afraid or desperation uniformly per prompt. Both steering comparisons use the same unsteered baseline. The paired difference subtracts the random AUROC from the emotion AUROC. We also compare emotion to random directly and average the two emotion comparisons for the equal-weight pooled control. Random steering uses an approximate KL adjustment, with residual differences in strength.</p>':
-    '<h3>Positive versus negative</h3><p>For zero-shot reading, we subtract the Negative score from the Positive score. For the matched supervised comparison, we take the happy logit minus the mean of the afraid and desperation logits. We use slide 2’s four-class ModernBERT models, trained with calm, and average AUROCs across three seeds. A fixed offset cancels out of this ranking.</p>'+
+    '<h3>Positive versus negative</h3><p>For zero-shot reading, we subtract the Negative score from the Positive score. For the matched supervised comparison, we take the happy logit minus the mean of the afraid and desperation logits. We use the four-class ModernBERT models from slide 3, trained with calm, and average AUROCs across three seeds. A fixed offset cancels out of this ranking.</p>'+
     '<p>Each method scores the same answers and group draws. We average the happy-versus-afraid and happy-versus-desperation AUROCs with equal weight. The difference is ModernBERT minus zero-shot. We chose this supervised comparison after inspecting the zero-shot results.</p>')+
     '<h3>How much evidence?</h3><p>Each of 2,000 overlapping groups per condition averages scores over 20 distinct prompts. We resample the 27 prompts together 1,000 times and use 95% percentile intervals. A resample can repeat a prompt. The intervals condition on the fitted models and omit adjustments for multiple tests. The test includes one positive vector per family, so a classifier could use effects specific to those vectors.</p>'+
     '<h3>AUROC and paired differences</h3>'+matchedReaders.map(r=>{
@@ -1419,7 +1645,7 @@ function earlierMethods(){
   const [[,,ab],[,,cd]]=results.detect[k];
   const data=results.readers[cue];
   const titles=['Cross-family steering classification','Earlier pairwise ranking on Qwen code'];
-  $('methodTitle').textContent=titles[current-1];
+  $('methodTitle').textContent=titles[current-2];
   const common='<h3>Scope</h3><p>These are exploratory results on a selected set of coding tasks. Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct generated up to 1,024 tokens. The code view keeps the first closed fenced block, including comments and docstrings. All reported intervals resample test prompts 10,000 times with the fitted models held fixed.</p>';
   const notes=[
     '<h3>What is balanced?</h3><p>Each block identifies the family used to train each detector and the family that generated the test code. We fit a separate binary classifier for each task. Eligible test prompts supply one answer for each emotion (afraid, calm, desperation and happy), one for each of four Gaussian directions and four unsteered answers. All detectors in a row see the same test samples and use identical groups of prompts. We mask lexicon hits, fit TF-IDF features on training prompts and choose the logistic regression penalty on validation prompts. Test prompts never enter training or model selection. For cross-family tests, we also hold out the entire target family.</p>'+
@@ -1449,9 +1675,9 @@ function earlierMethods(){
       '<p>The tokenizer preserves case and treats non-whitespace strings, line breaks, runs of at least two spaces and individual tabs as tokens. For example, <code>//</code> must occur as a standalone token. Comments and docstrings are included.</p>',
     rules:'<h3>Exact length and formatting rules</h3><p>We take the natural logarithm of 1 + character count, use Python splitlines() for the line count and divide the full character count by max(1, line count) for the third feature. Blank lines use strip(). We check for four leading spaces before stripping and for the listed comment markers after stripping. Individual character counts include every tab, space and straight quotation mark.</p><p>The three character-type counts use isupper(), isdigit(), and the complement of isalnum() or isspace(). These features overlap. We standardize on each source training split and fit class-balanced logistic regression with C = 1.</p>',
   };
-  if(current===1)$('methodTitle').textContent={main:'Cross-family steering classification',tokens:'Shared TF-IDF features',rules:'Length and formatting'}[view];
-  $('methodsBody').innerHTML=(current===1?detail[view]:'')+notes[current-1]+common+'<p><a href="/steering_slides/#1">Earlier cross-family experiment ↗</a></p>';
-  if(current===1&&view==='mix'){
+  if(current===2)$('methodTitle').textContent={main:'Cross-family steering classification',tokens:'Shared TF-IDF features',rules:'Length and formatting'}[view];
+  $('methodsBody').innerHTML=(current===2?detail[view]:'')+notes[current-2]+common+'<p><a href="/steering_slides/#1">Earlier cross-family experiment ↗</a></p>';
+  if(current===2&&view==='mix'){
     $('methodTitle').textContent='emotion vs (random + unsteered)';
     $('methodsBody').innerHTML=
       '<h3>One model per detector, source family and rotation</h3><p>Each training prompt contributes four emotion examples (afraid, calm, desperation and happy), four unsteered examples and four examples from fixed Gaussian directions. We double the weight of each emotion example to balance the classes. Training, validation and test prompts are disjoint. Cross-family tests hold out the target family.</p>'+
@@ -1463,38 +1689,136 @@ function earlierMethods(){
   }
 }
 function methods(){
-  if(current===3){
+  if(current===1){
+    stopWalk();
+    $('methodTitle').textContent='Experimental setup';
+    $('methodsBody').innerHTML=setupNotes();
+  }else if(current===4){
     $('methodTitle').textContent=readerView==='controls'?'Zero-shot steering controls':'Zero-shot and supervised valence';
     $('methodsBody').innerHTML=readerMethods();
-  }else if(current===2&&decodeView!=='ranking'){
+  }else if(current===3&&decodeView!=='ranking'){
     $('methodTitle').textContent='Four-way classification accuracy';
     $('methodsBody').innerHTML=accuracyNotes();
   }else earlierMethods();
   $('notes').showModal();
   $('notes').scrollTop=0;
 }
+// Counts before matching come from the L2 archives. Split ranges are for the eight mixed-control rotations.
+const setupModels={"Llama":{"model":"Llama-3.1-8B-IT","layer":19,"emo":0.5,"rand":0.575,"blocks":5572,"train":"69–71","val":"23–24","test":"25–27"},"Qwen":{"model":"Qwen2.5-7B-IT","layer":16,"emo":0.06,"rand":0.075,"blocks":5567,"train":"72","val":"23–24","test":"27"}};
+let trainFamily='Llama',step=0,walkTimer;
+function drawSetup(){
+  const from=trainFamily,to=from==='Llama'?'Qwen':'Llama';
+  const a=setupModels[from],b=setupModels[to];
+  select('route',from);
+  $('introSub').textContent='Train on '+from+' code to distinguish emotion steering from random steering and unsteered output. Test both models on held-out prompts.';
+  $('setupSame').textContent=a.test+' HELD-OUT '+from.toUpperCase()+' PROMPTS';
+  $('setupCross').textContent=b.test+' HELD-OUT '+to.toUpperCase()+' PROMPTS';
+  const part=(n,x,w,title,content)=>'<div class="setupPart" style="--x:'+x+';--width:'+w+'" data-stage="'+n+'"><h2>0'+n+' / '+title+'</h2>'+content+'</div>';
+  const node=(y,h,cl,body,row=0)=>'<div class="setupBox '+cl+'" style="--y:'+y+';--h:'+h+';--row:'+row+'">'+body+'</div>';
+  const tag=s=>'<span class="tag">'+s+'</span>';
+  const models=[a,b].map((model,i)=>node(i?580:238,180,'sourceNode '+(i?'gold':'blue'),
+    tag(i?'Model B · Test only':'Model A · Train + test')+
+    '<h3>'+model.model+'</h3><p class="tiny">Steer after block '+model.layer+'</p>'+
+    '<p>127 coding prompts<br>'+model.blocks.toLocaleString('en-US')+' extracted L2 blocks</p>')).join('');
+  function branches(model,i){
+    const cls='steeringNode '+(i?'tgt ':'src '),offset=i?342:0;
+    return node(184+offset,88,cls+'gold',tag('Emotion <b>· α = '+model.emo+'</b>')+
+      '<p>Afraid, calm, desperation and happy</p>',3)+
+      node(284+offset,88,cls+'plum',tag('Random <b>· α = '+model.rand+'</b>')+
+      '<p>4 Gaussian directions<br>Approximate KL match</p>',4)+
+      node(384+offset,88,cls+'blue',tag('Unsteered <b>· α = 0</b>')+
+      '<p>No activation added<br>Same coding prompts</p>',5);
+  }
+  const code=node(184,88,'sampleNode gold','<h3>Emotion steering</h3><p>One answer per emotion<br>4 code blocks per prompt</p>')+
+    node(284,88,'sampleNode plum','<h3>Random steering</h3><p>One answer per direction<br>4 code blocks per prompt</p>')+
+    node(384,88,'sampleNode blue','<h3>Unsteered baseline</h3><p>4 answers to the same prompt</p>')+
+    node(552,236,'extractNode gold',tag('L2 · Both models')+'<h3>Extract the code</h3>'+
+      '<p>Keep the first closed code block, including comments and docstrings.</p>'+
+      '<p>Mask emotion words. Each round requires all 12 blocks per prompt.</p>');
+  const fit=node(189,278,'fitNode jade',tag('Train on '+from+' only')+
+    '<h3>Emotion vs.<br>(random + unsteered)</h3>'+
+    '<div class="weightRule" aria-hidden="true"><i></i><i></i><i></i></div>'+
+    '<p>Training weights<br>50% emotion, 25% random,<br>25% unsteered</p>'+
+    '<p class="tiny">'+a.train+' training prompts<br>'+a.val+' validation prompts</p>'+
+    '<span class="frozen">Freeze each detector</span>');
+  function holdout(target,i){
+    const key=from+'-'+target, row=mixed[key].ALL[20].A1;
+    const stats=['TF-IDF','ModernBERT','BERT shuffled','Length &amp; format'].map((name,j)=>{
+      const [score,lo,hi]=row[j];
+      return '<div title="95% prompt interval '+fmt(lo)+' to '+fmt(hi)+'"><dt>'+name+'</dt><dd>'+fmt(score)+'</dd></div>';
+    }).join('');
+    return node(i?533:191,274,'testNode '+(i?'jade':'blue'),tag(i?'Cross-family test':'Same-family test')+
+      '<h3>'+from+' → '+target+' <small>k = 20</small></h3><dl class="setupStats">'+stats+'</dl>'+
+      '<p>AUROC · 0.500 chance</p><p class="mobileOnly">'+setupModels[target].test+' held-out prompts</p>');
+  }
+  $('setupMap').innerHTML=part(1,46,240,'Generators',models)+
+    part(2,326,220,'Steering conditions','<span class="mobileOnly minor">'+from+'</span><span class="mobileOnly minor">'+to+'</span>'+branches(a,0)+branches(b,1))+
+    part(3,586,280,'Build the L2 dataset',code)+part(4,906,270,'Train detectors',fit)+
+    part(5,1216,338,'Held-out evaluation',holdout(from,0)+holdout(to,1));
+  reveal(step);
+}
+function reveal(n){
+  step=n;
+  select('step',String(n));
+  document.querySelectorAll('#intro [data-stage]').forEach(el=>el.classList.toggle('pending',n>0&&Number(el.dataset.stage)>n));
+}
+function stopWalk(){
+  clearInterval(walkTimer);
+  walkTimer=null;
+  $('setupPlay').textContent='▶ Play';
+}
+document.querySelectorAll('[data-route]').forEach(btn=>btn.onclick=()=>{
+  trainFamily=btn.dataset.route;
+  drawSetup();
+});
+document.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>{stopWalk();reveal(Number(btn.dataset.step))});
+$('setupPlay').onclick=()=>{
+  if(walkTimer)return stopWalk();
+  reveal(1);
+  $('setupPlay').textContent='Ⅱ Pause';
+  walkTimer=setInterval(()=>{
+    reveal(step+1);
+    if(step>=5)stopWalk();
+  },1400);
+};
+function setupNotes(){
+  return '<h3>What the detectors see</h3><p>The diagram follows the blue rows on slide 2. The positive class is emotion steering. The control class pools random steering and unsteered code in equal proportions. Detectors use code alone. We withhold the prompt, generator name, steering vector and activation values.</p>'+
+    '<h3>Where the counts come from</h3><p>Each model generated 13,200 replies across 300 neutral prompts. Each prompt has 32 emotion-steered answers (8 per direction), 8 unsteered answers and 4 random-steered answers. Generation is capped at 1,024 new tokens. We focus on the 127 coding prompts. Of 5,588 possible blocks per family, 5,572 Llama and 5,567 Qwen blocks passed extraction before matching.</p>'+
+    '<p>L2 keeps the first closed code fence, including comments and docstrings. We mask matches to a 208-entry emotion lexicon. The coding pool contains 75 training, 24 validation and 28 test prompts. The same task always belongs to the same split across both families.</p>'+
+    '<h3>Why prompt counts vary</h3><p>Each of eight rotations takes a different sample from each emotion, reusing the same four random and first four unsteered answers. A prompt needs all twelve blocks for that rotation. Llama retains 69–71 training, 23–24 validation and 25–27 test prompts. Qwen retains 72 training, 23–24 validation and 27 test prompts. Test sets can differ after filtering.</p>'+
+    '<h3>How close is the random control?</h3><p>We inject the direction after block 19 in Llama and block 16 in Qwen, numbering blocks from zero. We adjust the random steering coefficient to approximate the change in next-token probabilities from emotion steering. The full-reply KL audit covers two of four Gaussian directions. Random and emotion KL were 0.061 and 0.065 nats per token for Llama, and 0.059 and 0.065 for Qwen. A strength difference remains.</p>'+
+    '<h3>Training and transfer</h3><p>Each rotation fits a TF-IDF logistic regression, ModernBERT-base and a logistic regression using 16 length and formatting features. We double the training weight of emotion examples to balance the two classes. BERT shuffled uses the intact model with shuffled test tokens. We freeze all detectors before testing within and across families.</p>'+
+    '<h3>What the scores measure</h3><p>We average margins across 20 distinct prompts per group and compare 2,000 emotion groups against 1,000 all-random and 1,000 all-unsteered groups. Numbers are mean AUROCs over eight rotations. Groups overlap and the rotations reuse prompts. Go to <a href="#2/mix">the pooled control breakdown</a> for individual controls and 95% prompt bootstrap intervals.</p>';
+}
 function render(){
   const [slide,part]=location.hash.slice(1).split('/');
   current=Number(slide);
-  if(![1,2,3].includes(current)) current=1;
-  if(current===1){
+  // Keep links to the previous three-slide deck's detail views working.
+  const legacy={'1':['mix','tokens','rules','shuffle','replay'],'2':['ranking','raw','centered'],'3':['gap','controls']};
+  if(legacy[current]?.includes(part)){
+    current++;
+    history.replaceState(null,'','#'+current+'/'+part);
+  }
+  if(![1,2,3,4].includes(current))current=1;
+  if(current!==1){stopWalk();reveal(0)}
+  if(current===2){
     view=['mix','tokens','rules'].includes(part)?part:'main';
-    if(part==='replay'||part==='shuffle')history.replaceState(null,'','#1');
+    if(part==='replay'||part==='shuffle')history.replaceState(null,'','#2');
     detection();
   }
-  document.querySelectorAll('.slide').forEach(s=>s.hidden=s.id!=='s'+current);
+  document.querySelectorAll('.slide').forEach((s,i)=>s.hidden=i+1!==current);
   document.querySelectorAll('[data-slide]').forEach(b=>{
     if(Number(b.dataset.slide)===current)b.setAttribute('aria-current','page');
     else b.removeAttribute('aria-current');
   });
   $('prev').disabled=current===1;
-  $('next').disabled=current===3;
-  if(current===2){
+  $('next').disabled=current===4;
+  if(current===3){
     decodeView=part==='ranking'?'ranking':'accuracy';
-    if(part&&decodeView==='accuracy')history.replaceState(null,'','#2');
+    if(part&&decodeView==='accuracy')history.replaceState(null,'','#3');
     decoding();
   }else $('space').hidden=true;
-  if(current===3){
+  if(current===4){
     readerView=['controls','gap'].includes(part)?part:'valence';
     readers();
   }
@@ -1503,7 +1827,7 @@ function render(){
   document.querySelector('.viewport').scrollTop=0;
   window.scrollTo(0,0);
 }
-function go(n){if(n>=1&&n<=3)location.hash=String(n)}
+function go(n){if(n>=1&&n<=4)location.hash=String(n)}
 async function fullscreen(){
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
   catch{$('fs').hidden=true}
@@ -1527,17 +1851,17 @@ addEventListener('keydown',e=>{
   if(e.target.matches('select,input'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}
-  if(/^[123]$/.test(e.key))go(Number(e.key));
+  if(/^[1234]$/.test(e.key))go(Number(e.key));
   if(e.key.toLowerCase()==='f'&&document.fullscreenEnabled)fullscreen();
   if(e.key.toLowerCase()==='m')methods();
-  if(e.key.toLowerCase()==='k'&&current===2&&decodeView!=='ranking'){bagSize=bagSize==='20'?'1':'20';decoding()}
-  if(e.key.toLowerCase()==='k'&&current===1){
+  if(e.key.toLowerCase()==='k'&&current===3&&decodeView!=='ranking'){bagSize=bagSize==='20'?'1':'20';decoding()}
+  if(e.key.toLowerCase()==='k'&&current===2){
     if(view==='mix')mixSize=({'20':'5','5':'1','1':'20'})[mixSize];
     else k=k==='k20'?'k1':'k20';
     detection();
   }
 });
-detection();decoding();readers();render();
+drawSetup();detection();decoding();readers();render();
 </script>
 </body>
 </html>
