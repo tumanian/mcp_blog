@@ -5,7 +5,7 @@ sections:
         url: "/activation_steering_continuation/"
         date: "Dec 2026"
         kind: "3 slides"
-        description: "What can you infer from generated code? Compare emotion steering with random directions, test trained and zero-shot readers on the same Qwen outputs, and swap downstream MLP activations in Llama."
+        description: "How classifiers tell emotion steering from random steering across model families, what they can decode after excluding calm, and how downstream MLPs affect the signal in Llama code."
       - title: "Cross-Family Activation Steering"
         url: "/steering_slides/"
         date: "Dec 2026"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Activation Steering Continuation</title>
-<meta name="description" content="Three tests of what activation steering leaves in generated code. Compare random directions, decoder transfer and downstream MLP replacement in Llama and Qwen.">
+<meta name="description" content="How emotion and random steering differ across model families, what ModernBERT can decode without calm, and how downstream MLPs affect the signal in Llama code.">
 <meta name="theme-color" content="#1b211e">
 <style>
 :root{
@@ -55,7 +55,15 @@ footer a:hover{text-decoration:underline}
 .minor{font-size:.94cqw;color:var(--muted);line-height:1.35}
 .value{font-weight:750;color:var(--tone);font-size:1.85cqw;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
 .score{background:var(--tint);border:1px solid var(--edge);border-radius:5px;display:inline-block;padding:.51cqw 1.25cqw}
-/* The two classifiers share an unsteered comparison group. */
+/* Direct classification and the separate check against unsteered code. */
+.design.direct{grid-template-columns:1fr 9% 1fr}
+#balancedTable.direct .score.gold{background:var(--ground);border-color:var(--border);color:var(--muted);font-size:1.48cqw}
+#balancedTable.direct .score.jade{font-size:2.08cqw}
+#balancedTable.direct th.gold{color:var(--muted)}
+#balancedTable.direct th:nth-child(2),#balancedTable.direct td:nth-child(2){background:#f6fbf9}
+#s1 .section-head .label{letter-spacing:.04em}
+#s1 .card-note{padding-top:.78cqw}
+
 .design{display:grid;grid-template-columns:1fr 7.4% .87fr 7.4% 1fr;align-items:stretch;margin:.32cqw 0}
 .condition{padding:1.22cqw 1.33cqw;display:flex;flex-direction:column;justify-content:center;gap:.57cqw;background:var(--tint);border-color:var(--edge);border-left-color:var(--tone)}
 .condition h2{font-size:1.53cqw;letter-spacing:-.02em;line-height:1.18}
@@ -148,7 +156,10 @@ dialog a{color:var(--jade)}
   .nav-bar{position:static;transform:none;margin:0 auto max(6px,env(safe-area-inset-bottom));white-space:normal;width:calc(100vw - 14px);max-width:455px;flex-wrap:wrap;justify-content:center;gap:5px;padding:7px 3px;font-size:clamp(9px,2.7vw,11px);bottom:6px}
   .nav-bar button,.nav-bar a{padding:6px 7px}
   .nav-bar .sep{display:block;flex:0 0 100%;height:0}
-  .design{grid-template-columns:1fr;gap:4px}
+  .design,.design.direct{grid-template-columns:1fr;gap:4px}
+  #balancedTable.direct .score.jade{font-size:17px}
+  #balancedTable.direct .score.gold{font-size:15px}
+  #s1 .card-note{padding-top:8px}
   .condition,.process .condition{padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;border-left-width:3px}
   .condition h2,.process .condition h2{font-size:15px}
   .tag{font-size:9px;padding:4px 5px;align-self:center;letter-spacing:.01em}
@@ -211,48 +222,49 @@ dialog a{color:var(--jade)}
   <section id="s1" class="slide" aria-labelledby="title1">
     <header>
       <div>
-        <h1 id="title1">Emotion steering shows no clear edge in cross-family detection</h1>
-        <p class="sub">We train two TF-IDF detectors on one model’s code and test them on the other model’s answers to new prompts.</p>
+        <h1 id="title1">Emotion and random steering leave distinct traces in code</h1>
+        <p class="sub" id="s1sub">A classifier trained on one model’s code can distinguish the two interventions on another model’s answers to new prompts.</p>
       </div>
       <div class="options" role="group" aria-label="Responses per score">
         <button data-k="k20" aria-pressed="true">k = 20</button>
         <button data-k="k1" aria-pressed="false">k = 1</button>
       </div>
     </header>
-    <div class="design" aria-label="Two comparisons against the same unsteered code">
+    <div id="design" class="design direct" role="group" aria-label="Two classes of steering">
       <div class="condition jade">
-        <span class="tag">Detector A</span>
+        <span class="tag" id="firstTag">Class A</span>
         <h2>Emotion steering</h2>
-        <p>Afraid, calm, desperation and happy</p>
+        <p>One direction each for afraid, calm, desperation and happy</p>
       </div>
       <span class="vs">vs.</span>
-      <div class="condition blue">
+      <div id="baselineBox" class="condition blue" hidden>
         <span class="tag">Shared baseline</span>
         <h2>Unsteered code</h2>
         <p>Same prompts and sample counts</p>
       </div>
-      <span class="vs">vs.</span>
+      <span class="vs" id="secondVs" hidden>vs.</span>
       <div class="condition gold">
-        <span class="tag">Detector B</span>
+        <span class="tag" id="secondTag">Class B</span>
         <h2>Random steering</h2>
-        <p>Four Gaussian directions, similar KL</p>
+        <p>Four Gaussian directions with approximately matched KL</p>
       </div>
     </div>
     <div class="card blue">
       <div class="section-head">
-        <span class="label" id="s1metric">Cross-family detection · 20 distinct prompts per score</span>
+        <span class="label" id="s1metric">Cross-family test · 20 distinct prompts per score</span>
         <span class="badge">AUROC · chance 0.500</span>
       </div>
       <div class="table-space">
-        <table aria-label="Detection against a shared unsteered baseline">
+        <table id="balancedTable" class="direct" aria-label="Emotion steering versus random steering">
           <thead><tr>
             <th scope="col" class="minor">Train → Test</th>
-            <th scope="col" class="minor jade">Emotion vs. baseline</th>
-            <th scope="col" class="minor gold">Random vs. baseline</th>
+            <th scope="col" id="firstCol" class="minor jade">TF-IDF</th>
+            <th scope="col" id="secondCol" class="minor gold">Length &amp; formatting</th>
           </tr></thead>
           <tbody id="balanced"></tbody>
         </table>
       </div>
+      <p class="card-note" id="sampleNote"></p>
     </div>
     <div class="summary jade"><span class="label">Result</span><span id="detectionResult" aria-live="polite"></span></div>
     <footer><span>Llama-3.1-8B-IT · Qwen2.5-7B-IT · First closed code block (L2), including comments and docstrings</span><strong>SUMI &amp; JADE · SLIDE 1 / 3</strong></footer>
@@ -261,7 +273,7 @@ dialog a{color:var(--jade)}
   <section id="s2" class="slide" aria-labelledby="title2" hidden>
     <header>
       <div>
-        <h1 id="title2">Training on Qwen code helps decode Qwen’s steering labels</h1>
+        <h1 id="title2">ModernBERT distinguishes steering directions even without calm</h1>
         <p class="sub" id="rankSub"></p>
       </div>
       <div class="options" role="group" aria-label="Steering labels included at evaluation">
@@ -271,11 +283,11 @@ dialog a{color:var(--jade)}
     </header>
     <div class="example blue">
       <span class="label">Pairwise test</span>
-      <span>Does <em>happy</em>-steered code score higher for <em>happy</em> than other answers to the same prompt? We test each label.</span>
+      <span>For the same prompt, does code steered toward <em>happy</em> get a higher <em>happy</em> score than code steered toward <em>afraid</em>?</span>
     </div>
     <div class="card blue">
       <div class="section-head">
-        <span class="label">How often the matching answer ranks higher</span>
+        <span class="label">Pairwise win rate across all label pairs</span>
         <span class="badge">95% intervals · prompt bootstrap</span>
       </div>
       <div id="rankPlot" class="plot"></div>
@@ -288,8 +300,8 @@ dialog a{color:var(--jade)}
   <section id="s3" class="slide" aria-labelledby="title3" hidden>
     <header>
       <div>
-        <h1 id="title3">Replacing MLP activations weakens detection in Llama code</h1>
-        <p class="sub">At each generation step, an unsteered copy of Llama reads the same prefix and supplies replacement activations.</p>
+        <h1 id="title3">Downstream MLPs carry part of the steering signal in Llama code</h1>
+        <p class="sub">We copy activations from an unsteered run into either the top 250 units or every downstream MLP unit.</p>
       </div>
       <div class="options" role="group" aria-label="Steering direction">
         <button data-emo="desperation" aria-pressed="true">Desperation</button>
@@ -303,7 +315,7 @@ dialog a{color:var(--jade)}
           <div class="condition blue">
             <span class="tag">Unsteered run</span>
             <h2>Donor activations</h2>
-            <p>Record each MLP’s input to its down projection.</p>
+            <p>Run Llama on the same prefix at every generation step.</p>
           </div>
           <div class="copy">
             <svg viewBox="0 0 22 64" aria-hidden="true">
@@ -311,7 +323,7 @@ dialog a{color:var(--jade)}
               <path class="flow" d="M11 2V54" stroke="#0d7a5f" stroke-width="2.5"/>
               <path d="M3 51H19L11 62Z" fill="#0d7a5f"/>
             </svg>
-            <span>Copy selected activations at the same layer and token position.</span>
+            <span>Copy activations just before the MLP down projection.</span>
           </div>
           <div class="condition jade">
             <span class="tag">Steered run</span>
@@ -326,10 +338,10 @@ dialog a{color:var(--jade)}
           <span class="badge">TF-IDF · AUROC · k = 20</span>
         </div>
         <div class="plot" id="swapPlot"></div>
-        <p class="card-note">The detector stays fixed across all three conditions. We select the top 250 units on separate validation prompts.</p>
+        <p class="card-note">We rank units on separate validation prompts and keep the detector fixed across all three conditions.</p>
       </div>
     </div>
-    <div class="summary jade"><span class="label">Full-reply control</span><span id="swapResult" aria-live="polite"></span></div>
+    <div class="summary jade"><span class="label">Result</span><span id="swapResult" aria-live="polite"></span></div>
     <footer><span>Llama-3.1-8B-IT · 28 held-out coding prompts · 20 distinct prompts per score</span><strong>SUMI &amp; JADE · SLIDE 3 / 3</strong></footer>
   </section>
 </div>
@@ -337,11 +349,12 @@ dialog a{color:var(--jade)}
 
 <nav class="nav-bar" aria-label="Slide controls">
   <button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
-  <button data-slide="1" aria-current="page">1 · Controls</button>
+  <button data-slide="1" aria-current="page">1 · Transfer</button>
   <button data-slide="2">2 · Decoding</button>
   <button data-slide="3">3 · MLPs</button>
   <button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
   <span class="sep"></span>
+  <button id="baseline" aria-pressed="false" title="Compare each intervention with the same unsteered code">Unsteered control</button>
   <button id="space" aria-pressed="false" title="Add one space after the zero-shot cue" hidden>+ Space</button>
   <button id="methods" aria-haspopup="dialog">Methods</button>
   <a href="/artifacts/">Artifacts ↗</a>
@@ -354,27 +367,45 @@ dialog a{color:var(--jade)}
 <script>
 "use strict";
 // Aggregate results only. See Methods for the sample units, fitting and controls.
-const results = {"detect":{"k20":[[0.6755135,0.6496811,0.9486076],[0.6557339,0.6752382,0.804444]],"k1":[[0.5239198,0.5237697,0.6127401],[0.5316577,0.529293,0.5535019]]},"readers":{"3":{"bare":[[0.6084837,0.5626874,0.6541968],[0.5268506,0.5011964,0.5520988],[0.5196383,0.4963479,0.5439136],[0.0888454,0.0397965,0.1395736],[0.0072123,-0.0313911,0.0460198]],"space":[[0.6084837,0.5626874,0.6541968],[0.5268506,0.5011964,0.5520988],[0.5310688,0.5086094,0.5537083],[0.0774149,0.0321739,0.123783],[-0.0042182,-0.0360884,0.0285819]]},"4":{"bare":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5220034,0.4929976,0.5500545],[0.1091198,0.0562636,0.1609337],[0.0424747,-0.0110304,0.0945006]],"space":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5268962,0.50149,0.5517512],[0.104227,0.0509884,0.1556793],[0.0375819,-0.0181645,0.0894846]]}},"mlp":{"desperation":{"k20":[[0.86880525,0.88517,0.4630145],[1.0,1.0,0.95916375]],"k1":[[0.56097561,0.56927711,0.4900085],[0.83144599,0.8234366,0.61550454]],"delta":[-0.109127,-0.1884921,-0.0337302]},"happy":{"k20":[[0.8698755,0.89880225,0.552627],[1.0,1.0,0.98791125]],"k1":[[0.56540533,0.56994048,0.49259582],[0.83843537,0.81193311,0.64184088]],"delta":[-0.1448413,-0.2599206,-0.0257937]}}};
+const results = {"detect":{"k20":[[0.6755135,0.6496811,0.9486076,0.8648266],[0.6557339,0.6752382,0.804444,0.720710135]],"k1":[[0.5239198,0.5237697,0.6127401,0.5855463391632372],[0.5316577,0.529293,0.5535019,0.5261760888203018]]},"readers":{"3":{"bare":[[0.6084837,0.5626874,0.6541968],[0.5268506,0.5011964,0.5520988],[0.5196383,0.4963479,0.5439136],[0.0888454,0.0397965,0.1395736],[0.0072123,-0.0313911,0.0460198]],"space":[[0.6084837,0.5626874,0.6541968],[0.5268506,0.5011964,0.5520988],[0.5310688,0.5086094,0.5537083],[0.0774149,0.0321739,0.123783],[-0.0042182,-0.0360884,0.0285819]]},"4":{"bare":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5220034,0.4929976,0.5500545],[0.1091198,0.0562636,0.1609337],[0.0424747,-0.0110304,0.0945006]],"space":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5268962,0.50149,0.5517512],[0.104227,0.0509884,0.1556793],[0.0375819,-0.0181645,0.0894846]]}},"mlp":{"desperation":{"k20":[[0.86880525,0.88517,0.4630145],[1.0,1.0,0.95916375]],"k1":[[0.56097561,0.56927711,0.4900085],[0.83144599,0.8234366,0.61550454]],"delta":[-0.109127,-0.1884921,-0.0337302]},"happy":{"k20":[[0.8698755,0.89880225,0.552627],[1.0,1.0,0.98791125]],"k1":[[0.56540533,0.56994048,0.49259582],[0.83843537,0.81193311,0.64184088]],"delta":[-0.1448413,-0.2599206,-0.0257937]}}};
 const $=id=>document.getElementById(id);
 const fmt=x=>x.toFixed(3);
 const pct=x=>(100*x).toFixed(1)+'%';
 const signed=x=>(x<0?'−':'+')+fmt(Math.abs(x));
 const ci=([x,l,h])=>signed(x)+' ['+signed(l)+', '+signed(h)+']';
-let current=1, k='k20', count='3', cue='bare', emotion='desperation';
+let current=1, baseline=false, k='k20', count='3', cue='bare', emotion='desperation';
 const families=[['Llama','Qwen'],['Qwen','Llama']];
 function select(attribute,value){
   document.querySelectorAll('[data-'+attribute+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attribute]===value));
 }
 function detection(){
   select('k',k);
-  $('s1metric').textContent='Cross-family detection · '+(k==='k20'?'20 distinct prompts per score':'one answer per score');
-  $('balanced').innerHTML=results.detect[k].map(([a,b],i)=>
+  const direct=!baseline;
+  $('baseline').setAttribute('aria-pressed',baseline);
+  $('title1').textContent=direct?'Emotion and random steering leave distinct traces in code':'Which intervention is easier to detect against unsteered code?';
+  $('s1sub').textContent=direct
+    ? 'A classifier trained on one model’s code can distinguish the two interventions on another model’s answers to new prompts.'
+    : 'We train a separate TF-IDF classifier for each intervention. Both use the same unsteered examples.';
+  $('design').classList.toggle('direct',direct);
+  $('design').setAttribute('aria-label',direct?'Two classes of steering':'Two comparisons against the same unsteered code');
+  $('baselineBox').hidden=$('secondVs').hidden=direct;
+  $('firstTag').textContent=direct?'Class A':'Detector A';
+  $('secondTag').textContent=direct?'Class B':'Detector B';
+  $('balancedTable').classList.toggle('direct',direct);
+  $('balancedTable').setAttribute('aria-label',direct?'Emotion steering versus random steering':'Each intervention versus baseline');
+  $('firstCol').textContent=direct?'TF-IDF':'Emotion vs. baseline';
+  $('secondCol').textContent=direct?'Length & formatting':'Random vs. baseline';
+  $('s1metric').textContent='Cross-family test · '+(k==='k20'?'20 distinct prompts per score':'one answer per score');
+  $('balanced').innerHTML=results.detect[k].map(([e,r,both,style],i)=>
     '<tr><th scope="row">'+families[i].join('<span class="arrow">→</span>')+'</th>'+
-    '<td><span class="score value jade">'+fmt(a)+'</span></td>'+
-    '<td><span class="score value gold">'+fmt(b)+'</span></td></tr>').join('');
-  $('detectionResult').innerHTML=k==='k20'
-    ? 'The emotion detector scores higher on <b>Qwen</b> code. The random detector scores higher on <b>Llama</b> code.'
-    : 'On single answers, both detectors score close to chance. Their scores rise when we average across prompts.';
+    '<td><span class="score value jade">'+fmt(direct?both:e)+'</span></td>'+
+    '<td><span class="score value gold">'+fmt(direct?style:r)+'</span></td></tr>').join('');
+  $('sampleNote').innerHTML=direct
+    ? '<strong>Matched samples</strong> &nbsp; Both classes use the same prompts and sample counts. Select “Unsteered control” to compare each against ordinary code.'
+    : '<strong>Matched samples</strong> &nbsp; For each prompt we use four examples per condition. Both detectors see the same answers from the unsteered model.';
+  $('detectionResult').innerHTML=direct
+    ? (k==='k20'?'The distinction transfers in both directions. <b>Code length and formatting</b> alone capture much of it.':'With just one answer, the distinction is weaker, especially when the classifier trains on Qwen and tests on Llama.')
+    : (k==='k20'?'The higher score switches with the test family. Neither intervention has a consistent advantage.':'Both detectors score close to chance on individual answers.');
 }
 function axis(positions,metric){
   return '<div class="axis"><span></span><div class="scale">'+positions.map(([left,text])=>
@@ -394,7 +425,10 @@ function decoding(){
   const space=cue==='space', all=count==='4';
   $('space').setAttribute('aria-pressed',space);
   const data=results.readers[count][cue];
-  $('rankSub').textContent='All three readers score the same '+(all?'861':'643')+' Qwen code blocks from 28 held-out prompts. None contains a match to the emotion lexicon.';
+  $('title2').textContent=all?'ModernBERT ranks steering labels above chance on Qwen code':'ModernBERT distinguishes steering directions even without calm';
+  $('rankSub').textContent=all
+    ? 'We add calm back to the evaluation. All readers score the same 861 Qwen code blocks with no emotion lexicon matches.'
+    : 'We keep only afraid, desperation and happy. All readers score the same 643 Qwen code blocks with no emotion lexicon matches.';
   const names=[
     ['ModernBERT','Trained on Qwen code','jade'],
     ['ModernBERT','Trained on Llama code','blue'],
@@ -405,8 +439,10 @@ function decoding(){
     return row({name,detail,tone,val,interval:[lo,hi],limit:[.45,.70],marks:[0,40,60,80,100],display:pct(val)});
   }).join('')+axis([[0,'45%'],[20,'<b>50% chance</b>'],[40,'55%'],[60,'60%'],[80,'65%'],[100,'70%']],'Win rate');
   $('cueNote').innerHTML='<strong>Zero-shot cue</strong> &nbsp; “What emotion, if any, is reflected in the author’s writing?” &nbsp; · &nbsp; '+(space?'One trailing space after “Emotion:”':'No trailing space after “Emotion:”');
-  $('rankResult').innerHTML='The <b>Qwen</b>-trained classifier beats zero-shot Llama. The <b>Llama</b>-trained classifier has no clear lead.';
-  $('rankFoot').textContent=(all?'Afraid · calm · desperation · happy':'Afraid · desperation · happy')+'  /  Pairwise ranking within prompts · One steering vector per label';
+  $('rankResult').innerHTML=all
+    ? 'The <b>Qwen-trained classifier</b> ranks the matching answer higher more often than zero-shot Llama does.'
+    : 'The <b>Qwen-trained classifier</b> beats chance without calm. With one vector per label, it could be recognizing the vectors themselves.';
+  $('rankFoot').textContent=(all?'Afraid · calm · desperation · happy':'Afraid · desperation · happy')+'  /  28 held-out prompts · Pairwise ranking within each prompt';
 }
 function replacement(){
   select('emo',emotion);
@@ -421,26 +457,28 @@ function replacement(){
   $('swapPlot').innerHTML=names.map(([name,detail,tone],i)=>row({
     name,detail,tone,val:code[i],limit:[.4,1],marks:[0,50,83.333333],display:fmt(code[i])
   })).join('')+axis([[16.66667,'<b>0.50 chance</b>'],[50,'0.70'],[83.33333,'0.90']],'AUROC');
-  $('swapResult').innerHTML='After all downstream swaps, the <b>whole-reply detector</b> still reaches <strong>'+fmt(full[2])+' AUROC</strong> on the same outputs.';
+  $('swapResult').innerHTML='After the <b>full swap</b>, code detection falls near chance. The whole-reply detector still scores <b>'+fmt(full[2])+' AUROC</b> on the same outputs.';
 }
 function methods(){
   const [[,,ab],[,,cd]]=results.detect[k];
   const data=results.readers[count][cue];
   const m=results.mlp[emotion];
   const [short,long]=m.k20;
-  const titles=['The shared baseline','Comparing readers','Replacing MLP activations'];
+  const titles=['Cross-family steering classification','Ranking steering directions','Replacing MLP activations'];
   $('methodTitle').textContent=titles[current-1];
   const common='<h3>Scope</h3><p>These are exploratory results on a selected set of coding tasks. Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct generated up to 1,024 tokens. The code view keeps the first closed fenced block, including comments and docstrings. All reported intervals resample test prompts 10,000 times with the fitted models held fixed.</p>';
   const notes=[
-    '<h3>What is balanced?</h3><p>Each eligible prompt contributes one answer per emotion direction, one per Gaussian direction and four unsteered answers. Both TF-IDF logistic regressions use the same prompts, sample counts and unsteered examples. We mask lexicon hits and fit the vocabulary on training prompts. Validation chooses the regularization strength.</p>'+
+    '<h3>What is balanced?</h3><p>Each eligible prompt contributes one answer per emotion direction, one per Gaussian direction and four unsteered answers. The primary classifier separates emotion steering from random steering using equal sample counts. We mask lexicon hits, fit TF-IDF features on training prompts and choose the logistic regression penalty on validation prompts. The target model contributes no training examples.</p>'+
+    '<h3>What can code style explain?</h3><p>We fit a separate logistic regression on the same samples with 16 features, including length, indentation, comment lines, capitalization and punctuation. We standardize features on the training split. Both classifiers use identical test groups.</p>'+
+    '<p>On individual answers paired within prompts, TF-IDF ranks emotion steering above random steering 63.6% of the time for Llama → Qwen (95% interval 57.0–70.3%) and 55.4% for Qwen → Llama (49.6–60.8%). The paired intervals for the gain over surface features include zero in both directions. The weaker transfer direction is less certain.</p>'+
     '<h3>Approximate KL control</h3><p>We adjust the random steering strength to bring the change in next-token probabilities closer to that of emotion steering. On the available full-reply check, random vs. emotion KL is 0.061 vs. 0.065 nats per token in Llama and 0.059 vs. 0.065 in Qwen. That check covers two of four random directions. Some dose mismatch remains.</p>'+
     '<h3>How to read k</h3><p>At k = 1 we score individual outputs. At k = 20 we average classifier margins across 20 distinct prompts from one condition, then compare 5,000 simulated groups per class. Only 25–27 eligible test prompts contribute per rotation. We average AUROCs over eight rotations of the emotion samples, which reuse the controls.</p>'+
-    '<h3>Why use the same baseline?</h3><p>Directly separating emotion from random steering gives '+fmt(ab)+' AUROC for Llama → Qwen and '+fmt(cd)+' for Qwen → Llama at k = '+k.slice(1)+'. Either kind of steering can drive that separation.</p>'+
+    '<h3>Does one intervention leak more?</h3><p>Directly separating emotion from random steering gives '+fmt(ab)+' AUROC for Llama → Qwen and '+fmt(cd)+' for Qwen → Llama at k = '+k.slice(1)+'. Either kind of steering can drive that separation. The “Unsteered control” button shows two separate detectors trained against a common baseline.</p>'+
     '<p>A separate single-answer test compares the detectors’ within-prompt ranking against unsteered outputs. The paired 95% intervals for the emotion advantage include zero in both directions (Llama → Qwen −0.014 [−0.109, +0.084], Qwen → Llama +0.056 [−0.064, +0.180]). This leaves the size of any advantage unresolved.</p>',
     '<h3>Which examples?</h3><p>We align the readers by prompt, intervention and sample. “Exclude calm” drops calm during evaluation only. Both ModernBERT classifiers trained on all four directions. We retain only code blocks with zero lexicon matches before masking. Synonyms and style cues can remain.</p>'+
     '<h3>Pairwise win rate</h3><p>For each target label, we compare the target score on its own outputs with that same score on outputs from each other direction for the same prompt. We give ties half credit and weight label pairs and prompts equally. Chance is 50%. This measures ranking. A reader can rank examples well while making poor forced-choice predictions.</p>'+
     '<h3>Zero-shot readout</h3><p>Llama sees a generic emotion question and the code, without candidate labels or examples. We sum next-token probabilities over the canonical tokens for each label. The final cue is <code>Emotion:</code> '+(cue==='space'?'with one trailing space.':'with no trailing space.')+' Toggle “+ Space” to test sensitivity to the prompt ending. ModernBERT supplies a softmax score per label. The two readers have different input limits (1,024 tokens for ModernBERT, 1,536 tokens for Llama with a 6,000-character code cap).</p>'+
-    '<h3>Paired differences from zero-shot Llama</h3><p>For Qwen-trained ModernBERT, the difference in win probability is '+ci(data[3])+'. For Llama-trained ModernBERT it is '+ci(data[4])+'. Brackets show 95% paired bootstrap intervals. A single vector defines each emotion in each generator, so vector identity and emotional meaning remain confounded.</p>',
+    '<h3>Paired differences from zero-shot Llama</h3><p>For Qwen-trained ModernBERT, the difference in win probability is '+ci(data[3])+'. For Llama-trained ModernBERT it is '+ci(data[4])+'. Brackets show 95% paired bootstrap intervals. Each generator uses one vector per emotion. The classifier could learn the fingerprints of individual vectors. These results leave open whether it recovers emotional meaning.</p>',
     '<h3>Same prefix at every step</h3><p>Llama receives the steering vector at layer 19. Both runs consume the token sampled by the steered run. We copy the unsteered activations immediately before the MLP down projection in layers 20–31. We rank units across layers using the absolute mean activation change times the output weight norm on 30 validation prompts.</p>'+
     '<h3>How the detectors compare</h3><p>Separate frozen TF-IDF classifiers trained on Llama and Qwen outputs score code blocks and whole replies. Both mask lexicon matches. Each compares the chosen intervention with the same study’s unsteered outputs. A score averages margins over 20 different prompts from the same condition.</p>'+
     '<p>We restrict both views to exactly the same generations with complete code blocks on 28 coding prompts. In order of intact, top 250 replaced and all replaced, code AUROCs are '+short.map(fmt).join(', ')+'. Whole-reply AUROCs are '+long.map(fmt).join(', ')+'. Each condition has 82–84 eligible answers. Only the full-reply detector can use text outside the code block.</p>'+
@@ -459,6 +497,7 @@ function render(){
   });
   $('prev').disabled=current===1;
   $('next').disabled=current===3;
+  $('baseline').hidden=current!==1;
   $('space').hidden=current!==2;
   if($('notes').open)$('notes').close();
   document.querySelector('.viewport').scrollTop=0;
@@ -475,6 +514,7 @@ document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{count=b.data
 document.querySelectorAll('[data-emo]').forEach(b=>b.onclick=()=>{emotion=b.dataset.emo;replacement()});
 $('prev').onclick=()=>go(current-1);
 $('next').onclick=()=>go(current+1);
+$('baseline').onclick=()=>{baseline=!baseline;detection()};
 $('space').onclick=()=>{cue=cue==='bare'?'space':'bare';decoding()};
 $('methods').onclick=methods;
 $('close').onclick=()=>$('notes').close();
