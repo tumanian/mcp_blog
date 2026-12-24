@@ -5,7 +5,7 @@ sections:
         url: "/activation_steering_continuation/"
         date: "Dec 2026"
         kind: "3 slides"
-        description: "How classifiers tell emotion steering from random steering across model families, what they can decode after excluding calm, and how downstream MLPs affect the signal in Llama code."
+        description: "Can classifiers distinguish emotion steering from random steering in code? We test four-way accuracy after calibration and compare supervised classifiers with zero-shot readers."
       - title: "Cross-Family Activation Steering"
         url: "/steering_slides/"
         date: "Dec 2026"

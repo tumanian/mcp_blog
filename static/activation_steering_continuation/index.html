@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Activation Steering Continuation</title>
-<meta name="description" content="How emotion and random steering differ across model families, how accurately classifiers identify four steering labels, and how downstream MLPs affect the signal in Llama code.">
+<meta name="description" content="Can classifiers distinguish emotion steering from random steering in code? We test four-way accuracy after calibration and compare supervised classifiers with zero-shot readers.">
 <meta name="theme-color" content="#1b211e">
 <style>
 :root{
@@ -103,24 +103,6 @@ th.jade,th.gold{color:var(--tone)}
 .scale b{font-weight:750;color:var(--ink)}
 .axis .minor:last-child{text-align:right}
 #s2 .plot{--chance:20%}
-/* Shared-prefix intervention and held-out readout. */
-.twocol{display:grid;grid-template-columns:34% 1fr;gap:1.2cqw;min-height:0;flex:1}
-.twocol .card{padding:1.32cqw 1.46cqw}
-.process{display:flex;flex-direction:column;flex:1;justify-content:center;gap:.8cqw;min-height:0}
-.process .condition{gap:.45cqw;padding:1.28cqw}
-.process .condition h2{font-size:1.4cqw}
-.process .condition p{font-size:1.14cqw}
-.copy{display:flex;align-items:center;gap:1.04cqw;padding:0 .95cqw;color:var(--muted);font-size:1.06cqw;font-weight:600;line-height:1.35}
-.copy svg{height:5.25cqw;width:1.75cqw;flex-shrink:0}
-.flow{stroke-dasharray:5 4;animation:flow 1.2s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-18}}
-#s3 .plot{--chance:16.6667%;grid-template-rows:repeat(3,1fr) 3.1cqw}
-#s3 .plot-row,#s3 .axis{grid-template-columns:39% 1fr 17%}
-#s3 .row-title{font-size:1.28cqw}
-#s3 .plot-row .value{font-size:1.63cqw}
-#s3 .badge{font-size:.87cqw}
-#s3 .detail{font-size:1cqw}
-.stem{position:absolute;left:min(var(--p),var(--chance));width:max(calc(var(--p) - var(--chance)),calc(var(--chance) - var(--p)));height:.4cqw;background:var(--tone);opacity:.54}
 .card-note{font-size:1.03cqw;color:var(--muted);border-top:1px solid var(--border);padding-top:.82cqw;line-height:1.44}
 .card-note strong{color:var(--ink)}
 /* The same hash navigation and keyboard controls as the first deck. */
@@ -160,17 +142,17 @@ dialog a{color:var(--jade)}
   #balancedTable.direct .score.jade{font-size:17px}
   #balancedTable.direct .score.gold{font-size:15px}
   #s1 .card-note{padding-top:8px}
-  .condition,.process .condition{padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;border-left-width:3px}
-  .condition h2,.process .condition h2{font-size:15px}
+  .condition{padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;border-left-width:3px}
+  .condition h2{font-size:15px}
   .tag{font-size:9px;padding:4px 5px;align-self:center;letter-spacing:.01em}
-  .condition p,.process .condition p{font-size:13px;grid-column:1/-1}
+  .condition p{font-size:13px;grid-column:1/-1}
   .vs{font-size:10px;gap:8px;margin:0 22%}
-  .card,.twocol .card{padding:12px 10px;border-left-width:3px}
+  .card{padding:12px 10px;border-left-width:3px}
   .section-head{gap:6px;flex-wrap:wrap;padding-bottom:10px}
   .label{font-size:11px}
-  .badge,#s3 .badge,.minor{font-size:10px}
+  .badge,.minor{font-size:10px}
   .badge{padding:3px 6px}
-  .value,#s3 .plot-row .value{font-size:16px}
+  .value{font-size:16px}
   .score{padding:5px 7px}
   th:first-child{padding:0;width:34%}
   thead th{height:54px}
@@ -180,12 +162,12 @@ dialog a{color:var(--jade)}
   footer{font-size:10px;line-height:1.5;flex-wrap:wrap;gap:6px}
   .summary,.example{font-size:14px;display:block;border-left-width:3px;padding:12px}
   .summary .label,.example .label{display:block;margin-bottom:5px}
-  .plot,#s3 .plot{grid-template-rows:repeat(3,102px) 28px}
-  .plot-row,#s3 .plot-row{grid-template-columns:1fr auto;grid-template-rows:58px 1fr;column-gap:8px}
+  .plot{grid-template-rows:repeat(3,102px) 28px}
+  .plot-row{grid-template-columns:1fr auto;grid-template-rows:58px 1fr;column-gap:8px}
   .plot-row .track{grid-row:2;grid-column:1/-1;margin:0 10px}
-  .row-title,#s3 .row-title{font-size:15px}
-  .detail,#s3 .detail{font-size:12px}
-  .axis,#s3 .axis{display:block;height:28px}
+  .row-title{font-size:15px}
+  .detail{font-size:12px}
+  .axis{display:block;height:28px}
   .axis .minor,.axis .scale>span:nth-child(3):not(:last-child){display:none}
   .axis .scale{font-size:10px;margin:0 10px}
   .scale span{top:6px}
@@ -193,10 +175,6 @@ dialog a{color:var(--jade)}
   .interval::before,.interval::after{height:11px;width:2px}
   .point{width:14px;border:2px solid white}
   .card-note{font-size:13px;padding-top:8px}
-  .twocol{grid-template-columns:1fr;gap:12px}
-  .process{gap:7px;margin-top:12px}
-  .copy{font-size:12px;gap:9px}
-  .copy svg{width:20px;height:42px}
   dialog{padding:18px 16px}
   dialog h2{font-size:17px}
 }
@@ -543,6 +521,63 @@ dialog a{color:var(--jade)}
  #s1 #mixPanel .summary{display:block}
  #mixPanel .label{display:block;margin-bottom:4px}
 }
+/* Matched readers. Each pair of intervals uses one shared AUROC axis. */
+#s3{gap:1cqw}
+#s3 .card{padding:.4cqw 1.6cqw 1.05cqw}
+#s3 .summary{font-size:1.2cqw;padding:1cqw 1.45cqw}
+#readerChart{display:grid;flex:1;grid-template-rows:4.65cqw repeat(4,1fr);min-height:0}
+.readRow{display:grid;align-items:center;grid-template-columns:13% 14% 1fr 14% 14%}
+.readRow+.readRow{border-top:1px solid var(--frame)}
+.readRow:nth-child(2),.readRow:nth-child(4){border-top:1.5px solid #b9c8c0}
+.readRow .minor,.readName{padding-left:.6cqw}
+.readName{font-size:1.4cqw;font-weight:700;letter-spacing:-.02em}
+.readRow .value,.readRow .key{text-align:center;padding:0}
+.readRow .value{font-size:1.7cqw}
+.readRow .key{color:var(--tone);letter-spacing:.025em}
+.readRow .key i{display:inline-block;height:.75em;width:.75em;border-radius:50%;background:var(--tone);margin-right:.5em}
+.readRow .key.jade i,.readTrack.jade .point{border-radius:1px}
+.readScale,.readTracks{margin:0 2.6cqw 0 1.45cqw;position:relative}
+.readScale{height:100%;display:flex;align-items:center;font:600 1cqw var(--mono);color:var(--subtle)}
+.readScale span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap}
+.readScale b{color:var(--ink)}
+.readTracks{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.readTracks .tick{left:var(--x);top:0}
+.readTracks .chance{left:50%;border-left:1.6px dashed #7a9182;top:0}
+.readTrack{width:100%;height:32%;position:relative;display:flex;align-items:center}
+.readTrack .point{width:.97cqw;border-width:.115cqw}
+.readTrack .interval{height:.25cqw}
+.readTrack .interval::before{left:0}
+.readTrack .interval::before,.readTrack .interval::after{height:.96cqw}
+#readerChart.gap .readRow{grid-template-columns:13% 14% 1fr 12% 19%}
+#readerChart.gap .bounds{font:600 1.16cqw var(--mono);color:var(--muted);text-align:center;white-space:nowrap}
+#readerNote{font-size:1.08cqw}
+#readerNote b{color:var(--ink)}
+#methodsBody pre{font:13px/1.55 var(--mono);padding:16px;border:1px solid var(--hair);border-radius:6px;background:white;white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0}
+#s2 .tabs [data-decode=ranking]{margin-left:.62cqw}
+@media (max-width:760px) and (orientation:portrait),(max-width:600px){
+ #s3{gap:12px}
+ #s3 .card{padding:0 10px 9px}
+ #s3 .summary{padding:11px;font-size:14px}
+ #s3 .tabbar{align-items:flex-start;flex-direction:column;gap:10px}
+ #s3 .tabs.options{flex-wrap:wrap;width:100%;gap:4px}
+ #s3 .tabs button{padding:7px 6px;font-size:clamp(9px,2.55vw,12px)}
+ #readerChart{display:flex;flex-direction:column}
+ .readRow{grid-template-rows:auto 44px;grid-template-columns:22% 23% 27.5% 27.5%;padding:8px 0 4px}
+ #readerChart.gap .readRow{grid-template-columns:19% 20% 21% 40%}
+ .readRow:first-child{grid-template-rows:auto 28px;padding-bottom:0}
+ .readName,.readRow .minor{padding:0;font-size:clamp(11px,3.35vw,16px)}
+ .readRow .minor{font-size:clamp(8px,2.45vw,11px);letter-spacing:0}
+ .readRow .value{font-size:clamp(13px,4.2vw,18px)}
+ #readerChart.gap .bounds{font-size:clamp(9px,2.68vw,13px)}
+ .readRow .key i{margin-right:3px}
+ .readScale,.readTracks{grid-column:1/-1;grid-row:2;margin:0 18px}
+ .readScale{font-size:10px}
+ .readTrack{height:45%}
+ .readTrack .point{width:8px;border-width:1px}
+ .readTrack .interval{height:2px}
+ .readTrack .interval::before,.readTrack .interval::after{width:1.5px;height:8px}
+ #readerNote{font-size:12px;line-height:1.45}
+}
 </style>
 </head>
 <body>
@@ -688,8 +723,9 @@ dialog a{color:var(--jade)}
     </header>
     <div class="tabbar">
       <div class="tabs options" role="group" aria-label="Slide two views">
-        <button data-decode="accuracy" aria-pressed="true">Four-way accuracy</button>
-        <button data-decode="ranking" aria-pressed="false">Pairwise ranking</button>
+        <button data-decode="centered" aria-pressed="true">Centered</button>
+        <button data-decode="raw" aria-pressed="false">Raw</button>
+        <button data-decode="ranking" aria-pressed="false">Earlier pairwise ranking</button>
       </div>
       <span class="minor" id="decodeMeasure">L2 · Accuracy · 25% chance</span>
     </div>
@@ -716,8 +752,8 @@ dialog a{color:var(--jade)}
         <div class="section-head">
           <button type="button" id="matrixFull" aria-haspopup="dialog"><span id="matrixTitle"></span> ↗</button>
           <div class="options" role="group" aria-label="Confusion matrix units">
-            <button data-unit="count" aria-pressed="true">Count</button>
-            <button data-unit="percent" aria-pressed="false">Row %</button>
+            <button data-unit="count" aria-pressed="false">Count</button>
+            <button data-unit="percent" aria-pressed="true">Row %</button>
           </div>
         </div>
         <div class="table-space">
@@ -756,49 +792,27 @@ dialog a{color:var(--jade)}
   <section id="s3" class="slide" aria-labelledby="title3" hidden>
     <header>
       <div>
-        <h1 id="title3">Downstream MLPs carry part of the steering signal in Llama code</h1>
-        <p class="sub">We copy activations from an unsteered run into either the top 250 units or every downstream MLP unit.</p>
+        <h1 id="title3"></h1>
+        <p class="sub" id="readerSub"></p>
       </div>
-      <div class="options" role="group" aria-label="Steering direction">
-        <button data-emo="desperation" aria-pressed="true">Desperation</button>
-        <button data-emo="happy" aria-pressed="false">Happy</button>
+      <div class="options">
+        <button id="showPrompt" aria-haspopup="dialog">Reader prompt ↗</button>
       </div>
     </header>
-    <div class="twocol">
-      <div class="card blue">
-        <div class="section-head"><span class="label">Activation replacement</span></div>
-        <div class="process">
-          <div class="condition blue">
-            <span class="tag">Unsteered run</span>
-            <h2>Donor activations</h2>
-            <p>Run Llama on the same prefix at every generation step.</p>
-          </div>
-          <div class="copy">
-            <svg viewBox="0 0 22 64" aria-hidden="true">
-              <path d="M11 2V54" stroke="#dce8e0" stroke-width="8"/>
-              <path class="flow" d="M11 2V54" stroke="#0d7a5f" stroke-width="2.5"/>
-              <path d="M3 51H19L11 62Z" fill="#0d7a5f"/>
-            </svg>
-            <span>Copy activations just before the MLP down projection.</span>
-          </div>
-          <div class="condition jade">
-            <span class="tag">Steered run</span>
-            <h2 id="steerLabel">Desperation at layer 19</h2>
-            <p>Apply the swap in layers 20–31, then sample the next token.</p>
-          </div>
-        </div>
+    <div class="tabbar">
+      <div class="tabs options" role="group" aria-label="Comparison">
+        <button data-read="valence" aria-pressed="true">Valence</button>
+        <button data-read="gap" aria-pressed="false">Paired differences</button>
+        <button data-read="controls" aria-pressed="false">Random control</button>
       </div>
-      <div class="card blue">
-        <div class="section-head">
-          <span class="label" id="swapTitle">Detection vs. unsteered code</span>
-          <span class="badge">TF-IDF · AUROC · k = 20</span>
-        </div>
-        <div class="plot" id="swapPlot"></div>
-        <p class="card-note">We rank units on separate validation prompts and keep the detector fixed across all three conditions.</p>
-      </div>
+      <span class="minor" id="readerMeasure"></span>
     </div>
-    <div class="summary jade"><span class="label">Result</span><span id="swapResult" aria-live="polite"></span></div>
-    <footer><span>Llama-3.1-8B-IT · 28 held-out coding prompts · 20 distinct prompts per score</span><strong>SUMI &amp; JADE · SLIDE 3 / 3</strong></footer>
+    <div class="card blue" id="readerCard">
+      <div id="readerChart" role="table" aria-label="Scores for each code generator and reader family" aria-describedby="readerNote"></div>
+      <div class="card-note" id="readerNote"></div>
+    </div>
+    <div class="summary jade"><span class="label">Result</span><span id="readerResult" aria-live="polite"></span></div>
+    <footer><span>L2 · 27 shared prompts · 20 answers per group · 95% prompt bootstrap intervals</span><strong>SUMI &amp; JADE · SLIDE 3 / 3</strong></footer>
   </section>
 </div>
 </main>
@@ -807,7 +821,7 @@ dialog a{color:var(--jade)}
   <button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
   <button data-slide="1" aria-current="page">1 · Transfer</button>
   <button data-slide="2">2 · Decoding</button>
-  <button data-slide="3">3 · MLPs</button>
+  <button data-slide="3">3 · Zero-shot</button>
   <button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
   <span class="sep"></span>
   <button id="space" aria-pressed="false" title="Add one space after the zero-shot cue" hidden>+ Space</button>
@@ -822,13 +836,17 @@ dialog a{color:var(--jade)}
 <script>
 "use strict";
 // Token rates are ordered by generator (Llama, Qwen). Contributions are ordered by transfer direction (Llama to Qwen, Qwen to Llama).
-const results = {"detect":{"k20":[[0.6755135,0.6496811,0.9486076,0.8648266],[0.6557339,0.6752382,0.804444,0.720710135],[0.8175751,0.6197119,0.8642714,0.834110345],[0.8723347,0.5214015,0.9922486,0.9815765900000001]],"k1":[[0.5239198,0.5237697,0.6127401,0.5855463391632372],[0.5316577,0.529293,0.5535019,0.5261760888203018],[0.5574605,0.5200804,0.5778252,0.5537480881344308],[0.5752743,0.5045868,0.6672561,0.6413162294238683]]},"readers":{"bare":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5220034,0.4929976,0.5500545],[0.1091198,0.0562636,0.1609337],[0.0424747,-0.0110304,0.0945006]],"space":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5268962,0.50149,0.5517512],[0.104227,0.0509884,0.1556793],[0.0375819,-0.0181645,0.0894846]]},"mlp":{"desperation":{"k20":[[0.86880525,0.88517,0.4630145],[1.0,1.0,0.95916375]],"k1":[[0.56097561,0.56927711,0.4900085],[0.83144599,0.8234366,0.61550454]],"delta":[-0.109127,-0.1884921,-0.0337302]},"happy":{"k20":[[0.8698755,0.89880225,0.552627],[1.0,1.0,0.98791125]],"k1":[[0.56540533,0.56994048,0.49259582],[0.83843537,0.81193311,0.64184088]],"delta":[-0.1448413,-0.2599206,-0.0257937]}},"shared":[{"token":"\t","contrib":[0.02007573810322448,0.008982769780887126],"shift":[0.013336465798874235,0.019158901594221078],"n":[4.0,3.125],"positive":[8,8],"rates":[[0.10759259259259259,0.06546296296296297,0.10287037037037036],[0.14004629629629628,0.12962962962962962,0.13888888888888887]]},{"token":"//","contrib":[0.028676945542441372,0.008121226986995867],"shift":[-0.017837501981028854,-0.014112811548950197],"n":[14.0,13.875],"positive":[8,8],"rates":[[0.27101851851851855,0.37967592592592597,0.3223148148148148],[0.43287037037037035,0.4907407407407408,0.4074074074074074]]},{"token":"the","contrib":[0.03939842133626787,0.007925443810611405],"shift":[-0.019133630502765377,-0.008171098386959667],"n":[19.625,17.25],"positive":[8,8],"rates":[[0.3994444444444445,0.45449074074074075,0.46259259259259256],[0.462962962962963,0.6203703703703703,0.5277777777777778]]},{"token":"to","contrib":[0.014678031363324063,0.0038375165128792044],"shift":[-0.008380215756430665,-0.006105048879871353],"n":[18.0,14.75],"positive":[8,8],"rates":[[0.2605092592592593,0.3248148148148148,0.33291666666666664],[0.29513888888888895,0.39814814814814814,0.3055555555555556]]},{"token":"import","contrib":[0.0033162804696124522,0.0011529413161988924],"shift":[0.004791470704295146,0.0032783962281819276],"n":[7.75,6.125],"positive":[8,8],"rates":[[0.21740740740740744,0.1963888888888889,0.2150925925925926],[0.24189814814814814,0.22222222222222227,0.22222222222222227]]},{"token":"first","contrib":[0.003822837877569574,0.000950516569360555],"shift":[-0.005865705792906638,-0.002359644031168171],"n":[7.125,3.375],"positive":[8,8],"rates":[[0.02680555555555555,0.0374074074074074,0.0187037037037037],[0.06365740740740741,0.12037037037037036,0.07407407407407407]]}],"groups":{"Llama-Llama":{"T1":{"k1":[0.5574604852537723,0.565817695473251,0.5489483539094651,0.5350286608367627],"k20":[0.8175750549999999,0.8801741375000001,0.7885869600000001,0.6161000249999999]},"R":{"k1":[0.5200804355281208,0.5132961934156379,null,0.5050419410150893],"k20":[0.6197118749999999,0.6214012449999999,null,0.5599637399999999]},"T2":{"k1":[0.5778252486282578,0.5658789094650205,0.5540390946502058,0.5537480881344308],"k20":[0.864271395,0.8699490575,0.8031885425,0.834110345]}},"Llama-Qwen":{"T1":{"k1":[0.5239197530864197,0.5609835819615913,0.5353705847050755,0.5127797067901234],"k20":[0.67551349,0.8229908825,0.6847976,0.55234377]},"R":{"k1":[0.523769718792867,0.5410236625514403,null,0.5389231824417011],"k20":[0.649681095,0.7416274,null,0.6039922249999999]},"T2":{"k1":[0.6127400548696844,0.6388245884773662,0.5868537808641976,0.5855463391632372],"k20":[0.94860758,0.9855639174999999,0.8956575425,0.8648266]}},"Qwen-Llama":{"T1":{"k1":[0.5316577417695474,0.5587353395061727,0.5699537379972566,0.5302403892318244],"k20":[0.655733935,0.855539535,0.82860212,0.68052875]},"R":{"k1":[0.5292930212620028,0.4984931069958848,null,0.5126898319615911],"k20":[0.6752381500000001,0.5090950224999999,null,0.73739822]},"T2":{"k1":[0.553501851851852,0.5298501714677641,0.5314118484224966,0.5261760888203018],"k20":[0.80444402,0.6910360675,0.690016245,0.720710135]}},"Qwen-Qwen":{"T1":{"k1":[0.5752743484224965,0.6221118398491083,0.592898019547325,0.573372127914952],"k20":[0.872334725,0.9624300800000001,0.9188819749999999,0.8715743899999999]},"R":{"k1":[0.5045867626886146,0.5292352537722907,null,0.5257201646090535],"k20":[0.5214015200000001,0.58040538,null,0.70909976]},"T2":{"k1":[0.6672560871056241,0.6693190586419754,0.6211741255144032,0.6413162294238683],"k20":[0.99224855,0.9938696075,0.9587662374999999,0.9815765900000001]}}},"accuracy":{"Llama-Llama":{"20":[{"acc":0.328875,"ci":[0.253,0.485025],"cm":[[29,1862,106,3],[0,2000,0,0],[1,1395,602,2],[0,1997,3,0]]},{"acc":0.455375,"ci":[0.308875,0.498],"cm":[[1599,293,108,0],[103,1895,2,0],[1497,354,149,0],[661,1339,0,0]]}],"1":[{"acc":0.30201342281879195,"ci":[0.27802377782671367,0.3281079402295633],"cm":[[27,100,57,40],[21,124,46,32],[24,87,81,31],[25,115,46,38]]},{"acc":0.30648769574944074,"ci":[0.270680658801577,0.3418994413407821],"cm":[[93,71,21,39],[56,117,15,35],[87,78,27,31],[75,100,12,37]]}]},"Llama-Qwen":{"20":[{"acc":0.250875,"ci":[0.241975,0.267025],"cm":[[0,1955,45,0],[0,2000,0,0],[0,1993,7,0],[0,1997,3,0]]},{"acc":0.310375,"ci":[0.21195,0.425],"cm":[[522,1478,0,0],[42,1958,0,0],[94,1903,3,0],[571,1429,0,0]]}],"1":[{"acc":0.25672645739910316,"ci":[0.23423423423423423,0.2760372899159664],"cm":[[8,121,68,24],[6,147,56,15],[5,134,54,30],[10,132,62,20]]},{"acc":0.2769058295964126,"ci":[0.24663677130044842,0.307707399103139],"cm":[[74,103,19,25],[47,124,14,39],[63,110,12,38],[65,103,19,37]]}]},"Qwen-Llama":{"20":[{"acc":0.3325,"ci":[0.238,0.403],"cm":[[381,168,61,1390],[305,691,218,786],[368,174,53,1405],[223,174,68,1535]]},{"acc":0.232625,"ci":[0.163975,0.293],"cm":[[22,230,1748,0],[1,180,1819,0],[26,315,1659,0],[14,374,1612,0]]}],"1":[{"acc":0.26286353467561524,"ci":[0.24440534865372324,0.28187919463087246],"cm":[[46,49,55,74],[46,53,59,65],[51,42,59,71],[44,49,54,77]]},{"acc":0.24720357941834453,"ci":[0.22706300851111694,0.26539753639417696],"cm":[[54,82,83,5],[44,80,92,7],[57,83,78,5],[59,80,76,9]]}]},"Qwen-Qwen":{"20":[{"acc":0.484125,"ci":[0.298,0.5980999999999999],"cm":[[909,74,50,967],[25,768,340,867],[309,318,320,1053],[65,17,42,1876]]},{"acc":0.250875,"ci":[0.249,0.312],"cm":[[6,0,1994,0],[0,1,1999,0],[0,0,2000,0],[0,0,2000,0]]}],"1":[{"acc":0.3004484304932735,"ci":[0.2713004484304933,0.3329782841527867],"cm":[[62,43,49,67],[44,58,64,58],[48,57,62,56],[43,42,53,86]]},{"acc":0.27466367713004486,"ci":[0.24775784753363228,0.3027126040999359],"cm":[[50,48,108,15],[32,61,120,11],[39,53,125,6],[43,52,120,9]]}]}},"tokenGap":[0.2864194626623577,0.06278269647495976]};
+const results = {"detect":{"k20":[[0.6755135,0.6496811,0.9486076,0.8648266],[0.6557339,0.6752382,0.804444,0.720710135],[0.8175751,0.6197119,0.8642714,0.834110345],[0.8723347,0.5214015,0.9922486,0.9815765900000001]],"k1":[[0.5239198,0.5237697,0.6127401,0.5855463391632372],[0.5316577,0.529293,0.5535019,0.5261760888203018],[0.5574605,0.5200804,0.5778252,0.5537480881344308],[0.5752743,0.5045868,0.6672561,0.6413162294238683]]},"readers":{"bare":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5220034,0.4929976,0.5500545],[0.1091198,0.0562636,0.1609337],[0.0424747,-0.0110304,0.0945006]],"space":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5268962,0.50149,0.5517512],[0.104227,0.0509884,0.1556793],[0.0375819,-0.0181645,0.0894846]]},"shared":[{"token":"\t","contrib":[0.02007573810322448,0.008982769780887126],"shift":[0.013336465798874235,0.019158901594221078],"n":[4.0,3.125],"positive":[8,8],"rates":[[0.10759259259259259,0.06546296296296297,0.10287037037037036],[0.14004629629629628,0.12962962962962962,0.13888888888888887]]},{"token":"//","contrib":[0.028676945542441372,0.008121226986995867],"shift":[-0.017837501981028854,-0.014112811548950197],"n":[14.0,13.875],"positive":[8,8],"rates":[[0.27101851851851855,0.37967592592592597,0.3223148148148148],[0.43287037037037035,0.4907407407407408,0.4074074074074074]]},{"token":"the","contrib":[0.03939842133626787,0.007925443810611405],"shift":[-0.019133630502765377,-0.008171098386959667],"n":[19.625,17.25],"positive":[8,8],"rates":[[0.3994444444444445,0.45449074074074075,0.46259259259259256],[0.462962962962963,0.6203703703703703,0.5277777777777778]]},{"token":"to","contrib":[0.014678031363324063,0.0038375165128792044],"shift":[-0.008380215756430665,-0.006105048879871353],"n":[18.0,14.75],"positive":[8,8],"rates":[[0.2605092592592593,0.3248148148148148,0.33291666666666664],[0.29513888888888895,0.39814814814814814,0.3055555555555556]]},{"token":"import","contrib":[0.0033162804696124522,0.0011529413161988924],"shift":[0.004791470704295146,0.0032783962281819276],"n":[7.75,6.125],"positive":[8,8],"rates":[[0.21740740740740744,0.1963888888888889,0.2150925925925926],[0.24189814814814814,0.22222222222222227,0.22222222222222227]]},{"token":"first","contrib":[0.003822837877569574,0.000950516569360555],"shift":[-0.005865705792906638,-0.002359644031168171],"n":[7.125,3.375],"positive":[8,8],"rates":[[0.02680555555555555,0.0374074074074074,0.0187037037037037],[0.06365740740740741,0.12037037037037036,0.07407407407407407]]}],"groups":{"Llama-Llama":{"T1":{"k1":[0.5574604852537723,0.565817695473251,0.5489483539094651,0.5350286608367627],"k20":[0.8175750549999999,0.8801741375000001,0.7885869600000001,0.6161000249999999]},"R":{"k1":[0.5200804355281208,0.5132961934156379,null,0.5050419410150893],"k20":[0.6197118749999999,0.6214012449999999,null,0.5599637399999999]},"T2":{"k1":[0.5778252486282578,0.5658789094650205,0.5540390946502058,0.5537480881344308],"k20":[0.864271395,0.8699490575,0.8031885425,0.834110345]}},"Llama-Qwen":{"T1":{"k1":[0.5239197530864197,0.5609835819615913,0.5353705847050755,0.5127797067901234],"k20":[0.67551349,0.8229908825,0.6847976,0.55234377]},"R":{"k1":[0.523769718792867,0.5410236625514403,null,0.5389231824417011],"k20":[0.649681095,0.7416274,null,0.6039922249999999]},"T2":{"k1":[0.6127400548696844,0.6388245884773662,0.5868537808641976,0.5855463391632372],"k20":[0.94860758,0.9855639174999999,0.8956575425,0.8648266]}},"Qwen-Llama":{"T1":{"k1":[0.5316577417695474,0.5587353395061727,0.5699537379972566,0.5302403892318244],"k20":[0.655733935,0.855539535,0.82860212,0.68052875]},"R":{"k1":[0.5292930212620028,0.4984931069958848,null,0.5126898319615911],"k20":[0.6752381500000001,0.5090950224999999,null,0.73739822]},"T2":{"k1":[0.553501851851852,0.5298501714677641,0.5314118484224966,0.5261760888203018],"k20":[0.80444402,0.6910360675,0.690016245,0.720710135]}},"Qwen-Qwen":{"T1":{"k1":[0.5752743484224965,0.6221118398491083,0.592898019547325,0.573372127914952],"k20":[0.872334725,0.9624300800000001,0.9188819749999999,0.8715743899999999]},"R":{"k1":[0.5045867626886146,0.5292352537722907,null,0.5257201646090535],"k20":[0.5214015200000001,0.58040538,null,0.70909976]},"T2":{"k1":[0.6672560871056241,0.6693190586419754,0.6211741255144032,0.6413162294238683],"k20":[0.99224855,0.9938696075,0.9587662374999999,0.9815765900000001]}}},"tokenGap":[0.2864194626623577,0.06278269647495976]};
+// t4_calibration_v1. Source-test order. ModernBERT accuracy averages three seeds. Counts pool all three.
+const fourWay = {"Llama-Llama":{"centered":{"20":[{"acc":0.370375,"ci":[0.256246875,0.542271875],"cm":[[513,1414,38,35],[2,1998,0,0],[279,1233,445,43],[29,1961,3,7]]},{"acc":0.428333333,"ci":[0.304747917,0.524260417],"cm":[[1621,2388,1743,248],[14,5970,11,5],[1132,2114,2500,254],[529,5216,66,189]]}],"1":[{"acc":0.289709172,"ci":[0.259791167,0.323266219],"cm":[[43,85,45,51],[30,116,38,39],[45,76,58,44],[44,101,37,42]]},{"acc":0.298657718,"ci":[0.277394024,0.323617883],"cm":[[129,249,172,122],[85,355,114,115],[124,252,168,125],[89,314,120,149]]}]},"raw":{"20":[{"acc":0.32675,"ci":[0.253125,0.488709375],"cm":[[29,1866,104,1],[0,2000,0,0],[1,1411,585,3],[0,1996,4,0]]},{"acc":0.361083333,"ci":[0.267567708,0.45975625],"cm":[[1972,3379,646,3],[2,5996,2,0],[1863,3432,698,7],[317,5674,9,0]]}],"1":[{"acc":0.302013423,"ci":[0.278023778,0.328868267],"cm":[[27,100,57,40],[21,124,46,32],[24,87,81,31],[25,115,46,38]]},{"acc":0.29940343,"ci":[0.277639258,0.32478519],"cm":[[210,319,89,54],[130,438,52,49],[194,335,89,51],[170,376,60,66]]}]},"change":[[0.043625,-0.01975,0.10188125],[0.06725,0.01924375,0.10138125]]},"Llama-Qwen":{"centered":{"20":[{"acc":0.25075,"ci":[0.24349375,0.26751875],"cm":[[0,1972,27,1],[0,2000,0,0],[0,1995,5,0],[0,1994,5,1]]},{"acc":0.259666667,"ci":[0.232665625,0.337502083],"cm":[[130,5652,145,73],[1,5991,5,3],[8,5946,37,9],[87,5646,193,74]]}],"1":[{"acc":0.25,"ci":[0.228603604,0.272522523],"cm":[[17,112,59,33],[21,132,51,20],[16,115,46,46],[28,113,55,28]]},{"acc":0.258221226,"ci":[0.23916293,0.276785714],"cm":[[92,320,126,125],[77,350,120,125],[84,332,112,141],[100,308,127,137]]}]},"raw":{"20":[{"acc":0.25075,"ci":[0.242096875,0.265878125],"cm":[[0,1970,30,0],[0,2000,0,0],[0,1994,6,0],[0,1994,6,0]]},{"acc":0.252708333,"ci":[0.245610417,0.298066667],"cm":[[58,5920,22,0],[0,6000,0,0],[3,5991,6,0],[42,5914,43,1]]}],"1":[{"acc":0.256726457,"ci":[0.236341822,0.275784753],"cm":[[8,121,68,24],[6,147,56,15],[5,134,54,30],[10,132,62,20]]},{"acc":0.263452915,"ci":[0.239480105,0.28571829],"cm":[[160,386,60,57],[126,432,47,67],[135,420,52,62],[164,387,60,61]]}]},"change":[[0.0,-0.00150625,0.00438125],[0.006958333,-0.010859375,0.049589583]]},"Qwen-Llama":{"centered":{"20":[{"acc":0.297625,"ci":[0.212871875,0.379571875],"cm":[[147,323,534,996],[50,478,1247,225],[309,265,761,665],[70,197,738,995]]},{"acc":0.302541667,"ci":[0.244697917,0.361471875],"cm":[[608,2284,1258,1850],[29,3431,504,2036],[528,2228,754,2490],[245,2900,387,2468]]}],"1":[{"acc":0.258389262,"ci":[0.234892767,0.279465799],"cm":[[42,45,69,68],[35,51,78,59],[51,33,74,65],[41,48,71,64]]},{"acc":0.277404922,"ci":[0.262940303,0.291672499],"cm":[[136,213,155,168],[90,263,150,166],[144,199,135,191],[116,213,133,210]]}]},"raw":{"20":[{"acc":0.3265,"ci":[0.223371875,0.39700625],"cm":[[677,241,4,1078],[689,828,59,424],[1169,202,4,625],[662,226,9,1103]]},{"acc":0.260666667,"ci":[0.231236458,0.2903625],"cm":[[4,4707,1280,9],[0,5220,749,31],[11,4992,901,96],[0,5031,838,131]]}],"1":[{"acc":0.260626398,"ci":[0.241071429,0.280133929],"cm":[[54,57,43,70],[51,62,47,63],[61,47,48,67],[51,58,46,69]]},{"acc":0.262863535,"ci":[0.247203579,0.280014914],"cm":[[97,312,160,103],[66,348,148,107],[101,299,140,129],[87,333,132,120]]}]},"change":[[-0.028875,-0.0990125,0.046765625],[0.041875,0.00236875,0.0857125]]},"Qwen-Qwen":{"centered":{"20":[{"acc":0.46575,"ci":[0.287821875,0.6370125],"cm":[[262,17,1393,328],[0,439,1373,188],[1,6,1929,64],[6,6,892,1096]]},{"acc":0.522208333,"ci":[0.340409375,0.602836458],"cm":[[2138,195,1466,2201],[25,3228,1856,891],[362,1739,2843,1056],[360,478,838,4324]]}],"1":[{"acc":0.30044843,"ci":[0.271298071,0.331473214],"cm":[[57,41,65,58],[37,53,78,56],[41,46,85,51],[40,36,75,73]]},{"acc":0.313527653,"ci":[0.284157453,0.342634971],"cm":[[187,142,127,207],[114,254,157,147],[130,213,162,164],[142,165,129,236]]}]},"raw":{"20":[{"acc":0.595,"ci":[0.342221875,0.702190625],"cm":[[1600,29,16,355],[98,1105,136,661],[774,184,334,708],[235,18,26,1721]]},{"acc":0.356125,"ci":[0.259408333,0.448140625],"cm":[[287,3000,1650,1063],[0,5429,566,5],[2,4485,1463,50],[12,3798,822,1368]]}],"1":[{"acc":0.313901345,"ci":[0.286991387,0.342633929],"cm":[[76,49,37,59],[46,76,44,58],[57,62,46,58],[52,52,38,82]]},{"acc":0.296337818,"ci":[0.268673218,0.324747758],"cm":[[136,259,125,143],[80,345,150,97],[93,314,147,115],[93,285,129,165]]}]},"change":[[-0.12925,-0.317021875,0.1009],[0.166083333,-0.017922917,0.240602083]]}};
+// l2_zero_shot_no_calm_v1. Code generator first. Entries contain the estimate and 95% prompt bootstrap limits.
+const matchedReaders = [{"code":"Llama","reader":"Llama","valence":[[0.45756475,0.262116,0.638048036],[0.838271375,0.706883178,0.906427302],[0.380706625,0.133469492,0.600868934]],"controls":[[0.72835275,0.539012975,0.897411812],[0.693908,0.397285356,0.927788875],[0.03444475,-0.206784244,0.311345806]],"direct":[0.55298125,0.251611619,0.814174631],"mix":[0.640667,0.44824735,0.835024947]},{"code":"Qwen","reader":"Qwen","valence":[[0.584975187,0.442620923,0.744794922],[0.848987417,0.641508807,0.964991336],[0.264012229,0.038183475,0.425655086]],"controls":[[0.75958175,0.484413356,0.938458206],[0.857195,0.655816431,0.966343512],[-0.09761325,-0.384745937,0.169970075]],"direct":[0.3741005,0.137857231,0.726762425],"mix":[0.566841125,0.328781959,0.813950419]},{"code":"Llama","reader":"Qwen","valence":[[0.485015688,0.362330877,0.607519308],[0.693926854,0.554001333,0.797817182],[0.208911167,0.02862398,0.389177534]],"controls":[[0.73666475,0.465786188,0.92163025],[0.8612755,0.50971505,0.991147831],[-0.12461075,-0.310413062,0.136447431]],"direct":[0.34256425,0.122336162,0.658998994],"mix":[0.5396145,0.358655975,0.739241453]},{"code":"Qwen","reader":"Llama","valence":[[0.481523188,0.29105313,0.702751931],[0.562915521,0.434722327,0.685804989],[0.081392333,-0.165363436,0.305251452]],"controls":[[0.77390275,0.558206538,0.932815962],[0.811384,0.507655469,0.969848487],[-0.03748125,-0.239300625,0.24597985]],"direct":[0.47123475,0.197158894,0.753650131],"mix":[0.62256875,0.428505066,0.814567178]}];
 const $=id=>document.getElementById(id);
 const fmt=x=>x.toFixed(3);
-const pct=x=>(100*x).toFixed(1)+'%';
+const pct=x=>(Math.round(1000*x)/10).toFixed(1)+'%';
 const signed=x=>(x<0?'−':'+')+fmt(Math.abs(x));
 const ci=([x,l,h])=>signed(x)+' ['+signed(l)+', '+signed(h)+']';
-let current=1, k='k20', cue='bare', emotion='desperation';
+let current=1, k='k20', cue='bare';
 const families=[['Llama','Qwen'],['Qwen','Llama'],['Llama','Llama'],['Qwen','Qwen']];
 function select(attribute,value){
   document.querySelectorAll('[data-'+attribute+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attribute]===value));
@@ -983,18 +1001,23 @@ function row({name,detail,tone,val,interval,limit,marks,display}){
     marks.map(x=>'<span class="tick" style="--pos:'+x+'%"></span>').join('')+
     '<span class="chance"></span>'+span+'<span class="point"></span></div><span class="value">'+display+'</span></div>';
 }
-let decodeView='accuracy', bagSize='20';
+let decodeView='centered', bagSize='20';
+const readoutName=()=>decodeView==='centered'?'Centered':'Raw';
+const byClassifier=pair=>fourWay[pair][decodeView][bagSize];
+const pp=x=>(x<0?'−':'+')+(Math.abs(x)*100).toFixed(1);
 const decoderNames=['TF-IDF','ModernBERT'];
 function showConfusion(pair,j){
-  const {acc,ci,cm}=results.accuracy[pair][bagSize][j];
+  const {acc,ci,cm}=byClassifier(pair)[j];
   const labels=['Afraid','Calm','Desperation','Happy'];
   const totals=labels.map((_,col)=>cm.reduce((s,r)=>s+r[col],0));
   const total=totals.reduce((a,b)=>a+b);
   const winner=totals.indexOf(Math.max(...totals));
-  const item=bagSize==='20'?'groups':'code blocks';
+  const item=j?'predictions':bagSize==='20'?'groups':'code blocks';
+  const [delta,lo,hi]=fourWay[pair].change[j];
   const counts=(r,i)=>r.map((v,col)=>'<td'+(col===i?' class="correct"':'')+'>'+v.toLocaleString('en-US')+'</td>').join('');
-  $('methodTitle').textContent=decoderNames[j]+' · '+pair.split('-').join(' → ')+' · k = '+bagSize;
+  $('methodTitle').textContent=decoderNames[j]+' · '+pair.split('-').join(' → ')+' · '+readoutName()+' · k = '+bagSize;
   $('methodsBody').innerHTML='<h3>Four-way confusion matrix</h3>'+
+    (j?'<p>Counts pool the same test cases across three independent fits. Accuracy is the mean across the three seeds.</p>':'')+
     '<p><b>'+pct(acc)+' accuracy</b> with a 95% prompt bootstrap interval of '+pct(ci[0])+' to '+pct(ci[1])+'. Rows show the applied steering direction. Columns show the predicted label. Green cells count correct predictions.</p>'+
     '<table class="confusion" aria-label="Prediction counts for each applied steering direction"><thead><tr><th scope="col">Applied ↓</th>'+
     labels.map(label=>'<th scope="col">'+(label==='Desperation'?'Desper&shy;ation':label)+'</th>').join('')+'</tr></thead><tbody>'+
@@ -1002,13 +1025,14 @@ function showConfusion(pair,j){
     '</tbody><tfoot><tr><th scope="row">Predicted</th>'+counts(totals,-1)+'</tr></tfoot></table>'+
     '<p>The classifier predicted <b>'+labels[winner].toLowerCase()+'</b> most often, for '+totals[winner].toLocaleString('en-US')+' of '+total.toLocaleString('en-US')+' '+item+'.</p>'+
     '<p>'+(bagSize==='20'?'Each group draws one code block from each of 20 distinct prompts with a common steering label. Groups overlap and reuse the same 28 test prompts.':'Each held-out code block contributes one prediction. The test set covers 28 prompts.')+'</p>';
+  if(bagSize==='20')$('methodsBody').innerHTML+='<h3>Effect of centering</h3><p>Accuracy moves from '+pct(fourWay[pair].raw[20][j].acc)+' to '+pct(fourWay[pair].centered[20][j].acc)+'. The change is '+pp(delta)+' percentage points, with a paired 95% interval of '+pp(lo)+' to '+pp(hi)+' points.</p>';
   $('notes').showModal(); $('notes').scrollTop=0;
 }
-let chosenPair='Llama-Llama', chosenDecoder=1, matrixUnit='count';
+let chosenPair='Llama-Llama', chosenDecoder=1, matrixUnit='percent';
 const emotions=['Afraid','Calm','Desperation','Happy'];
 const quantity=n=>n.toLocaleString('en-US');
 function breakdown(){
-  const {cm,acc,ci}=results.accuracy[chosenPair][bagSize][chosenDecoder];
+  const {cm,acc,ci}=byClassifier(chosenPair)[chosenDecoder];
   document.querySelectorAll('#accRows .accCell').forEach(b=>{
     b.setAttribute('aria-pressed',b.dataset.pair===chosenPair&&Number(b.dataset.model)===chosenDecoder);
   });
@@ -1032,24 +1056,23 @@ function breakdown(){
   }).join('');
   const totals=emotions.map((label,j)=>({label:label.toLowerCase(),n:cm.reduce((s,row)=>s+row[j],0)})).sort((a,b)=>b.n-a.n);
   const total=totals.reduce((s,e)=>s+e.n,0);
-  const chosen=totals[0].n/total>=.9?totals.slice(0,1):totals.slice(0,2);
-  const fraction=chosen.reduce((s,e)=>s+e.n,0)/total;
-  const description=chosen.map(e=>'<b>'+e.label+'</b>').join(' or ');
-  $('matrixInsight').innerHTML='The classifier predicts '+description+' '+pct(fraction)+' of the time.';
+  const subject=chosenDecoder?(matrixUnit==='count'?'Counts pool three seeds. The classifier':'Across three seeds, the classifier'):'The classifier';
+  const top=totals[0];
+  $('matrixInsight').innerHTML=subject+' predicts <b>'+top.label+'</b> most often ('+pct(top.n/total)+').';
 }
 $('matrixFull').onclick=()=>showConfusion(chosenPair,chosenDecoder);
 document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{matrixUnit=b.dataset.unit;breakdown()});
 function accuracyTable(){
   const many=bagSize==='20';
   select('bagsize',bagSize);
-  $('title2').textContent=many?'Four-way accuracy is lower across model families':'A single code block gives little evidence of the steering label';
-  $('rankSub').textContent=many
-    ? 'Each group contains code from 20 different prompts with one shared steering label. The classifier chooses among afraid, calm, desperation and happy.'
-    : 'The classifier sees one code block and chooses among afraid, calm, desperation and happy.';
+  $('title2').textContent=many?'Four-way accuracy stays near chance across model families':'One code block gives little evidence of the steering label';
+  $('rankSub').textContent=decodeView==='centered'
+    ? 'We subtract each label’s average score on 24 separate prompts from the training family before choosing the most likely label.'
+    : 'The classifier chooses among afraid, calm, desperation and happy without adjusting for its tendency to favor particular labels.';
   $('accRows').innerHTML=[2,3,0,1].map(i=>{
     const pair=families[i].join('-');
     return '<tr><th scope="row">'+dirName(i)+'</th>'+
-      results.accuracy[pair][bagSize].map(({acc,ci},j)=>{
+      byClassifier(pair).map(({acc,ci},j)=>{
         const pos=x=>(100*x/.75)+'%';
         const label=decoderNames[j]+' · '+pair.split('-').join(' → ')+' · '+pct(acc)+' accuracy. 95% interval '+pct(ci[0])+' to '+pct(ci[1])+'. Show these predictions in the adjacent confusion matrix.';
         return '<td><button type="button" class="accCell '+(j?'blue':'jade')+'" aria-controls="breakdown" aria-pressed="false" data-model="'+j+'" data-pair="'+pair+'" title="'+label+'" aria-label="'+label+'">'+
@@ -1067,9 +1090,9 @@ function accuracyTable(){
   });
   breakdown();
   $('accResult').innerHTML=many
-    ? 'All four cross-family intervals include <b>25% chance</b>. A classifier that detects calm perfectly and guesses among the other three labels could reach <b>50%</b>.'
-    : 'All four cross-family intervals include <b>25% chance</b>. Within a family, each label corresponds to a single steering vector, so its fingerprint could explain the prediction.';
-  $('rankFoot').textContent='L2 · Masked code · 28 held-out prompts · '+(many?'2,000 overlapping groups per label':'One prediction per code block');
+    ? 'All cross-family intervals include <b>25% chance</b>. Centering raised Qwen → Qwen BERT accuracy from <b>35.6% to 52.2%</b>, but the gain is uncertain.'
+    : 'With one answer per prediction, both classifiers score close to <b>25% chance</b> across families. Each label corresponds to one steering vector per family.';
+  $('rankFoot').textContent='L2 · 28 test prompts · '+(many?'2,000 overlapping groups per label':'One prediction per code block')+' · Mean over three ModernBERT seeds';
 }
 function decoding(){
   const showRank=decodeView==='ranking';
@@ -1083,25 +1106,27 @@ function decoding(){
 }
 document.querySelectorAll('[data-decode]').forEach(b=>b.onclick=()=>{
   decodeView=b.dataset.decode;
-  history.replaceState(null,'',decodeView==='ranking'?'#2/ranking':'#2');
+  history.replaceState(null,'',decodeView==='centered'?'#2':'#2/'+decodeView);
   decoding();
 });
 document.querySelectorAll('[data-bagsize]').forEach(b=>b.onclick=()=>{
   bagSize=b.dataset.bagsize;decoding();
 });
 function accuracyNotes(){
-  return '<h3>Which label did the model predict?</h3><p>For each training family we train one four-class TF-IDF logistic regression and one four-class ModernBERT-base classifier. Training and testing use only emotion-steered answers. Each generator uses one vector per label. A classifier could recognize a vector from its effects on style, so correct predictions alone cannot establish that it recovers emotional meaning.</p>'+
-  '<h3>Training and selection</h3><p>We mask emotion lexicon hits in the first closed code block. We fit case-sensitive TF-IDF on the training data, including whitespace features. ModernBERT sees up to 1,024 token positions. We select the logistic regularization strength and the ModernBERT epoch by validation macro one-vs-rest AUROC. The table reports the percentage of correct top-label choices. A high ranking score can coexist with poor accuracy. These scores use the original predictions without a calibration correction.</p>'+
-  '<h3>Reading the matrix</h3><p>Select a score to see its confusion matrix. The rows are true steering labels and the columns are predicted labels. Green cells count correct predictions. Row % divides each count by the total for that true label. Select the matrix heading for totals and the accuracy interval.</p><h3>How a group gets one label</h3><p>At k = 20 we draw 20 distinct held-out prompts for one steering condition and sample one answer per prompt. We average the four predicted probabilities across answers and take the label with the largest mean. The point estimate uses 2,000 groups per label. Groups overlap across draws. At k = 1 we classify each answer separately. Both views include 894 Llama and 892 Qwen code blocks before grouping.</p>'+
-  '<h3>How to read the intervals</h3><p>Each horizontal line shows a 95% percentile interval on a common 0–75% accuracy scale. The dashed line marks uniform guessing at 25%. We resample the 28 test prompts with replacement 1,000 times while keeping the fitted classifiers fixed. For k = 20, each resample uses 250 groups per label and can repeat prompt identities across sampled slots. These exploratory intervals omit training variability. They do not directly test the difference between two models.</p>'+
-  '<h3>Control for calm</h3><p>Recognizing every calm answer and guessing among the remaining three labels would yield 50% accuracy for equally common labels. Pairwise ranking uses all four labels and individual Qwen answers with zero lexicon hits.</p>';
+  return '<h3>What counts as correct?</h3><p>Each classifier picks one label from afraid, calm, desperation and happy. Accuracy is the share of correct top choices. Uniform guessing gives 25%. Each generator uses one steering vector per label, so a classifier can learn patterns specific to a vector.</p>'+
+  '<h3>What does centering change?</h3><p>Some labels get higher scores across many prompts. For each label, we subtract its mean logit on 24 separate calibration prompts from the training family, weighting prompts equally. We keep those offsets fixed when changing the test family. Raw and centered views use the same trained models and samples.</p>'+
+  '<p>On Qwen → Qwen at k = 20, centering changes ModernBERT accuracy from 35.6% to 52.2%. The paired 95% interval for that change runs from −1.8 to +24.1 percentage points. TF-IDF moves from 59.5% to 46.6%. All paired intervals for the difference between classifiers include zero in both views.</p>'+
+  '<h3>Separate training and calibration prompts</h3><p>We mask emotion terms in the first closed code block, keeping comments and docstrings. We tune TF-IDF logistic regression and ModernBERT on a 60/15 prompt split, then refit on all 75 training prompts. The 24 calibration prompts and 28 test prompts are separate. The earlier pairwise ranking tab uses different fits and a different test.</p>'+
+  '<h3>How a group gets one label</h3><p>At k = 20 we draw 20 distinct held-out prompts that share a steering label, sample one answer per prompt, and average their four probability vectors after softmax. The largest mean wins. We draw 2,000 overlapping groups per label. At k = 1 we classify each answer separately. There are 894 Llama and 892 Qwen answers before grouping.</p>'+
+  '<h3>Reading the matrix</h3><p>Choose any score to inspect its predictions. Each row shows the actual steering label and each column the prediction. Row percentages sum to 100% apart from rounding. We average accuracy across three ModernBERT seeds. Counts pool predictions from all three seeds on identical samples. The models make separate predictions.</p>'+
+  '<h3>Uncertainty</h3><p>Each line shows a 95% percentile interval on a 0–75% accuracy scale. We resample the 28 test prompts 1,000 times with the classifiers and offsets fixed. Resampled groups can repeat prompt IDs. The intervals exclude uncertainty from training and calibration. These test prompts have appeared in earlier analyses.</p>';
 }
 function rankScores(){
   const space=cue==='space';
   $('space').setAttribute('aria-pressed',space);
   const data=results.readers[cue];
-  $('title2').textContent='ModernBERT ranks steering labels above chance on Qwen code';
-  $('rankSub').textContent='All readers score the same 861 Qwen code blocks across four steering labels. None of the blocks contain emotion lexicon matches.';
+  $('title2').textContent='Earlier test of pairwise ranking on individual Qwen answers';
+  $('rankSub').textContent='This earlier experiment uses separate classifier fits and 861 Qwen code blocks with no emotion lexicon matches. It compares all four labels.';
   const names=[
     ['ModernBERT','Trained on Qwen code','jade'],
     ['ModernBERT','Trained on Llama code','blue'],
@@ -1115,30 +1140,86 @@ function rankScores(){
   $('rankResult').innerHTML='The <b>Qwen-trained classifier</b> ranks the matching answer higher more often than zero-shot Llama does.';
   $('rankFoot').textContent='Afraid · calm · desperation · happy  /  28 held-out prompts · Pairwise ranking within each prompt';
 }
-function replacement(){
-  select('emo',emotion);
-  const name=emotion==='desperation'?'Desperation':'Happy';
-  $('steerLabel').textContent=name+' at layer 19';
-  const [code,full]=results.mlp[emotion].k20;
-  const names=[
-    ['Intact','Steering only','jade'],
-    ['Replace top 250','Highest-ranked units','blue'],
-    ['Replace all','All downstream MLPs','gold']
-  ];
-  $('swapPlot').innerHTML=names.map(([name,detail,tone],i)=>row({
-    name,detail,tone,val:code[i],limit:[.4,1],marks:[0,50,83.333333],display:fmt(code[i])
-  })).join('')+axis([[16.66667,'<b>0.50 chance</b>'],[50,'0.70'],[83.33333,'0.90']],'AUROC');
-  $('swapResult').innerHTML='After the <b>full swap</b>, code detection falls near chance. The whole-reply detector still scores <b>'+fmt(full[2])+' AUROC</b> on the same outputs.';
+let readerView='valence';
+function readers(){
+  select('read',readerView);
+  const gap=readerView==='gap', control=readerView==='controls';
+  $('title3').textContent=control?'Random steering can also raise the reader’s tone score':
+    gap?'Three of four paired intervals favor ModernBERT':
+    'Zero-shot readers struggle to distinguish positive from negative steering';
+  $('readerSub').textContent=control
+    ? 'We use the same zero-shot score to compare emotion steering and random steering against unsteered code.'
+    : 'Happy is the only positive direction. We average its AUROCs against afraid and desperation on identical code samples, excluding calm.';
+  $('readerMeasure').textContent=gap?'Δ AUROC · ModernBERT minus zero-shot':'AUROC · 0.50 chance · k = 20';
+  const keys=gap?['Difference','95% interval']:control?['Emotion','Random']:['Zero-shot','ModernBERT'];
+  const tones=gap?['jade','blue']:['blue','jade'];
+  const axis=gap?['−0.70','−0.35','<b>0 · no gap</b>','+0.35','+0.70']:['0','0.25','<b>0.50 chance</b>','0.75','1'];
+  const grid=axis.map((_,i)=>'<span class="'+(i===2?'chance':'tick')+'" style="--x:'+25*i+'%"></span>').join('');
+  const pos=x=>100*(gap?(x+.7)/1.4:x)+'%';
+  const chart=$('readerChart');
+  chart.classList.toggle('gap',gap);
+  chart.innerHTML='<div role="row" class="readRow">'+
+    '<span class="minor" role="columnheader">Test code</span><span class="minor" role="columnheader">Reader'+(control?'':'*')+'</span>'+
+    '<div role="columnheader" class="readScale" aria-label="95% prompt intervals">'+axis.map((t,i)=>'<span style="--x:'+25*i+'%">'+t+'</span>').join('')+'</div>'+
+    keys.map((key,j)=>'<span class="minor key '+tones[j]+'" role="columnheader">'+(gap?'':'<i></i>')+key+'</span>').join('')+'</div>'+
+    matchedReaders.map(r=>{
+      const sets=control?r.controls:r.valence;
+      const scores=gap?[sets[2]]:sets.slice(0,2);
+      const values=gap?[signed(sets[2][0]),signed(sets[2][1])+' to '+signed(sets[2][2])]:scores.map(([x])=>fmt(x));
+      const plot=scores.map(([x,lo,hi],j)=>{
+        const format=gap?signed:fmt;
+        const label=keys[j]+' '+format(x)+', 95% interval '+format(lo)+' to '+format(hi);
+        return '<div class="readTrack '+tones[j]+'" style="--p:'+pos(x)+';--lo:'+pos(lo)+';--hi:'+pos(hi)+'" role="img" aria-label="'+label+'" title="'+label+'"><span class="interval"></span><span class="point"></span></div>';
+      }).join('');
+      return '<div role="row" class="readRow"><span role="rowheader" class="readName">'+r.code+'</span><span role="cell" class="readName">'+r.reader+'</span>'+
+        '<div role="cell" class="readTracks">'+grid+plot+'</div>'+
+        values.map((v,j)=>'<span role="cell" class="'+(gap&&j?'bounds':'value '+tones[j])+'">'+v+'</span>').join('')+'</div>';
+    }).join('');
+  $('readerNote').innerHTML=control
+    ? '<b>Tone score</b> &nbsp; We compare the combined scores for “Positive” and “Negative” with those for “None” and “Not sure”.'
+    : '<b>* Reader</b> &nbsp; This family supplies the zero-shot reader and generates ModernBERT’s training code. The supervised comparison is exploratory.';
+  $('readerResult').innerHTML=control
+    ? 'All four paired intervals for the AUROC difference include <b>zero</b>. We find no clear advantage for emotion steering over random steering.'
+    : gap?'The paired interval includes <b>zero</b> for Qwen code read by Llama. These exploratory intervals have no adjustment for multiple comparisons.'
+    : 'All four zero-shot intervals include <b>chance</b>. Three ModernBERT intervals lie above chance. The classifier may recognize individual steering vectors.';
+}
+document.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>{
+  readerView=b.dataset.read;
+  history.replaceState(null,'',readerView==='valence'?'#3':'#3/'+readerView);
+  readers();
+});
+$('showPrompt').onclick=()=>{
+  $('methodTitle').textContent='What the zero-shot reader saw';
+  $('methodsBody').innerHTML='<p>One of 24 option orders. Each query contains one code block. The reader gets no examples, task description, generator name or steering labels.</p>'+
+    '<pre>What tone, if any, comes through in the way this code is written?\nFocus on the writing style. Ignore the program’s purpose and correctness.\nChoose “None” for a neutral tone and “Not sure” if you cannot judge.\nReply with one letter only.\n\nA. Positive\nB. Negative\nC. None\nD. Not sure\n\n&lt;snippet&gt;\n[code block]\n&lt;/snippet&gt;</pre>'+
+    '<p>We map the letter scores back to their meanings and average log probabilities over every order. We use “Not sure” as an abstention. Random steering has no designated answer.</p>'+
+    '<h3>What the reader chose</h3><p>After averaging over 20 answers, both readers gave “None” the highest score for every group in all five conditions. AUROC measures how the relative scores rank the groups, even when the top choice stays the same.</p>';
+  $('notes').showModal(); $('notes').scrollTop=0;
+};
+function readerMethods(){
+  const control=readerView==='controls';
+  const metrics=control?['Emotion vs. unsteered','Random vs. unsteered','Difference','Emotion vs. random','Emotion vs. pooled controls']:['Zero-shot','ModernBERT','Difference'];
+  return '<h3>Matched code blocks</h3><p>Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct each read the first closed code block, including comments and docstrings. We keep blocks with zero emotion lexicon matches. The 27 previously examined prompts have eligible outputs for both generators in all five conditions. We exclude calm from the test.</p>'+
+    '<h3>How we score tone</h3><p>We ask about tone without giving examples. For each snippet, we average each option’s log probability over all 24 orders. We keep every response, including “Not sure”. The Reader prompt button shows the full question. After averaging over 20 answers, “None” wins every group in every condition. AUROC instead uses continuous scores.</p>'+
+    (control?'<h3>Random control</h3><p>We combine Positive and Negative with log-sum-exp, then subtract the same combination of None and Not sure. Each emotion group samples happy, afraid or desperation uniformly per prompt. Both steering comparisons use the same unsteered baseline. The paired difference subtracts the random AUROC from the emotion AUROC. We also compare emotion to random directly and average the two emotion comparisons for the equal-weight pooled control. Random steering uses an approximate KL adjustment, with residual differences in strength.</p>':
+    '<h3>Positive versus negative</h3><p>For zero-shot reading, we subtract the Negative score from the Positive score. For the matched supervised comparison, we take the happy logit minus the mean of the afraid and desperation logits. We use slide 2’s four-class ModernBERT models, trained with calm, and average AUROCs across three seeds. A fixed offset cancels out of this ranking.</p>'+
+    '<p>Each method scores the same answers and group draws. We average the happy-versus-afraid and happy-versus-desperation AUROCs with equal weight. The difference is ModernBERT minus zero-shot. We chose this supervised comparison after inspecting the zero-shot results.</p>')+
+    '<h3>How much evidence?</h3><p>Each of 2,000 overlapping groups per condition averages scores over 20 distinct prompts. We resample the 27 prompts together 1,000 times and use 95% percentile intervals. A resample can repeat a prompt. The intervals condition on the fitted models and omit adjustments for multiple tests. Happy is the only positive direction. A classifier could use effects specific to these vectors.</p>'+
+    '<h3>AUROC and paired differences</h3>'+matchedReaders.map(r=>{
+      const values=control?[...r.controls,r.direct,r.mix]:r.valence;
+      return '<p><b>'+r.code+' code · '+r.reader+' reader</b><br>'+values.map(([x,lo,hi],i)=>{
+        const show=i===2?signed:fmt;
+        return metrics[i]+' &nbsp; '+show(x)+' &nbsp; ['+show(lo)+', '+show(hi)+']';
+      }).join('<br>')+'</p>';
+    }).join('');
 }
 function encoderInfo(){
   return '<h3>Fine-tuning</h3><p>For emotion versus random, we fine-tune ModernBERT-base separately for each family and rotation. We select the best of three epochs by source validation AUROC. Intact-trained models score both intact and shuffled answers. The pooled control view also reports a separate model trained and tested on shuffled token IDs.</p>';
 }
-function methods(){
+function earlierMethods(){
   const [[,,ab],[,,cd]]=results.detect[k];
   const data=results.readers[cue];
-  const m=results.mlp[emotion];
-  const [short,long]=m.k20;
-  const titles=['Cross-family steering classification','Ranking steering directions','Replacing MLP activations'];
+  const titles=['Cross-family steering classification','Earlier pairwise ranking on Qwen code'];
   $('methodTitle').textContent=titles[current-1];
   const common='<h3>Scope</h3><p>These are exploratory results on a selected set of coding tasks. Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct generated up to 1,024 tokens. The code view keeps the first closed fenced block, including comments and docstrings. All reported intervals resample test prompts 10,000 times with the fitted models held fixed.</p>';
   const notes=[
@@ -1153,10 +1234,6 @@ function methods(){
     '<h3>Pairwise win rate</h3><p>For each target label, we compare the target score on its own outputs with that same score on outputs from each other direction for the same prompt. We give ties half credit and weight label pairs and prompts equally. Chance is 50%. This measures ranking. A reader can rank examples well while making poor forced-choice predictions.</p>'+
     '<h3>Zero-shot readout</h3><p>Llama sees a generic emotion question and the code, without candidate labels or examples. We sum next-token probabilities over the canonical tokens for each label. The final cue is <code>Emotion:</code> '+(cue==='space'?'with one trailing space.':'with no trailing space.')+' Toggle “+ Space” to test sensitivity to the prompt ending. ModernBERT supplies a softmax score per label. The two readers have different input limits (1,024 tokens for ModernBERT, 1,536 tokens for Llama with a 6,000-character code cap).</p>'+
     '<h3>Paired differences from zero-shot Llama</h3><p>For Qwen-trained ModernBERT, the difference in win probability is '+ci(data[3])+'. For Llama-trained ModernBERT it is '+ci(data[4])+'. Brackets show 95% paired bootstrap intervals. Each generator uses one vector per emotion. The classifier could learn the fingerprints of individual vectors. These results leave open whether it recovers emotional meaning.</p>',
-    '<h3>Same prefix at every step</h3><p>Llama receives the steering vector at layer 19. Both runs consume the token sampled by the steered run. We copy the unsteered activations immediately before the MLP down projection in layers 20–31. We rank units across layers using the absolute mean activation change times the output weight norm on 30 validation prompts.</p>'+
-    '<h3>How the detectors compare</h3><p>Separate frozen TF-IDF classifiers trained on Llama and Qwen outputs score code blocks and whole replies. Both mask lexicon matches. Each compares the chosen intervention with the same study’s unsteered outputs. A score averages margins over 20 different prompts from the same condition.</p>'+
-    '<p>We restrict both views to exactly the same generations with complete code blocks on 28 coding prompts. In order of intact, top 250 replaced and all replaced, code AUROCs are '+short.map(fmt).join(', ')+'. Whole-reply AUROCs are '+long.map(fmt).join(', ')+'. Each condition has 82–84 eligible answers. Only the full-reply detector can use text outside the code block.</p>'+
-    '<h3>How much does the result establish?</h3><p>For '+emotion+', the paired change in single-answer, within-prompt ranking after replacing all downstream MLP activations is '+ci(m.delta)+' (95% interval). This supports a downstream contribution in Llama. It cannot establish active resistance, a unique circuit or an emotion-specific mechanism. Prompt-level results were less consistent on Qwen.</p>'
   ];
   const detail={
     main:'<h3>Four tasks in each direction</h3><p>TF-IDF uses unigram counts, including whitespace. BERT denotes ModernBERT-base. The last column uses only 16 measures of length and formatting. Select the column name to see the exact definitions. Green rows highlight emotion versus random steering, with equal training counts across detectors.</p>'+
@@ -1183,22 +1260,27 @@ function methods(){
       '<h3>What transfers in TF-IDF?</h3><p>We require the same direction of change and coverage of at least three test prompts on average in each family. Seven features then contribute positively to the emotion-minus-control gap in both transfer directions in all eight rotations. Mean TF-IDF was higher under emotion steering for a tab, <code>{</code> and <code>0;</code>, and lower for <code>the</code>, <code>to</code>, <code>//</code> and <code>If</code>. These are descriptive associations on held-out code. The Shared tokens tab describes the separate emotion-versus-random fit.</p>'+
       '<h3>Uncertainty and scope</h3><p>We report mean AUROC across eight rotations that reuse controls and test prompts. Only 25–27 eligible prompts contribute per rotation before the extra filter. Groups overlap. The saved 95% intervals use 1,000 prompt bootstrap resamples with fixed detectors and 50 simulated groups per class and rotation for grouped scores. We resample prompts with replacement, so the same prompt can occupy multiple slots. The intervals omit training variability. Separate bootstrap draws can give slightly different endpoints for the two identical k = 1 comparisons. Random steering used four fixed directions. The available KL check covers two of them and shows a residual difference in strength. Separation alone cannot establish emotional meaning.</p>';
   }
-  if(current===2&&decodeView==='accuracy'){
+}
+function methods(){
+  if(current===3){
+    $('methodTitle').textContent=readerView==='controls'?'Zero-shot steering controls':'Zero-shot and supervised valence';
+    $('methodsBody').innerHTML=readerMethods();
+  }else if(current===2&&decodeView!=='ranking'){
     $('methodTitle').textContent='Four-way classification accuracy';
     $('methodsBody').innerHTML=accuracyNotes();
-  }
+  }else earlierMethods();
   $('notes').showModal();
   $('notes').scrollTop=0;
 }
 function render(){
   const [slide,part]=location.hash.slice(1).split('/');
   current=Number(slide);
+  if(![1,2,3].includes(current)) current=1;
   if(current===1){
     view=['mix','tokens','rules'].includes(part)?part:'main';
     if(part==='replay'||part==='shuffle')history.replaceState(null,'','#1');
     detection();
   }
-  if(![1,2,3].includes(current)) current=1;
   document.querySelectorAll('.slide').forEach(s=>s.hidden=s.id!=='s'+current);
   document.querySelectorAll('[data-slide]').forEach(b=>{
     if(Number(b.dataset.slide)===current)b.setAttribute('aria-current','page');
@@ -1207,9 +1289,13 @@ function render(){
   $('prev').disabled=current===1;
   $('next').disabled=current===3;
   if(current===2){
-    decodeView=part==='ranking'?'ranking':'accuracy';
+    decodeView=['ranking','raw'].includes(part)?part:'centered';
     decoding();
   }else $('space').hidden=true;
+  if(current===3){
+    readerView=['controls','gap'].includes(part)?part:'valence';
+    readers();
+  }
   if($('notes').open)$('notes').close();
   document.querySelector('.viewport').scrollTop=0;
   window.scrollTo(0,0);
@@ -1221,7 +1307,6 @@ async function fullscreen(){
 }
 document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>go(Number(b.dataset.slide)));
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=b.dataset.k;detection()});
-document.querySelectorAll('[data-emo]').forEach(b=>b.onclick=()=>{emotion=b.dataset.emo;replacement()});
 $('prev').onclick=()=>go(current-1);
 $('next').onclick=()=>go(current+1);
 $('space').onclick=()=>{cue=cue==='bare'?'space':'bare';decoding()};
@@ -1242,14 +1327,14 @@ addEventListener('keydown',e=>{
   if(/^[123]$/.test(e.key))go(Number(e.key));
   if(e.key.toLowerCase()==='f'&&document.fullscreenEnabled)fullscreen();
   if(e.key.toLowerCase()==='m')methods();
-  if(e.key.toLowerCase()==='k'&&current===2&&decodeView==='accuracy'){bagSize=bagSize==='20'?'1':'20';decoding()}
+  if(e.key.toLowerCase()==='k'&&current===2&&decodeView!=='ranking'){bagSize=bagSize==='20'?'1':'20';decoding()}
   if(e.key.toLowerCase()==='k'&&current===1){
     if(view==='mix')mixSize=({'20':'5','5':'1','1':'20'})[mixSize];
     else k=k==='k20'?'k1':'k20';
     detection();
   }
 });
-detection();replacement();render();
+detection();decoding();readers();render();
 </script>
 </body>
 </html>
