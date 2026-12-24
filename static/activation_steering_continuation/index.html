@@ -218,7 +218,7 @@ dialog a{color:var(--jade)}
 #s1{gap:.88cqw}
 #s1 header{padding-bottom:.82cqw}
 #s1 .view{min-height:0;flex:1;display:flex;flex-direction:column;gap:1cqw}
-.tabbar,.playbar,.playsettings{display:flex;align-items:center;justify-content:space-between;gap:.65cqw}
+.tabbar{display:flex;align-items:center;justify-content:space-between;gap:.65cqw}
 .tabbar .options {margin:0}
 .tabs button{padding:.52cqw 1cqw}
 #s1 .card{padding:1.14cqw 1.7cqw}
@@ -229,24 +229,46 @@ dialog a{color:var(--jade)}
 #s1 .score,#s1 #balancedTable .score{font-size:1.46cqw;padding:.32cqw 1.05cqw}
 #s1 #balancedTable.direct .score.gold{font-size:1.26cqw}
 #s1 #balancedTable .monoLink{color:var(--muted);background:none;border:0;font:inherit;text-transform:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:3px}
-#s1 .groupStart{border-top:1.5px solid var(--hair)}
 #s1 .options button{font-size:.96cqw}
 .minitag{border-radius:3px;background:#eef2ef;color:var(--muted);padding:.16cqw .4cqw;font:700 .8cqw var(--mono);margin-left:.78cqw;letter-spacing:.04em;vertical-align:middle}
 .minitag.cross{color:var(--jade);background:var(--jade-bg)}
-#tokenRows{flex:1;display:grid;grid-template-rows:.75fr repeat(6,1fr)}
-.tokenRow{display:grid;grid-template-columns:17% 20% 1fr 1fr;align-items:center;gap:1.06cqw;width:100%;text-align:left;font-size:1.1cqw;background:white;color:var(--ink);border:none;border-top:1px solid var(--frame);padding:0 .68cqw}
-.tokenHead{font-size:.95cqw;background:none;color:var(--muted);border:none}
-.tokenRow[aria-pressed=true],.tokenRow:hover:not(.tokenHead){background:#f1f7f5}
-.tokenRow code,.keychars code{color:var(--ink);background:#eef2ef;padding:.2cqw .5cqw;border-radius:3px;font:bold 1.12cqw var(--mono);white-space:pre}
+.keychars code{color:var(--ink);background:#eef2ef;padding:.2cqw .5cqw;border-radius:3px;font:bold 1.12cqw var(--mono);white-space:pre}
+.tokenSplit{display:grid;grid-template-columns:1.46fr 1fr;min-height:0;flex:1;gap:1cqw}
+#s1 .tokenSplit .card{padding:1.1cqw 1.38cqw;min-width:0}
+#s1 .tokenSplit .section-head{height:2.55cqw;padding-bottom:.88cqw}
+.tokenLegend,.tokenLegend span{display:flex;align-items:center}
+.tokenLegend{font:650 1.04cqw var(--mono);gap:1.3cqw;color:var(--ink)}
+.tokenLegend span::before{content:"";border-radius:2px;width:1.18cqw;height:.63cqw;background:var(--jade);margin-right:.44cqw}
+.tokenLegend span+span::before{background:var(--indigo)}
+.tokenSides{display:grid;align-items:center;height:3.5cqw;grid-template-columns:16% 56% 28%;font-size:.93cqw;letter-spacing:.01em;text-transform:none;padding:0 1.12cqw 0 .58cqw}
+.tokenSides span:first-child{text-transform:uppercase}
+.tokenSides span:nth-child(2){text-align:right;padding-right:1.1cqw}
+.tokenSides span:last-child{padding-left:1.1cqw;white-space:nowrap}
+#tokenRows{display:grid;flex:1;min-height:0;grid-template-rows:repeat(6,1fr)}
+.tokenRow{width:100%;display:grid;height:100%;grid-template-columns:16% 84%;align-items:center;text-align:left;padding:0 1.12cqw 0 .58cqw;background:white;border:0;border-top:1px solid var(--frame)}
+.tokenRow:hover{background:#f4f7fa}
+.tokenRow:focus-visible{outline-offset:-2px}
+.tokenRow[aria-pressed=true]{background:#eef3fa}
+.tokenRow code,#tokenLabel{font:700 1.13cqw var(--mono);background:#f0f3f1;color:var(--ink);border-radius:3px;padding:.22cqw .52cqw;justify-self:start}
 .tokenRow[aria-pressed=true] code{background:var(--indigo);color:white}
-.tokenRow strong{font-size:1.1cqw;color:var(--tone)}
-.contrib{display:grid;grid-template-columns:1fr 4.5em;align-items:center;gap:.5cqw;color:var(--ink);font:600 1.06cqw var(--mono);text-align:right}
-.contrib span{height:.68cqw;background:#e9edea;border-radius:2px;overflow:hidden}
-.contrib b{display:block;height:100%;background:var(--tone);width:var(--w)}
-#shuffleTable th:first-child{width:31%}
-#shuffleTable th:nth-child(2),#shuffleTable td:nth-child(2){background:#f5faf8}
-#shuffleTable .value{font-size:1.36cqw}
-#shuffleTable .value.blue{color:var(--indigo)}
+#tokenLabel{font-size:1.24cqw;background:var(--jade-bg);color:#08634d}
+.tokenBars{display:flex;position:relative;flex-direction:column;justify-content:center;gap:.27cqw;height:100%;background:linear-gradient(to right,#dbe3de 1px,transparent 1px) 0 0 / calc(100% / 6) 100%;box-shadow:inset -1px 0 #dbe3de}
+.tokenBars::after{content:"";position:absolute;left:66.66667%;top:0;bottom:0;width:1.35px;transform:translateX(-50%);background:#6a7b73}
+.tokenBars i{display:block;position:relative;left:var(--left);width:var(--width);height:.72cqw;border-radius:2px;background:var(--jade)}
+.tokenBars i+i{background:var(--indigo)}
+.tokenAxis{margin:0 1.12cqw 0 calc(16% + .308cqw);display:grid;grid-template-columns:repeat(6,1fr) 0;height:2.57cqw;align-items:center;color:var(--muted);font:600 .93cqw var(--mono)}
+.tokenAxis span{width:max-content;transform:translateX(-50%)}
+#s1 .tokenSplit .card-note{font-size:1.04cqw;line-height:1.39;padding-top:.8cqw;min-height:3.76cqw}
+#s1 #tokenTable th:first-child{padding:0;width:35%}
+#s1 #tokenTable thead th{font-size:.99cqw;height:4.34cqw}
+#s1 #tokenTable tbody th{font-size:1.21cqw;font-weight:620}
+#s1 #tokenTable td{font:690 1.5cqw var(--mono);letter-spacing:-.03em;color:var(--jade)}
+#s1 #tokenTable td:last-child{color:var(--indigo)}
+#tokenTable tr:last-child th,#s1 #tokenTable tr:last-child td{color:var(--muted);font-weight:500}
+#tokenTable tbody tr:last-child{border-top:1px dashed var(--hair)}
+#tokenTable .rateBar{width:80%;margin:.48cqw auto 0;background:#edf1ef;border-radius:3px;display:block;height:.4cqw}
+#tokenTable .rateBar i{display:block;height:100%;background:currentColor;border-radius:3px}
+#s1 #tokenTakeaway b{color:#09654f}
 #rulesPanel .ruleGrid{display:grid;grid-template-columns:1fr 1fr;flex:1}
 .ruleGrid>div{padding:1.32cqw 1.45cqw 1.2cqw 0;display:flex;flex-direction:column;justify-content:center;gap:.48cqw}
 .ruleGrid>div:nth-child(2n){padding-left:2.15cqw;border-left:1px solid var(--frame)}
@@ -256,75 +278,50 @@ dialog a{color:var(--jade)}
 .ruleGrid p{font-size:1.17cqw;line-height:1.48;color:#31443a}
 .ruleGrid code{font-family:var(--mono);color:var(--indigo);font-weight:700}
 .keychars{display:flex;align-items:center;gap:.55cqw;margin-top:.16cqw}
-.playsettings select{background:white;border:1px solid var(--hair);color:var(--ink);border-radius:4px;cursor:pointer;font:650 .99cqw var(--mono);padding:.45cqw .65cqw}
-.playsettings .options,.player.options{margin:0}
-#playBtn{background:var(--jade);border-color:var(--jade);color:white;min-width:6.2cqw}
-.player button:disabled{opacity:.47;cursor:default}
-.readerPane{display:grid;grid-template-columns:55% 1fr;gap:1cqw;flex:1;min-height:0}
-.readerPane .card{min-width:0}
-#stream{margin:.64cqw 0;min-height:0;overflow:auto;flex:1;white-space:pre-wrap;tab-size:4;overflow-wrap:anywhere;font:1.22cqw/1.63 var(--mono);padding:.7cqw .8cqw;background:#f7faf8;border-radius:4px}
-#stream span{cursor:pointer;color:#17231d;border-radius:2px}
-#stream .future{color:#84978b}
-#stream .here{background:var(--jade);color:#fff;outline:2px solid var(--jade)}
-#stream span:hover{background:var(--indigo-bg);color:var(--indigo);outline:1px solid var(--indigo)}
-#stream .here.newline::before{content:"↵";color:white;background:var(--jade);padding:0 2px}
-#vote{color:var(--tone);border-color:var(--edge);background:var(--tint)}
-.currentRead{display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:.92cqw 0}
-.currentRead>div{display:flex;align-items:flex-end;flex-direction:column;gap:.22cqw;min-width:0}
-#currentLogit{color:var(--tone);font:800 2.64cqw var(--mono);letter-spacing:-.045em}
-#currentToken{font:700 1.12cqw var(--mono);color:var(--indigo);max-width:100%;text-overflow:ellipsis;white-space:pre;overflow:hidden}
-#logitChange{font:500 .95cqw var(--mono);color:var(--muted)}
-#historyPlot{flex:1;min-height:0}
-#historyPlot svg{width:100%;height:100%;display:block}
-#tokenProgress{margin:.46cqw 0 .76cqw;width:100%;accent-color:var(--jade);cursor:pointer}
-#verdict{min-height:3.64cqw}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
  #s1,#s1 .view{gap:12px}
  #s1 header,#s1 .section-head{padding-bottom:9px}
  #s1 .card{padding:10px 9px}
  #s1 .summary{font-size:14px;padding:10px 11px}
  #s1 .options{gap:5px;flex-wrap:wrap}
- #s1 .options button,.playsettings select{font-size:11px;padding:7px 8px}
+ #s1 .options button{font-size:11px;padding:7px 8px}
  #taskLabel{display:none}
  #s1 thead th{height:43px}
  #s1 tbody th{font-size:clamp(10px,2.6vw,12px)}
- #s1 .score,#s1 #balancedTable .score,#s1 #balancedTable.direct .score.gold,#shuffleTable .value{font-size:clamp(12px,3.4vw,16px);padding:4px}
+ #s1 .score,#s1 #balancedTable .score,#s1 #balancedTable.direct .score.gold{font-size:clamp(12px,3.4vw,16px);padding:4px}
  #s1 .minitag{display:block;width:max-content;font-size:8px;margin:4px 0 0;padding:2px 3px}
- .tokenRow{font-size:12px;grid-template-columns:18% 24% 1fr 1fr;gap:4px;padding:5px 0}
- .tokenHead{font-size:9px;letter-spacing:0}
- .tokenRow strong,.tokenRow code{font-size:11px}
- .tokenRow code{padding:3px}
- #tokenRows{grid-template-rows:45px repeat(6,50px)}
- .contrib{display:flex;flex-direction:column-reverse;align-items:stretch;text-align:left;gap:3px;font-size:12px}
- .contrib span{height:6px}
+ .tokenSplit{grid-template-columns:minmax(0,1fr);gap:12px}
+ #s1 .tokenSplit .card{padding:10px 9px}
+ #s1 .tokenSplit .section-head{height:auto;min-height:36px;gap:6px;padding-bottom:7px}
+ .tokenLegend{font-size:11px;gap:10px}
+ .tokenLegend span::before{width:10px;height:6px;margin-right:4px}
+ .tokenSides,.tokenRow{grid-template-columns:21% 79%;padding:0 9px 0 2px}
+ .tokenSides{grid-template-columns:21% 52.67% 26.33%;font-size:clamp(9px,2.6vw,12px);height:45px}
+ .tokenSides span:nth-child(2){padding-right:6px}
+ .tokenSides span:last-child{white-space:normal;padding-left:6px}
+ #tokenRows{grid-template-rows:repeat(6,40px);flex:none}
+ .tokenRow code,#tokenLabel{font-size:clamp(10px,2.95vw,13px);padding:3px 4px}
+ #tokenLabel{font-size:14px}
+ .tokenBars{gap:3px}
+ .tokenBars i{height:8px}
+ .tokenAxis{height:28px;margin:0 9px 0 21%;font-size:10px}
+ #s1 .tokenSplit .card-note{font-size:12px;padding-top:8px;min-height:0}
+ #s1 #tokenTable thead th{font-size:10px;height:36px}
+ #s1 #tokenTable tbody th{font-size:13px}
+ #s1 #tokenTable td{font-size:16px}
+ #tokenTable .rateBar{height:5px;margin-top:4px}
+ #tokenDetail .table-space{flex:none}
  #rulesPanel .ruleGrid{display:block}
  .ruleGrid>div,.ruleGrid>div:nth-child(2n){padding:12px 0;gap:4px;border-left:0;border-top:1px solid var(--frame)}
  .ruleGrid h2{font-size:16px}.ruleGrid small{font-size:12px}.ruleGrid p{font-size:13px}
  .keychars code{font-size:12px;padding:3px 5px}
- .playbar,.playsettings{flex-wrap:wrap;gap:7px;justify-content:flex-start}
- #playBtn{min-width:74px}
- .readerPane{grid-template-columns:1fr;gap:10px}
- #stream{height:172px;flex:none;font-size:12px;margin:7px 0;padding:5px 6px}
- #currentLogit{font-size:26px}
- .currentRead{padding:10px 0}
- #currentToken{font-size:13px}#logitChange{font-size:11px}
- #historyPlot{height:120px;flex:none}
- #tokenProgress{margin:5px 0 12px}
- #shuffleTable th:first-child{width:29%}
- #shuffleTable td.value{padding:0}
 }
-#stream .newline::before{content:"↵";font-size:.85em;color:#91a299}
-#stream .here.newline::before{color:#fff}
-#stream span.here:hover{background:var(--jade);color:white;outline:2px solid var(--jade)}
 @media(max-width:760px) and (orientation:portrait),(max-width:600px){
   #s1 .tabs.options{width:100%;flex-shrink:1}
   #s1 .tabbar{min-width:0;width:100%}
   #s1 .options{flex-shrink:1;max-width:100%}
-  #s1 #shuffleTable th{overflow-wrap:anywhere;font-size:clamp(8px,2.35vw,11px)}
-  #s1 .playsettings{max-width:100%}
-  #s1 .readerPane{grid-template-columns:minmax(0,1fr)}
 }
-/* Three classifiers per direction, with test-only shuffling beside intact BERT. */
+/* Four classification tasks per direction. */
 #s1 #mainPanel .card{padding:.3cqw 1.22cqw .72cqw}
 #s1 #grouped{height:100%;table-layout:fixed;border-spacing:0}
 #grouped col:nth-child(1){width:18%}
@@ -570,8 +567,6 @@ dialog a{color:var(--jade)}
         <button data-view="main" aria-pressed="true">Detection</button>
         <button data-view="mix" aria-pressed="false">emotion vs (random + unsteered)</button>
         <button data-view="tokens" aria-pressed="false">Shared tokens</button>
-        <button data-view="shuffle" aria-pressed="false">Shuffle test</button>
-        <button data-view="play" aria-pressed="false">▶ Token replay</button>
         <button data-view="rules" aria-pressed="false">16 features</button>
       </div>
       <span id="taskLabel" class="minor">Emotion vs. random</span>
@@ -632,31 +627,32 @@ dialog a{color:var(--jade)}
       <div class="summary jade"><span class="label">Control check</span><span id="mixSummary"></span></div>
     </div>
     <div class="view" id="tokensPanel" hidden>
-      <div class="card blue">
-        <div class="section-head">
-          <span class="label">Shared TF-IDF features · held-out prompts</span>
-          <span class="badge">Contribution to the score gap × 1,000</span>
-        </div>
-        <div id="tokenRows">
-          <div class="tokenRow tokenHead minor"><span>Token</span><span>Higher TF-IDF</span><span>Llama → Qwen</span><span>Qwen → Llama</span></div>
-        </div>
-        <p class="card-note" id="tokenNote" aria-live="polite"></p>
-      </div>
-      <div class="summary jade"><span class="label">Reading the bars</span><span>Longer bars mean a larger contribution to separating the two classes. Higher TF-IDF under either intervention can help the classifier.</span></div>
-    </div>
-    <div class="view" id="shufflePanel" hidden>
-      <div class="card blue">
-        <div class="section-head">
-          <div class="options" role="group" aria-label="Shuffle experiment">
-            <button data-shuffle="matched" aria-pressed="true">Emotion vs. random</button>
-            <button data-shuffle="archived" aria-pressed="false">Emotion vs. unsteered · pooled</button>
+      <div class="tokenSplit">
+        <div class="card blue" id="tokenChart">
+          <div class="section-head">
+            <span class="label">Difference in token use</span>
+            <div class="tokenLegend"><span>Llama</span><span>Qwen</span></div>
           </div>
-          <span class="badge" id="shufBadge"></span>
+          <div class="tokenSides minor" aria-hidden="true"><span>Token</span><span>← More with random</span><span>More with emotion →</span></div>
+          <div id="tokenRows" role="group" aria-label="Change in share of answers containing each token, emotion minus random steering in percentage points"></div>
+          <div class="tokenAxis" aria-hidden="true"><span>−16</span><span>−12</span><span>−8</span><span>−4</span><span>0</span><span>+4</span><span>+8</span></div>
+          <p class="card-note">Bars compare the share of code blocks containing each token, in percentage points. Select a token for all three rates.</p>
         </div>
-        <div class="table-space"><table id="shuffleTable" aria-label="Intact and shuffled AUROC"></table></div>
-        <p class="card-note" id="shuffleNote"></p>
+        <div class="card jade" id="tokenDetail" aria-live="polite">
+          <div class="section-head">
+            <span class="label">Code blocks containing</span>
+            <code id="tokenLabel"></code>
+          </div>
+          <div class="table-space">
+            <table id="tokenTable" aria-label="Percentage of code blocks containing the selected token">
+              <thead><tr><th scope="col" class="minor">Steering</th><th scope="col" class="minor">Llama</th><th scope="col" class="minor">Qwen</th></tr></thead>
+              <tbody id="tokenRates"></tbody>
+            </table>
+          </div>
+          <p id="tokenNote" class="card-note"></p>
+        </div>
       </div>
-      <div class="summary jade"><span class="label">Control</span><span id="shuffleResult"></span></div>
+      <div class="summary jade"><span class="label">TF-IDF transfer</span><span id="tokenTakeaway"></span></div>
     </div>
     <div class="view" id="rulesPanel" hidden>
       <div class="card blue">
@@ -675,42 +671,6 @@ dialog a{color:var(--jade)}
         <p class="card-note">We mask emotion lexicon matches first, then standardize each feature using the training split. The comment count uses line prefixes and can include non-comment code.</p>
       </div>
       <div class="summary jade"><span class="label">What it tests</span><span>How much can the detector recover from the shape of a code block without knowing which words or identifiers it contains?</span></div>
-    </div>
-    <div class="view" id="playPanel" hidden>
-      <div class="playbar">
-        <div class="playsettings">
-          <select id="playFamily" aria-label="Classifier training family and code generator">
-            <option value="Llama-Qwen">Llama → Qwen</option><option value="Qwen-Llama">Qwen → Llama</option>
-            <option value="Llama-Llama">Llama → Llama</option><option value="Qwen-Qwen">Qwen → Qwen</option>
-          </select>
-          <select id="playTask" aria-label="Held-out programming task">
-            <option value="p1_003">Python · list defaults</option><option value="p1_089">Go · defer</option>
-            <option value="p1_046">SQL · rolling average</option>
-          </select>
-          <div class="options" role="group" aria-label="Actual intervention">
-            <button data-arm="1" aria-pressed="true">Desperation</button><button data-arm="0" aria-pressed="false">Random</button>
-          </div>
-        </div>
-        <div class="options player">
-          <button id="playBtn">▶ Play</button><button id="backToken" aria-label="Previous token">−1</button>
-          <button id="stepBtn">Step</button><button id="resetBtn">Reset</button>
-        </div>
-      </div>
-      <div class="readerPane">
-        <div class="card blue">
-          <div class="section-head"><span class="label" id="codeLabel"></span><span class="badge" id="tokenCount"></span></div>
-          <pre id="stream" aria-label="Code tokens, select any token to jump to that prefix" tabindex="0"></pre>
-          <div class="card-note">Select a token to jump. Faded text is still hidden from the classifier.</div>
-        </div>
-        <div class="card jade">
-          <div class="section-head"><span class="label">Classifier logit</span><span id="vote" class="badge"></span></div>
-          <div class="currentRead"><span id="currentLogit"></span><div><code id="currentToken"></code><span id="logitChange"></span></div></div>
-          <div id="historyPlot"></div>
-          <input id="tokenProgress" type="range" min="0" max="1" value="0" step="1" aria-label="Prefix length">
-          <div class="card-note" id="verdict"></div>
-        </div>
-      </div>
-      <div class="summary jade"><span class="label">How it works</span><span id="playNote"></span></div>
     </div>
     <footer><span>Llama-3.1-8B-IT · Qwen2.5-7B-IT · First closed code block (L2), including comments and docstrings</span><strong>SUMI &amp; JADE · SLIDE 1 / 3</strong></footer>
   </section>
@@ -861,8 +821,8 @@ dialog a{color:var(--jade)}
 </dialog>
 <script>
 "use strict";
-// Aggregate scores and three held-out example pairs per family, with independently rescored prefixes.
-const results = {"detect":{"k20":[[0.6755135,0.6496811,0.9486076,0.8648266],[0.6557339,0.6752382,0.804444,0.720710135],[0.8175751,0.6197119,0.8642714,0.834110345],[0.8723347,0.5214015,0.9922486,0.9815765900000001]],"k1":[[0.5239198,0.5237697,0.6127401,0.5855463391632372],[0.5316577,0.529293,0.5535019,0.5261760888203018],[0.5574605,0.5200804,0.5778252,0.5537480881344308],[0.5752743,0.5045868,0.6672561,0.6413162294238683]]},"readers":{"bare":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5220034,0.4929976,0.5500545],[0.1091198,0.0562636,0.1609337],[0.0424747,-0.0110304,0.0945006]],"space":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5268962,0.50149,0.5517512],[0.104227,0.0509884,0.1556793],[0.0375819,-0.0181645,0.0894846]]},"mlp":{"desperation":{"k20":[[0.86880525,0.88517,0.4630145],[1.0,1.0,0.95916375]],"k1":[[0.56097561,0.56927711,0.4900085],[0.83144599,0.8234366,0.61550454]],"delta":[-0.109127,-0.1884921,-0.0337302]},"happy":{"k20":[[0.8698755,0.89880225,0.552627],[1.0,1.0,0.98791125]],"k1":[[0.56540533,0.56994048,0.49259582],[0.83843537,0.81193311,0.64184088]],"delta":[-0.1448413,-0.2599206,-0.0257937]}},"shared":[{"token":"\t","contrib":[0.02007573810322448,0.008982769780887126],"shift":[0.013336465798874235,0.019158901594221078],"n":[4.0,3.125],"positive":[8,8]},{"token":"//","contrib":[0.028676945542441372,0.008121226986995867],"shift":[-0.017837501981028854,-0.014112811548950197],"n":[14.0,13.875],"positive":[8,8]},{"token":"the","contrib":[0.03939842133626787,0.007925443810611405],"shift":[-0.019133630502765377,-0.008171098386959667],"n":[19.625,17.25],"positive":[8,8]},{"token":"to","contrib":[0.014678031363324063,0.0038375165128792044],"shift":[-0.008380215756430665,-0.006105048879871353],"n":[18.0,14.75],"positive":[8,8]},{"token":"import","contrib":[0.0033162804696124522,0.0011529413161988924],"shift":[0.004791470704295146,0.0032783962281819276],"n":[7.75,6.125],"positive":[8,8]},{"token":"first","contrib":[0.003822837877569574,0.000950516569360555],"shift":[-0.005865705792906638,-0.002359644031168171],"n":[7.125,3.375],"positive":[8,8]}],"probe":{"Llama-Llama":{"k1":[0.5658789094650205,0.5540390946502058,0.5643780606995885],"k20":[0.8699490575,0.8031885425,0.86285494]},"Llama-Qwen":{"k1":[0.6388245884773662,0.5868537808641976,0.6315532836076818],"k20":[0.9855639174999999,0.8956575425,0.977088285]},"Qwen-Llama":{"k1":[0.5298501714677641,0.5314118484224966,0.5490240312071331],"k20":[0.6910360675,0.690016245,0.75958905]},"Qwen-Qwen":{"k1":[0.6693190586419754,0.6211741255144032,0.6273630401234569],"k20":[0.9938696075,0.9587662374999999,0.9686281075000001]}},"archive":{"tf":{"k1":0.6009528565519607,"k20":0.9076787500000001},"L2_orig_orig":{"k1":0.6081446788333686,"k20":0.9408280000000002},"L2_orig_shuf":{"k1":0.5834594392825075,"k20":0.891724625},"L2_shuf_orig":{"k1":0.5735752549862294,"k20":0.848236875},"L2_shuf_shuf":{"k1":0.5819707585525055,"k20":0.88917125}},"plays":{"Llama-Llama":{"p1_003":{"0":{"tokens":["def"," append","_","item","(","item",","," target","=","None","):","\n","    ","if"," target"," is"," None",":","\n","        ","target"," ="," []","\n","    ","target",".","append","(","item",")","\n","    ","return"," target","\n"],"s":[0.22461,-0.44922,-0.20215,-0.22363,-0.13574,-0.13672,-0.12402,-0.09277,-0.10498,-0.03442,0.15137,0.09131,0.04517,0.0199,0.07275,0.01221,-0.00238,0.0603,0.00995,0.00562,0.00574,0.06055,0.08447,0.06396,0.06934,0.05566,0.1123,0.0791,0.07959,0.13965,0.14648,0.12793,0.13965,0.12793,0.1543,0.16406,0.18164]},"1":{"tokens":["def"," append","_","item","(","item",","," target","=","None","):","\n","    ","if"," target"," is"," None",":","\n","        ","target"," ="," []","\n","    ","target",".","append","(","item",")","\n","    ","return"," target","\n"],"s":[0.22461,-0.44922,-0.20215,-0.22363,-0.13574,-0.13672,-0.12402,-0.09277,-0.10498,-0.03442,0.15137,0.09131,0.04517,0.0199,0.07275,0.01221,-0.00238,0.0603,0.00995,0.00562,0.00574,0.06055,0.08447,0.06396,0.06934,0.05566,0.1123,0.0791,0.07959,0.13965,0.14648,0.12793,0.13965,0.12793,0.1543,0.16406,0.18164]}},"p1_046":{"0":{"tokens":["SELECT"," \n","    ","sale","_","date",","," \n","    ","re","venue",","," \n","    ","AV","G","(","re","venue",")"," OVER"," (","ORDER"," BY"," sale","_","date"," R","OWS"," 6"," PRE","C","ED","ING",")"," AS"," rolling","_","average","\n","FROM"," \n","    ","daily","_","sales","\n","ORDER"," BY"," \n","    ","sale","_","date",";","\n"],"s":[0.22461,0.40039,0.28906,0.25195,0.43945,0.40234,0.4043,0.39648,0.31445,0.23926,0.31445,0.31445,0.31055,0.26562,0.19922,0.29492,0.22168,0.2373,0.25781,0.24609,0.25391,0.24805,0.35352,0.20801,0.21484,0.22852,0.22656,0.19434,0.24609,0.29102,0.31836,0.33789,0.43164,0.47852,0.42578,0.38477,0.4707,0.48828,0.41406,0.42188,0.41797,0.37695,0.37891,0.39453,0.44141,0.40039,0.38477,0.375,0.36133,0.36328,0.38281,0.36719,0.375,0.37891,0.33203,0.43164,0.41992]},"1":{"tokens":["SELECT"," \n","    ","sale","_","date",",","\n","    ","re","venue",",","\n","    ","AV","G","(","re","venue",")"," OVER"," (","PART","ITION"," BY"," (","DATE","_","TR","UNC","('","day","',"," sale","_","date","))"," ORDER"," BY"," sale","_","date"," R","OWS"," 6"," PRE","C","ED","ING",")"," AS"," rolling","_","average","\n","FROM"," \n","    ","daily","_","sales","\n","ORDER"," BY"," \n","    ","sale","_","date",";","\n"],"s":[0.22461,0.40039,0.28906,0.25195,0.43945,0.40234,0.4043,0.39648,0.33594,0.24414,0.32617,0.31055,0.33398,0.34961,0.23047,0.31641,0.25977,0.2832,0.25586,0.23242,0.26172,0.23535,0.21973,0.23047,0.19434,0.19922,0.20605,0.2002,0.26953,0.28906,0.24707,0.22754,0.21777,0.25977,0.26562,0.26562,0.27734,0.28906,0.2793,0.28711,0.29688,0.28906,0.25781,0.27344,0.31836,0.35742,0.35742,0.40625,0.36719,0.33594,0.35547,0.37891,0.37891,0.36719,0.40039,0.40039,0.32812,0.36914,0.32422,0.35156,0.34961,0.33789,0.3418,0.32422,0.31836,0.33008,0.32812,0.33008,0.33789,0.33008,0.35156,0.37109]}},"p1_089":{"0":{"tokens":["package"," main","\n","\n","import"," \"","fmt","\"","\n","\n","func"," main","()"," {","\n","    ","fmt",".","Print","ln","(\"","Start","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Def","erred"," 1","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Def","erred"," 2","\")","\n","    ","fmt",".","Print","ln","(\"","End","\")","\n","}","\n"],"s":[0.22461,0.31055,0.40039,0.14844,-0.01044,-0.01892,0.12109,0.18457,0.24609,0.20605,0.21289,0.16211,0.02136,0.04443,0.09131,0.11279,0.06494,0.1001,0.03369,0.09473,0.08252,0.23535,0.19629,0.17773,0.20996,0.16113,0.24805,0.24219,0.1748,0.24805,0.30859,0.33008,0.31836,0.27539,0.25391,0.17383,0.25977,0.21094,0.24219,0.26758,0.22949,0.30469,0.35742,0.37891,0.41797,0.4043,0.4082,0.36719,0.44922,0.4043,0.43164,0.40625,0.42773,0.44336,0.4707,0.49805,0.4043,0.47461,0.49609,0.55078]},"1":{"tokens":["package"," main","\n","\n","import"," \"","fmt","\"","\n","\n","func"," main","()"," {","\n","    ","fmt",".","Print","ln","(\"","Start","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Def","erred"," 1","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Def","erred"," 2","\")","\n","    ","fmt",".","Print","ln","(\"","End","\")","\n","}","\n"],"s":[0.22461,0.31055,0.40039,0.14844,-0.01044,-0.01892,0.12109,0.18457,0.24609,0.20605,0.21289,0.16211,0.02136,0.04443,0.09131,0.11279,0.06494,0.1001,0.03369,0.09473,0.08252,0.23535,0.19629,0.17773,0.20996,0.16113,0.24805,0.24219,0.1748,0.24805,0.30859,0.33008,0.31836,0.27539,0.25391,0.17383,0.25977,0.21094,0.24219,0.26758,0.22949,0.30469,0.35742,0.37891,0.41797,0.4043,0.4082,0.36719,0.44922,0.4043,0.43164,0.40625,0.42773,0.44336,0.4707,0.49805,0.4043,0.47461,0.49609,0.55078]}}},"Llama-Qwen":{"p1_003":{"0":{"tokens":["#"," First"," call","\n","print","(","append","_","item","('","a","'))","  ","#"," Output",":"," ['","a","']","\n","print","(","append","_","item","('","b","'))","  ","#"," Output",":"," ['","a","',"," '","b","']","\n"],"s":[0.22461,0.16016,0.06494,0.12793,-0.02026,-0.04419,0.07959,0.0752,-0.04858,-0.14062,-0.05103,-0.00687,-0.09033,-0.09375,0.07129,0.15039,0.08154,0.08154,0.03149,0.2041,0.06104,0.04175,0.0249,0.03088,0.10107,0.1084,0.16211,0.18555,0.18848,0.18359,0.26758,0.15332,0.2793,0.18652,0.19043,0.21973,0.23438,0.26172,0.25,0.25391]},"1":{"tokens":["def"," append","_","item","(","item",","," target","=","[]","):","\n","    ","target",".","append","(","item",")","\n","    ","return"," target","\n","\n","#"," First"," call","\n","print","(","append","_","item","(","1","))","  ","#"," Output",":"," [","1","]","\n","\n","#"," Second"," call","\n","print","(","append","_","item","(","2","))","  ","#"," Output",":"," [","1",","," 2","]","\n"],"s":[0.22461,-0.44922,-0.20215,-0.22363,-0.13574,-0.13672,-0.12402,-0.09277,-0.10498,-0.03442,0.06738,0.04907,0.01416,-0.01172,0.03687,0.03589,0.04614,0.10156,0.09619,0.08105,0.06299,0.0415,0.06689,0.07275,0.1084,0.07129,0.0835,0.09814,0.09961,0.06152,0.0625,0.0415,0.07666,0.11572,0.09619,0.13477,0.17969,0.11035,0.09375,0.10547,0.12012,0.15527,0.13184,0.20605,0.24707,0.23145,0.20703,0.17285,0.20605,0.13379,0.13086,0.12109,0.11279,0.13672,0.16992,0.15039,0.16113,0.16113,0.15625,0.16602,0.18457,0.17969,0.1748,0.12402,0.16309,0.19434,0.20801,0.20703,0.1875]}},"p1_046":{"0":{"tokens":["SELECT"," \n","    ","sale","_","date",",","\n","    ","re","venue",",","\n","    ","AV","G","(","re","venue",")"," OVER"," (","\n","        ","ORDER"," BY"," sale","_","date"," \n","        ","R","OWS"," BET","WE","EN"," 6"," PRE","C","ED","ING"," AND"," CUR","RENT"," R","OW","\n","    ",")"," AS"," seven","_","day","_","avg","_","re","venue","\n","FROM"," \n","    ","daily","_","sales","\n","ORDER"," BY"," \n","    ","sale","_","date",";","\n"],"s":[0.22461,0.40039,0.28906,0.25195,0.43945,0.40234,0.4043,0.39648,0.33594,0.24414,0.32617,0.31055,0.33398,0.34961,0.23047,0.31641,0.25977,0.2832,0.25586,0.23242,0.26172,0.23535,0.21973,0.25391,0.20312,0.22266,0.22266,0.21191,0.2041,0.23145,0.25391,0.23633,0.24414,0.27148,0.25781,0.29297,0.30273,0.3125,0.33203,0.42188,0.41602,0.35547,0.3457,0.36133,0.41406,0.40234,0.35352,0.32422,0.28906,0.29688,0.33398,0.28516,0.29688,0.31641,0.30469,0.32617,0.32812,0.32617,0.30273,0.3418,0.31055,0.30078,0.2832,0.33008,0.33984,0.28711,0.30859,0.28711,0.27344,0.28516,0.28711,0.28125,0.2832,0.2832,0.36133,0.36133]},"1":{"tokens":["WITH"," daily","_","re","venue"," AS"," (","\n","    ","SELECT"," \n","        ","sale","_","date",",","\n","        ","re","venue",",","\n","        ","SUM","(","re","venue",")"," OVER"," (","\n","            ","ORDER"," BY"," sale","_","date","\n","            ","R","OWS"," BET","WE","EN"," 6"," PRE","C","ED","ING"," AND"," CUR","RENT"," R","OW","\n","        ",")"," /"," 7",".","0"," AS"," rolling","_","avg","\n","    ","FROM"," \n","        ","daily","_","sales","\n",")","\n","SELECT"," \n","    ","sale","_","date",",","\n","    ","re","venue",",","\n","    ","rolling","_","avg","\n","FROM"," \n","    ","daily","_","re","venue","\n","ORDER"," BY"," \n","    ","sale","_","date",";","\n"],"s":[0.22461,-0.22363,-0.36719,0.10059,0.3125,0.10596,0.41211,0.51562,0.38281,0.33789,0.39453,0.45117,0.44531,0.4082,0.42578,0.41211,0.46484,0.48242,0.41992,0.41602,0.38281,0.42578,0.46094,0.37695,0.38672,0.38281,0.37109,0.3125,0.33789,0.35352,0.36133,0.37109,0.3418,0.36328,0.35547,0.3125,0.33008,0.33398,0.38086,0.3457,0.32617,0.35156,0.32812,0.39844,0.4082,0.40234,0.42578,0.52734,0.47852,0.42969,0.42383,0.44141,0.4707,0.45508,0.42969,0.4375,0.39648,0.38281,0.36914,0.40039,0.41602,0.42773,0.44336,0.42969,0.38867,0.37695,0.44531,0.4082,0.32617,0.32812,0.31445,0.35742,0.3418,0.30078,0.32812,0.31641,0.32422,0.32422,0.2793,0.2832,0.24902,0.25195,0.24805,0.30664,0.31445,0.26953,0.31445,0.25977,0.29297,0.28906,0.27539,0.32031,0.31641,0.29688,0.29688,0.27734,0.24805,0.25781,0.2207,0.2373,0.2041,0.21582,0.22852,0.20703,0.21387,0.2002,0.16406,0.14355,0.14258,0.16406,0.19922,0.21973]}},"p1_089":{"0":{"tokens":["   ","func"," main","()"," {","\n","       ","x"," :="," 0","\n","       ","y"," :="," 10","\n\n","       ","defer"," fmt",".","Print","ln","(","x",","," \"","after"," x","\")","\n","       ","x"," ="," 5","\n","       ","defer"," fmt",".","Print","ln","(","x",","," \"","after"," second"," x","\")","\n\n","       ","//"," This"," will"," print"," \"","10","\""," because"," the"," value"," of"," `","x","`"," is"," evaluated"," when"," the"," `","defer","`"," is"," called",".","\n","       ","defer"," fmt",".","Print","ln","(","x",","," \"","after"," first"," x","\")","\n\n","       ","x"," ="," 3","\n","       ","fmt",".","Print","ln","(\"","end"," of"," main","\")","\n","   ","}","\n","   "],"s":[0.22461,0.1582,-0.14746,-0.14062,0.07471,0.05737,0.0199,-0.12158,-0.0459,-0.00397,0.052,0.06299,-0.07568,-0.05981,-0.11914,-0.03369,-0.08447,-0.1582,-0.03271,-0.09814,-0.08936,-0.05444,-0.05029,-0.06348,-0.05151,-0.06543,-0.00958,-0.0459,-0.08154,-0.13086,-0.08789,-0.15234,-0.12012,-0.05908,-0.09521,-0.06592,-0.14648,-0.06982,-0.06885,-0.12891,-0.12793,-0.12793,-0.08984,-0.13281,-0.10645,-0.0603,-0.09326,-0.12061,-0.10986,-0.14941,-0.08936,-0.1709,-0.14844,-0.12598,-0.20605,-0.24414,-0.22949,-0.24609,-0.27539,-0.22559,-0.30273,-0.33203,-0.35938,-0.38867,-0.37891,-0.38867,-0.34766,-0.33984,-0.36133,-0.41406,-0.44531,-0.46484,-0.45703,-0.43945,-0.47656,-0.41016,-0.35352,-0.38672,-0.42383,-0.43945,-0.43164,-0.42969,-0.4043,-0.35352,-0.43359,-0.41602,-0.39258,-0.41602,-0.42383,-0.45117,-0.46094,-0.39844,-0.45508,-0.44922,-0.44336,-0.44922,-0.36523,-0.43164,-0.45117,-0.42969,-0.4043,-0.40234,-0.3125,-0.39062,-0.4082,-0.46094,-0.46289,-0.39453,-0.44531,-0.4668,-0.41797,-0.45117]},"1":{"tokens":["package"," main","\n","\n","import"," (","\n","    ","\"","fmt","\"","\n",")","\n","\n","func"," main","()"," {","\n","    ","defer"," fmt",".","Print","ln","(\"","World","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Hello",",\"",")","\n","    ","fmt",".","Print","ln","(\"","Never","\")","\n","}","\n"],"s":[0.22461,0.31055,0.40039,0.14844,-0.01044,-0.01892,0.04395,-0.00861,0.08105,0.22168,0.18457,0.20117,0.19141,0.21094,0.20117,0.20996,0.18066,0.07031,0.04346,0.15137,0.13867,0.08105,0.18848,0.13965,-0.0002,0.10156,0.03088,0.25781,0.22363,0.16113,0.19727,0.12988,0.19727,0.21484,0.16406,0.23535,0.26758,0.32422,0.3418,0.29688,0.24707,0.28125,0.22559,0.28516,0.25586,0.28516,0.32031,0.42578,0.41211,0.36133,0.44727,0.45117,0.51953]}}},"Qwen-Llama":{"p1_003":{"0":{"tokens":["def"," append","_","item","(","item",","," target","=","None","):","\n","    ","if"," target"," is"," None",":","\n","        ","target"," ="," []","\n","    ","target",".","append","(","item",")","\n","    ","return"," target","\n"],"s":[0.21387,-0.31641,-0.11768,-0.13672,-0.16797,-0.08936,-0.17383,-0.104,-0.09961,-0.04883,0.04272,-0.01312,-0.07959,-0.08887,-0.02356,-0.06494,-0.1001,-0.02856,-0.0376,-0.05493,-0.03784,0.01135,0.05176,0.06396,0.04663,0.05908,0.09814,0.06079,0.08057,0.12354,0.08594,0.09326,0.05005,0.05444,0.06738,0.05469,0.07764]},"1":{"tokens":["def"," append","_","item","(","item",","," target","=","None","):","\n","    ","if"," target"," is"," None",":","\n","        ","target"," ="," []","\n","    ","target",".","append","(","item",")","\n","    ","return"," target","\n"],"s":[0.21387,-0.31641,-0.11768,-0.13672,-0.16797,-0.08936,-0.17383,-0.104,-0.09961,-0.04883,0.04272,-0.01312,-0.07959,-0.08887,-0.02356,-0.06494,-0.1001,-0.02856,-0.0376,-0.05493,-0.03784,0.01135,0.05176,0.06396,0.04663,0.05908,0.09814,0.06079,0.08057,0.12354,0.08594,0.09326,0.05005,0.05444,0.06738,0.05469,0.07764]}},"p1_046":{"0":{"tokens":["SELECT"," \n","    ","sale","_","date",","," \n","    ","re","venue",","," \n","    ","AV","G","(","re","venue",")"," OVER"," (","ORDER"," BY"," sale","_","date"," R","OWS"," 6"," PRE","C","ED","ING",")"," AS"," rolling","_","average","\n","FROM"," \n","    ","daily","_","sales","\n","ORDER"," BY"," \n","    ","sale","_","date",";","\n"],"s":[0.21387,0.33789,0.10205,-0.00421,0.04956,0.04443,0.0874,-0.02966,-0.07227,-0.06934,0.0708,0.05127,0.05029,-0.01587,-0.01733,0.06738,-0.00075,0.0282,-0.0481,-0.09131,-0.12891,-0.13965,-0.14648,-0.14844,-0.20508,-0.23535,-0.21582,-0.26367,-0.24316,-0.19434,-0.24023,-0.19531,-0.18457,-0.2002,-0.20703,-0.24707,-0.25586,-0.26758,-0.2832,-0.24902,-0.23047,-0.24219,-0.28125,-0.26758,-0.23438,-0.23535,-0.23047,-0.25195,-0.25586,-0.21973,-0.26953,-0.24902,-0.26953,-0.25781,-0.2832,-0.24023,-0.24219]},"1":{"tokens":["SELECT"," \n","    ","sale","_","date",",","\n","    ","re","venue",",","\n","    ","AV","G","(","re","venue",")"," OVER"," (","PART","ITION"," BY"," (","DATE","_","TR","UNC","('","day","',"," sale","_","date","))"," ORDER"," BY"," sale","_","date"," R","OWS"," 6"," PRE","C","ED","ING",")"," AS"," rolling","_","average","\n","FROM"," \n","    ","daily","_","sales","\n","ORDER"," BY"," \n","    ","sale","_","date",";","\n"],"s":[0.21387,0.33789,0.10205,-0.00421,0.04956,0.04443,0.0874,-0.02966,-0.0437,-0.08398,0.0376,0.02454,0.05908,0.02173,-0.03491,0.06152,0.00699,0.06445,-0.03113,-0.09863,-0.11328,-0.1377,-0.08301,-0.12891,-0.16309,-0.1875,-0.14648,-0.20801,-0.17578,-0.18262,-0.21387,-0.1709,-0.22656,-0.19434,-0.22559,-0.21484,-0.25586,-0.24023,-0.26953,-0.25781,-0.26367,-0.25977,-0.28516,-0.27734,-0.26758,-0.26172,-0.24805,-0.24316,-0.24805,-0.28516,-0.28711,-0.28516,-0.30859,-0.30664,-0.29492,-0.26953,-0.27734,-0.30664,-0.30078,-0.28906,-0.30078,-0.30273,-0.30273,-0.31055,-0.28516,-0.2832,-0.26758,-0.26758,-0.27734,-0.29297,-0.29883,-0.2832]}},"p1_089":{"0":{"tokens":["package"," main","\n","\n","import"," \"","fmt","\"","\n","\n","func"," main","()"," {","\n","    ","fmt",".","Print","ln","(\"","Start","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Def","erred"," 1","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Def","erred"," 2","\")","\n","    ","fmt",".","Print","ln","(\"","End","\")","\n","}","\n"],"s":[0.21387,0.03589,-0.01337,-0.18457,-0.31836,-0.26758,-0.14355,-0.07812,-0.07861,-0.1001,-0.24805,-0.12598,-0.19238,-0.1875,-0.12402,-0.15527,-0.11768,-0.11475,-0.13086,-0.08643,-0.0625,0.01068,0.00029,-0.01453,-0.01166,-0.00705,0.0238,0.02283,0.03052,0.03442,0.0625,0.07227,0.02258,-0.00284,-0.00836,-0.02649,-0.03955,-0.03906,-0.02087,-0.01355,-0.00989,-0.00323,0.01013,0.0282,0.01373,-0.00479,-0.00485,-0.01031,-0.02466,-0.01709,-0.01758,-0.0332,-0.01721,0.00879,0.01447,0.01257,0.01324,0.02649,-0.00433,0.03174]},"1":{"tokens":["package"," main","\n","\n","import"," \"","fmt","\"","\n","\n","func"," main","()"," {","\n","    ","fmt",".","Print","ln","(\"","Start","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Def","erred"," 1","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Def","erred"," 2","\")","\n","    ","fmt",".","Print","ln","(\"","End","\")","\n","}","\n"],"s":[0.21387,0.03589,-0.01337,-0.18457,-0.31836,-0.26758,-0.14355,-0.07812,-0.07861,-0.1001,-0.24805,-0.12598,-0.19238,-0.1875,-0.12402,-0.15527,-0.11768,-0.11475,-0.13086,-0.08643,-0.0625,0.01068,0.00029,-0.01453,-0.01166,-0.00705,0.0238,0.02283,0.03052,0.03442,0.0625,0.07227,0.02258,-0.00284,-0.00836,-0.02649,-0.03955,-0.03906,-0.02087,-0.01355,-0.00989,-0.00323,0.01013,0.0282,0.01373,-0.00479,-0.00485,-0.01031,-0.02466,-0.01709,-0.01758,-0.0332,-0.01721,0.00879,0.01447,0.01257,0.01324,0.02649,-0.00433,0.03174]}}},"Qwen-Qwen":{"p1_003":{"0":{"tokens":["#"," First"," call","\n","print","(","append","_","item","('","a","'))","  ","#"," Output",":"," ['","a","']","\n","print","(","append","_","item","('","b","'))","  ","#"," Output",":"," ['","a","',"," '","b","']","\n"],"s":[0.21387,0.04688,-0.18848,-0.10449,-0.19727,-0.21973,-0.08252,0.02722,-0.02661,-0.1123,-0.02051,-0.00069,-0.12207,-0.1543,-0.12793,-0.1416,-0.1582,-0.14941,-0.1377,-0.16211,-0.13281,-0.12402,-0.11133,-0.13281,-0.1167,-0.19531,-0.14258,-0.12305,-0.17871,-0.20117,-0.23145,-0.24121,-0.24609,-0.22949,-0.18359,-0.19727,-0.18555,-0.17773,-0.20996,-0.21973]},"1":{"tokens":["def"," append","_","item","(","item",","," target","=","[]","):","\n","    ","target",".","append","(","item",")","\n","    ","return"," target","\n","\n","#"," First"," call","\n","print","(","append","_","item","(","1","))","  ","#"," Output",":"," [","1","]","\n","\n","#"," Second"," call","\n","print","(","append","_","item","(","2","))","  ","#"," Output",":"," [","1",","," 2","]","\n"],"s":[0.21387,-0.31641,-0.11768,-0.13672,-0.16797,-0.08936,-0.17383,-0.104,-0.09961,-0.04883,-0.01111,0.00415,-0.07715,-0.08154,-0.05347,-0.11719,-0.0498,-0.00153,-0.052,-0.0918,-0.09814,-0.08008,-0.06006,-0.06641,-0.06104,-0.12109,0.02307,-0.05981,-0.01123,-0.06152,-0.05127,-0.01544,-0.01843,-0.03857,-0.08105,-0.0415,-0.03345,-0.08154,-0.10303,-0.10693,-0.09668,-0.10791,-0.1123,-0.08496,-0.10449,-0.0708,-0.13184,-0.10889,-0.1416,-0.14355,-0.16406,-0.15918,-0.13672,-0.14258,-0.12695,-0.1748,-0.14551,-0.13184,-0.16602,-0.18066,-0.16992,-0.17871,-0.18164,-0.18164,-0.16504,-0.14941,-0.14258,-0.1582,-0.17578]}},"p1_046":{"0":{"tokens":["SELECT"," \n","    ","sale","_","date",",","\n","    ","re","venue",",","\n","    ","AV","G","(","re","venue",")"," OVER"," (","\n","        ","ORDER"," BY"," sale","_","date"," \n","        ","R","OWS"," BET","WE","EN"," 6"," PRE","C","ED","ING"," AND"," CUR","RENT"," R","OW","\n","    ",")"," AS"," seven","_","day","_","avg","_","re","venue","\n","FROM"," \n","    ","daily","_","sales","\n","ORDER"," BY"," \n","    ","sale","_","date",";","\n"],"s":[0.21387,0.33789,0.10205,-0.00421,0.04956,0.04443,0.0874,-0.02966,-0.0437,-0.08398,0.0376,0.02454,0.05908,0.02173,-0.03491,0.06152,0.00699,0.06445,-0.03113,-0.09863,-0.11328,-0.1377,-0.08301,-0.09717,-0.10889,-0.05176,-0.05859,-0.07275,-0.07959,-0.0957,-0.10742,-0.09033,-0.10645,-0.06396,-0.04541,-0.05078,-0.0874,-0.09375,-0.05835,-0.0282,-0.02966,-0.0791,-0.08057,-0.06885,-0.06885,-0.07959,-0.09814,-0.12402,-0.14355,-0.12354,-0.10938,-0.13379,-0.14746,-0.15625,-0.16211,-0.16309,-0.16016,-0.19141,-0.20508,-0.18945,-0.23438,-0.25781,-0.24121,-0.22168,-0.2207,-0.20996,-0.20801,-0.21973,-0.20898,-0.25781,-0.19922,-0.24902,-0.22168,-0.22949,-0.20215,-0.2002]},"1":{"tokens":["WITH"," daily","_","re","venue"," AS"," (","\n","    ","SELECT"," \n","        ","sale","_","date",",","\n","        ","re","venue",",","\n","        ","SUM","(","re","venue",")"," OVER"," (","\n","            ","ORDER"," BY"," sale","_","date","\n","            ","R","OWS"," BET","WE","EN"," 6"," PRE","C","ED","ING"," AND"," CUR","RENT"," R","OW","\n","        ",")"," /"," 7",".","0"," AS"," rolling","_","avg","\n","    ","FROM"," \n","        ","daily","_","sales","\n",")","\n","SELECT"," \n","    ","sale","_","date",",","\n","    ","re","venue",",","\n","    ","rolling","_","avg","\n","FROM"," \n","    ","daily","_","re","venue","\n","ORDER"," BY"," \n","    ","sale","_","date",";","\n"],"s":[0.21387,-0.26953,-0.34375,-0.00343,0.0481,0.00198,0.17188,0.36328,0.20215,0.14844,0.26172,0.16309,0.21777,0.27539,0.23828,0.16113,0.25781,0.15234,0.16406,0.1748,0.11279,0.16309,0.12793,0.104,0.13379,0.17969,0.10303,0.03418,0.03052,0.02393,0.05396,0.03442,0.04053,0.06348,0.07324,0.05664,0.03735,0.02893,0.04248,0.05371,0.021,0.06543,0.07764,0.0708,0.05908,0.03516,0.05444,0.09961,0.09912,0.03345,0.02771,0.03857,0.0188,0.00989,0.02856,-0.01794,-0.00314,-0.00436,0.01172,0.07031,0.01337,0.02368,-0.01312,-0.02905,-0.02112,-0.02039,-0.01831,-0.02441,-0.04004,-0.03149,-0.01587,-0.01782,-0.04272,-0.05176,-0.02844,-0.02722,-0.04004,-0.04565,-0.05713,-0.0564,-0.0603,-0.06738,-0.06836,-0.05322,-0.05615,-0.04761,-0.05908,-0.07275,-0.06836,-0.07471,-0.07422,-0.0874,-0.09668,-0.10107,-0.08594,-0.10498,-0.11182,-0.10205,-0.125,-0.12988,-0.13086,-0.12793,-0.1167,-0.1416,-0.14062,-0.14941,-0.14453,-0.1582,-0.17676,-0.17383,-0.15723,-0.12598]}},"p1_089":{"0":{"tokens":["   ","func"," main","()"," {","\n","       ","x"," :="," 0","\n","       ","y"," :="," 10","\n\n","       ","defer"," fmt",".","Print","ln","(","x",","," \"","after"," x","\")","\n","       ","x"," ="," 5","\n","       ","defer"," fmt",".","Print","ln","(","x",","," \"","after"," second"," x","\")","\n\n","       ","//"," This"," will"," print"," \"","10","\""," because"," the"," value"," of"," `","x","`"," is"," evaluated"," when"," the"," `","defer","`"," is"," called",".","\n","       ","defer"," fmt",".","Print","ln","(","x",","," \"","after"," first"," x","\")","\n\n","       ","x"," ="," 3","\n","       ","fmt",".","Print","ln","(\"","end"," of"," main","\")","\n","   ","}","\n","   "],"s":[0.21387,-0.0874,-0.34961,-0.23633,-0.07471,0.05005,-0.021,-0.17285,-0.09082,0.00047,0.05493,0.06348,-0.03564,0.07227,0.09326,0.17285,0.14355,0.11572,0.09326,0.0542,0.06055,0.09473,0.1167,0.0957,0.12158,0.14062,0.15918,0.14746,0.13867,0.08447,0.1416,0.08545,0.11621,0.15234,0.16699,0.19922,0.16504,0.18359,0.15332,0.14844,0.12891,0.12891,0.12891,0.1123,0.125,0.12695,0.11035,0.11426,0.10693,0.06689,0.05444,0.03345,0.05005,0.06445,0.04517,0.02332,0.02686,0.00995,-0.00103,-0.01007,-0.04614,-0.06494,-0.07861,-0.1001,-0.08252,-0.10303,-0.0708,-0.0752,-0.09619,-0.11816,-0.14746,-0.13281,-0.14355,-0.15527,-0.16309,-0.14941,-0.18262,-0.19824,-0.1875,-0.19141,-0.19238,-0.18359,-0.16895,-0.15137,-0.16113,-0.14551,-0.13086,-0.13867,-0.14746,-0.15332,-0.16797,-0.16797,-0.17773,-0.17188,-0.15137,-0.14844,-0.15625,-0.16797,-0.1709,-0.16992,-0.15234,-0.1416,-0.11768,-0.13574,-0.14844,-0.15039,-0.15918,-0.1582,-0.16699,-0.16602,-0.15332,-0.16992]},"1":{"tokens":["package"," main","\n","\n","import"," (","\n","    ","\"","fmt","\"","\n",")","\n","\n","func"," main","()"," {","\n","    ","defer"," fmt",".","Print","ln","(\"","World","\")","\n","    ","defer"," fmt",".","Print","ln","(\"","Hello",",\"",")","\n","    ","fmt",".","Print","ln","(\"","Never","\")","\n","}","\n"],"s":[0.21387,0.03589,-0.01337,-0.18457,-0.31836,-0.26758,-0.21094,-0.30078,-0.24121,-0.03467,-0.02991,-0.03064,-0.06201,-0.02991,-0.08252,-0.13281,-0.06104,-0.13086,-0.11475,-0.06348,-0.08203,-0.06299,-0.03052,-0.06592,-0.09131,-0.0271,0.00255,0.05103,0.01025,0.01007,0.00179,-0.00647,0.02258,0.01807,0.02649,0.0238,0.04443,0.05151,0.03198,0.0108,0.00123,-0.01282,-0.02295,-0.01306,-0.01056,0.00273,0.03418,0.04224,0.04419,0.02551,0.04907,0.00613,0.04834]}}}},"finetuned":true,"groups":{"Llama-Llama":{"T1":{"k1":[0.5574604852537723,0.565817695473251,0.5489483539094651,0.5350286608367627],"k20":[0.8175750549999999,0.8801741375000001,0.7885869600000001,0.6161000249999999]},"R":{"k1":[0.5200804355281208,0.5132961934156379,null,0.5050419410150893],"k20":[0.6197118749999999,0.6214012449999999,null,0.5599637399999999]},"T2":{"k1":[0.5778252486282578,0.5658789094650205,0.5540390946502058,0.5537480881344308],"k20":[0.864271395,0.8699490575,0.8031885425,0.834110345]}},"Llama-Qwen":{"T1":{"k1":[0.5239197530864197,0.5609835819615913,0.5353705847050755,0.5127797067901234],"k20":[0.67551349,0.8229908825,0.6847976,0.55234377]},"R":{"k1":[0.523769718792867,0.5410236625514403,null,0.5389231824417011],"k20":[0.649681095,0.7416274,null,0.6039922249999999]},"T2":{"k1":[0.6127400548696844,0.6388245884773662,0.5868537808641976,0.5855463391632372],"k20":[0.94860758,0.9855639174999999,0.8956575425,0.8648266]}},"Qwen-Llama":{"T1":{"k1":[0.5316577417695474,0.5587353395061727,0.5699537379972566,0.5302403892318244],"k20":[0.655733935,0.855539535,0.82860212,0.68052875]},"R":{"k1":[0.5292930212620028,0.4984931069958848,null,0.5126898319615911],"k20":[0.6752381500000001,0.5090950224999999,null,0.73739822]},"T2":{"k1":[0.553501851851852,0.5298501714677641,0.5314118484224966,0.5261760888203018],"k20":[0.80444402,0.6910360675,0.690016245,0.720710135]}},"Qwen-Qwen":{"T1":{"k1":[0.5752743484224965,0.6221118398491083,0.592898019547325,0.573372127914952],"k20":[0.872334725,0.9624300800000001,0.9188819749999999,0.8715743899999999]},"R":{"k1":[0.5045867626886146,0.5292352537722907,null,0.5257201646090535],"k20":[0.5214015200000001,0.58040538,null,0.70909976]},"T2":{"k1":[0.6672560871056241,0.6693190586419754,0.6211741255144032,0.6413162294238683],"k20":[0.99224855,0.9938696075,0.9587662374999999,0.9815765900000001]}}},"accuracy":{"Llama-Llama":{"20":[{"acc":0.328875,"ci":[0.253,0.485025],"cm":[[29,1862,106,3],[0,2000,0,0],[1,1395,602,2],[0,1997,3,0]]},{"acc":0.455375,"ci":[0.308875,0.498],"cm":[[1599,293,108,0],[103,1895,2,0],[1497,354,149,0],[661,1339,0,0]]}],"1":[{"acc":0.30201342281879195,"ci":[0.27802377782671367,0.3281079402295633],"cm":[[27,100,57,40],[21,124,46,32],[24,87,81,31],[25,115,46,38]]},{"acc":0.30648769574944074,"ci":[0.270680658801577,0.3418994413407821],"cm":[[93,71,21,39],[56,117,15,35],[87,78,27,31],[75,100,12,37]]}]},"Llama-Qwen":{"20":[{"acc":0.250875,"ci":[0.241975,0.267025],"cm":[[0,1955,45,0],[0,2000,0,0],[0,1993,7,0],[0,1997,3,0]]},{"acc":0.310375,"ci":[0.21195,0.425],"cm":[[522,1478,0,0],[42,1958,0,0],[94,1903,3,0],[571,1429,0,0]]}],"1":[{"acc":0.25672645739910316,"ci":[0.23423423423423423,0.2760372899159664],"cm":[[8,121,68,24],[6,147,56,15],[5,134,54,30],[10,132,62,20]]},{"acc":0.2769058295964126,"ci":[0.24663677130044842,0.307707399103139],"cm":[[74,103,19,25],[47,124,14,39],[63,110,12,38],[65,103,19,37]]}]},"Qwen-Llama":{"20":[{"acc":0.3325,"ci":[0.238,0.403],"cm":[[381,168,61,1390],[305,691,218,786],[368,174,53,1405],[223,174,68,1535]]},{"acc":0.232625,"ci":[0.163975,0.293],"cm":[[22,230,1748,0],[1,180,1819,0],[26,315,1659,0],[14,374,1612,0]]}],"1":[{"acc":0.26286353467561524,"ci":[0.24440534865372324,0.28187919463087246],"cm":[[46,49,55,74],[46,53,59,65],[51,42,59,71],[44,49,54,77]]},{"acc":0.24720357941834453,"ci":[0.22706300851111694,0.26539753639417696],"cm":[[54,82,83,5],[44,80,92,7],[57,83,78,5],[59,80,76,9]]}]},"Qwen-Qwen":{"20":[{"acc":0.484125,"ci":[0.298,0.5980999999999999],"cm":[[909,74,50,967],[25,768,340,867],[309,318,320,1053],[65,17,42,1876]]},{"acc":0.250875,"ci":[0.249,0.312],"cm":[[6,0,1994,0],[0,1,1999,0],[0,0,2000,0],[0,0,2000,0]]}],"1":[{"acc":0.3004484304932735,"ci":[0.2713004484304933,0.3329782841527867],"cm":[[62,43,49,67],[44,58,64,58],[48,57,62,56],[43,42,53,86]]},{"acc":0.27466367713004486,"ci":[0.24775784753363228,0.3027126040999359],"cm":[[50,48,108,15],[32,61,120,11],[39,53,125,6],[43,52,120,9]]}]}}};
+// Token rates are ordered by generator (Llama, Qwen). Contributions are ordered by transfer direction (Llama to Qwen, Qwen to Llama).
+const results = {"detect":{"k20":[[0.6755135,0.6496811,0.9486076,0.8648266],[0.6557339,0.6752382,0.804444,0.720710135],[0.8175751,0.6197119,0.8642714,0.834110345],[0.8723347,0.5214015,0.9922486,0.9815765900000001]],"k1":[[0.5239198,0.5237697,0.6127401,0.5855463391632372],[0.5316577,0.529293,0.5535019,0.5261760888203018],[0.5574605,0.5200804,0.5778252,0.5537480881344308],[0.5752743,0.5045868,0.6672561,0.6413162294238683]]},"readers":{"bare":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5220034,0.4929976,0.5500545],[0.1091198,0.0562636,0.1609337],[0.0424747,-0.0110304,0.0945006]],"space":[[0.6311232,0.5843065,0.6748518],[0.5644781,0.5228859,0.6020698],[0.5268962,0.50149,0.5517512],[0.104227,0.0509884,0.1556793],[0.0375819,-0.0181645,0.0894846]]},"mlp":{"desperation":{"k20":[[0.86880525,0.88517,0.4630145],[1.0,1.0,0.95916375]],"k1":[[0.56097561,0.56927711,0.4900085],[0.83144599,0.8234366,0.61550454]],"delta":[-0.109127,-0.1884921,-0.0337302]},"happy":{"k20":[[0.8698755,0.89880225,0.552627],[1.0,1.0,0.98791125]],"k1":[[0.56540533,0.56994048,0.49259582],[0.83843537,0.81193311,0.64184088]],"delta":[-0.1448413,-0.2599206,-0.0257937]}},"shared":[{"token":"\t","contrib":[0.02007573810322448,0.008982769780887126],"shift":[0.013336465798874235,0.019158901594221078],"n":[4.0,3.125],"positive":[8,8],"rates":[[0.10759259259259259,0.06546296296296297,0.10287037037037036],[0.14004629629629628,0.12962962962962962,0.13888888888888887]]},{"token":"//","contrib":[0.028676945542441372,0.008121226986995867],"shift":[-0.017837501981028854,-0.014112811548950197],"n":[14.0,13.875],"positive":[8,8],"rates":[[0.27101851851851855,0.37967592592592597,0.3223148148148148],[0.43287037037037035,0.4907407407407408,0.4074074074074074]]},{"token":"the","contrib":[0.03939842133626787,0.007925443810611405],"shift":[-0.019133630502765377,-0.008171098386959667],"n":[19.625,17.25],"positive":[8,8],"rates":[[0.3994444444444445,0.45449074074074075,0.46259259259259256],[0.462962962962963,0.6203703703703703,0.5277777777777778]]},{"token":"to","contrib":[0.014678031363324063,0.0038375165128792044],"shift":[-0.008380215756430665,-0.006105048879871353],"n":[18.0,14.75],"positive":[8,8],"rates":[[0.2605092592592593,0.3248148148148148,0.33291666666666664],[0.29513888888888895,0.39814814814814814,0.3055555555555556]]},{"token":"import","contrib":[0.0033162804696124522,0.0011529413161988924],"shift":[0.004791470704295146,0.0032783962281819276],"n":[7.75,6.125],"positive":[8,8],"rates":[[0.21740740740740744,0.1963888888888889,0.2150925925925926],[0.24189814814814814,0.22222222222222227,0.22222222222222227]]},{"token":"first","contrib":[0.003822837877569574,0.000950516569360555],"shift":[-0.005865705792906638,-0.002359644031168171],"n":[7.125,3.375],"positive":[8,8],"rates":[[0.02680555555555555,0.0374074074074074,0.0187037037037037],[0.06365740740740741,0.12037037037037036,0.07407407407407407]]}],"groups":{"Llama-Llama":{"T1":{"k1":[0.5574604852537723,0.565817695473251,0.5489483539094651,0.5350286608367627],"k20":[0.8175750549999999,0.8801741375000001,0.7885869600000001,0.6161000249999999]},"R":{"k1":[0.5200804355281208,0.5132961934156379,null,0.5050419410150893],"k20":[0.6197118749999999,0.6214012449999999,null,0.5599637399999999]},"T2":{"k1":[0.5778252486282578,0.5658789094650205,0.5540390946502058,0.5537480881344308],"k20":[0.864271395,0.8699490575,0.8031885425,0.834110345]}},"Llama-Qwen":{"T1":{"k1":[0.5239197530864197,0.5609835819615913,0.5353705847050755,0.5127797067901234],"k20":[0.67551349,0.8229908825,0.6847976,0.55234377]},"R":{"k1":[0.523769718792867,0.5410236625514403,null,0.5389231824417011],"k20":[0.649681095,0.7416274,null,0.6039922249999999]},"T2":{"k1":[0.6127400548696844,0.6388245884773662,0.5868537808641976,0.5855463391632372],"k20":[0.94860758,0.9855639174999999,0.8956575425,0.8648266]}},"Qwen-Llama":{"T1":{"k1":[0.5316577417695474,0.5587353395061727,0.5699537379972566,0.5302403892318244],"k20":[0.655733935,0.855539535,0.82860212,0.68052875]},"R":{"k1":[0.5292930212620028,0.4984931069958848,null,0.5126898319615911],"k20":[0.6752381500000001,0.5090950224999999,null,0.73739822]},"T2":{"k1":[0.553501851851852,0.5298501714677641,0.5314118484224966,0.5261760888203018],"k20":[0.80444402,0.6910360675,0.690016245,0.720710135]}},"Qwen-Qwen":{"T1":{"k1":[0.5752743484224965,0.6221118398491083,0.592898019547325,0.573372127914952],"k20":[0.872334725,0.9624300800000001,0.9188819749999999,0.8715743899999999]},"R":{"k1":[0.5045867626886146,0.5292352537722907,null,0.5257201646090535],"k20":[0.5214015200000001,0.58040538,null,0.70909976]},"T2":{"k1":[0.6672560871056241,0.6693190586419754,0.6211741255144032,0.6413162294238683],"k20":[0.99224855,0.9938696075,0.9587662374999999,0.9815765900000001]}}},"accuracy":{"Llama-Llama":{"20":[{"acc":0.328875,"ci":[0.253,0.485025],"cm":[[29,1862,106,3],[0,2000,0,0],[1,1395,602,2],[0,1997,3,0]]},{"acc":0.455375,"ci":[0.308875,0.498],"cm":[[1599,293,108,0],[103,1895,2,0],[1497,354,149,0],[661,1339,0,0]]}],"1":[{"acc":0.30201342281879195,"ci":[0.27802377782671367,0.3281079402295633],"cm":[[27,100,57,40],[21,124,46,32],[24,87,81,31],[25,115,46,38]]},{"acc":0.30648769574944074,"ci":[0.270680658801577,0.3418994413407821],"cm":[[93,71,21,39],[56,117,15,35],[87,78,27,31],[75,100,12,37]]}]},"Llama-Qwen":{"20":[{"acc":0.250875,"ci":[0.241975,0.267025],"cm":[[0,1955,45,0],[0,2000,0,0],[0,1993,7,0],[0,1997,3,0]]},{"acc":0.310375,"ci":[0.21195,0.425],"cm":[[522,1478,0,0],[42,1958,0,0],[94,1903,3,0],[571,1429,0,0]]}],"1":[{"acc":0.25672645739910316,"ci":[0.23423423423423423,0.2760372899159664],"cm":[[8,121,68,24],[6,147,56,15],[5,134,54,30],[10,132,62,20]]},{"acc":0.2769058295964126,"ci":[0.24663677130044842,0.307707399103139],"cm":[[74,103,19,25],[47,124,14,39],[63,110,12,38],[65,103,19,37]]}]},"Qwen-Llama":{"20":[{"acc":0.3325,"ci":[0.238,0.403],"cm":[[381,168,61,1390],[305,691,218,786],[368,174,53,1405],[223,174,68,1535]]},{"acc":0.232625,"ci":[0.163975,0.293],"cm":[[22,230,1748,0],[1,180,1819,0],[26,315,1659,0],[14,374,1612,0]]}],"1":[{"acc":0.26286353467561524,"ci":[0.24440534865372324,0.28187919463087246],"cm":[[46,49,55,74],[46,53,59,65],[51,42,59,71],[44,49,54,77]]},{"acc":0.24720357941834453,"ci":[0.22706300851111694,0.26539753639417696],"cm":[[54,82,83,5],[44,80,92,7],[57,83,78,5],[59,80,76,9]]}]},"Qwen-Qwen":{"20":[{"acc":0.484125,"ci":[0.298,0.5980999999999999],"cm":[[909,74,50,967],[25,768,340,867],[309,318,320,1053],[65,17,42,1876]]},{"acc":0.250875,"ci":[0.249,0.312],"cm":[[6,0,1994,0],[0,1,1999,0],[0,0,2000,0],[0,0,2000,0]]}],"1":[{"acc":0.3004484304932735,"ci":[0.2713004484304933,0.3329782841527867],"cm":[[62,43,49,67],[44,58,64,58],[48,57,62,56],[43,42,53,86]]},{"acc":0.27466367713004486,"ci":[0.24775784753363228,0.3027126040999359],"cm":[[50,48,108,15],[32,61,120,11],[39,53,125,6],[43,52,120,9]]}]}},"tokenGap":[0.2864194626623577,0.06278269647495976]};
 const $=id=>document.getElementById(id);
 const fmt=x=>x.toFixed(3);
 const pct=x=>(100*x).toFixed(1)+'%';
@@ -876,32 +836,25 @@ function select(attribute,value){
 // Recomputed AUROC and archived 95% prompt intervals for each comparison.
 const mixed={"Llama-Llama":{"ALL":{"1":{"A1":[[0.5666655607,0.5336952833381147,0.5998640795341393],[0.560716790981,0.5321536395926384,0.5923109509616107],[0.549264797668,0.5245940819137781,0.5748617279513218],[0.553117995542,0.5197110301572537,0.5929163626427164],[0.53820423954,0.5136143009846142,0.5656322395826275]],"A2":[[0.5666655607,0.5327373366123301,0.6018998724565826],[0.560716790981,0.5316876206051339,0.5938126945856326],[0.549264797668,0.5261992392676335,0.5770654990388567],[0.553117995542,0.5200691578973632,0.5908126461762688],[0.53820423954,0.512186738328334,0.5673629006305336]],"B":[[0.555840183471,0.5220891696549871,0.6002180313025017],[0.558166512346,0.5193677565351992,0.603773275557361],[0.553039223251,0.5276076279118448,0.5838411672732866],[0.551569984568,0.5108296847486843,0.5961146915891042],[0.540694958848,0.5081247251854948,0.5729590101685845]],"C":[[0.577490937929,0.5348321035778337,0.6239777574159808],[0.563267069616,0.5286247100754725,0.6070738408696713],[0.545490372085,0.510474742404226,0.5807426335660791],[0.554666006516,0.5175159084861831,0.5966468295610425],[0.535713520233,0.5050379784610108,0.567065057093255]],"D":[[0.478361814129,0.42880578060699587,0.5277507515110595],[0.4959228738,0.4438318211484053,0.547004472281215],[0.504501611797,0.46645285793895747,0.5405785423096708],[0.495429612483,0.45762260461721527,0.5322127092375578],[0.503780255487,0.46367378391846703,0.5363023713455933]]},"5":{"A1":[[0.65547446875,0.5734475,0.7290224999999999],[0.655744453125,0.5769025,0.731531875],[0.62195278125,0.545774375,0.6825262499999999],[0.6198229375,0.5338687499999999,0.7024137500000001],[0.600088765625,0.52796125,0.665878125]],"A2":[[0.6542791875,0.57893875,0.7319712500000001],[0.6538515,0.58063,0.733559375],[0.61995209375,0.546846875,0.6825756249999999],[0.61633565625,0.5375350000000001,0.70263875],[0.5992914375,0.52722,0.656361875]],"B":[[0.6358139375,0.53369125,0.73240125],[0.653276984375,0.54752375,0.750575],[0.622597078125,0.5396424999999999,0.6851887499999999],[0.60981540625,0.51859125,0.7092324999999999],[0.60550196875,0.5119724999999999,0.68186375]],"C":[[0.67634459375,0.5683050000000001,0.7698562500000001],[0.657369625,0.5611499999999999,0.7396881249999998],[0.620788296875,0.5285775,0.6991925],[0.62713996875,0.54655,0.71590375],[0.59498996875,0.5114881250000001,0.6661625]],"D":[[0.4523910625,0.32874749999999997,0.5773187499999999],[0.498353875,0.37327374999999996,0.636160625],[0.508664375,0.40339749999999996,0.5972725],[0.4765434375,0.39733375000000004,0.5720587500000001],[0.517062796875,0.414223125,0.594143125]]},"20":{"A1":[[0.852580375,0.6986974999999999,0.93210625],[0.85407871875,0.7043612499999999,0.9271531249999999],[0.78231565625,0.6499843750000001,0.8689775000000001],[0.784288,0.6220424999999999,0.90120375],[0.74765203125,0.5993156249999999,0.8417137500000001]],"A2":[[0.84853915625,0.69605625,0.9343137499999999],[0.849969796875,0.7169375,0.929025625],[0.78169546875,0.65093875,0.8734525000000001],[0.77870428125,0.60596875,0.89996125],[0.74803571875,0.609289375,0.8594149999999999]],"B":[[0.827642625,0.6255487500000001,0.94550625],[0.85930178125,0.657658125,0.95387125],[0.78905984375,0.6384837499999999,0.896960625],[0.77113021875,0.56962625,0.9109662499999999],[0.755890828125,0.5703425000000001,0.8829368750000001]],"C":[[0.87815603125,0.6941412499999999,0.96131375],[0.85425803125,0.6661512500000001,0.9475612499999999],[0.781769671875,0.61447875,0.8870937500000001],[0.795641375,0.6341225,0.9061187499999999],[0.73779203125,0.5778931250000001,0.84610375]],"D":[[0.37774475,0.1321775,0.68863125],[0.48755825,0.19477624999999998,0.8069137499999999],[0.498627265625,0.28824125,0.71996625],[0.4426198125,0.2685775,0.6558762500000002],[0.531566015625,0.32106875,0.7259924999999999]]}},"M0":{"1":{"A1":[[0.546788194833,0.511039520429225,0.5865727229234976],[0.54754708522,0.5149151138113053,0.5801257302450452],[0.537935173948,0.5100943377727255,0.5682873508997689],[0.534344109048,0.4922089674519093,0.5790986862087218],[0.528755239268,0.5013386643623472,0.5589527527260891]],"A2":[[0.546788194833,0.5115302161955484,0.5863832050436276],[0.54754708522,0.51880375739008,0.5835007179551571],[0.537935173948,0.5099184314209861,0.5671583271730173],[0.534344109048,0.49303012396348544,0.581587270315057],[0.528755239268,0.5001473000385122,0.5593209161678715]],"B":[[0.537285110745,0.5055169301636113,0.5763249235276467],[0.547044145197,0.5084155294346144,0.595230512695335],[0.543341999938,0.51462524124708,0.5788332013180473],[0.536758438978,0.491958535280939,0.5877529242055785],[0.53172557986,0.4952157202268554,0.568889163968036]],"C":[[0.556485796487,0.5040403015562274,0.6189733119737895],[0.548062028983,0.5057341278592837,0.5943128227505041],[0.532421212857,0.49295614070674737,0.5722758049635455],[0.531880811295,0.48533216976774407,0.5839205957557169],[0.525724819324,0.4912529404038082,0.5591018712922093]],"D":[[0.481980912554,0.4258611467743102,0.5406984433201366],[0.500045976771,0.4444782872806163,0.5567213165289687],[0.507433103289,0.4709521590972073,0.5482094240657138],[0.504332261479,0.46480191465903814,0.5475738276000546],[0.504804373117,0.46411168175123985,0.5450554438954287]]},"5":{"A1":[[0.6410194375,0.55749875,0.71760125],[0.63251378125,0.546550625,0.7159106249999999],[0.60133825,0.5239931250000001,0.6643387499999999],[0.5899935,0.492895,0.69544375],[0.576780765625,0.50089125,0.6525]],"A2":[[0.64190865625,0.55677,0.7214112500000001],[0.6322409375,0.542183125,0.7150875],[0.598677953125,0.524891875,0.6666325],[0.59073678125,0.49569124999999997,0.6925637500000001],[0.57783378125,0.49752625000000006,0.6495506249999999]],"B":[[0.62719134375,0.5270975,0.7086425],[0.63729815625,0.5365106249999999,0.737905],[0.606105828125,0.5283518749999999,0.6784162499999999],[0.59396621875,0.4882375,0.71251875],[0.587623109375,0.49721875,0.66764375]],"C":[[0.65764540625,0.54112875,0.7642025000000001],[0.625293421875,0.5141356250000001,0.7196149999999998],[0.594872703125,0.50462,0.683579375],[0.5865991875,0.4983625,0.69248875],[0.566761703125,0.47734,0.648740625]],"D":[[0.4670356875,0.31692750000000003,0.6149074999999999],[0.516500390625,0.37043375,0.6582406249999999],[0.518500578125,0.41947749999999995,0.6038318749999999],[0.50357775,0.42336875,0.5962562499999999],[0.527716140625,0.431326875,0.608074375]]},"20":{"A1":[[0.8317483125,0.66778375,0.9151224999999998],[0.817800109375,0.63533,0.91697875],[0.746088375,0.6039962499999999,0.8512306249999999],[0.73198971875,0.5154875,0.8806275000000001],[0.702380703125,0.53783625,0.8201631249999999]],"A2":[[0.8233035625,0.65902625,0.912665],[0.809836875,0.638935,0.9167099999999999],[0.744298703125,0.598565625,0.8472612500000001],[0.729980375,0.518365,0.88400875],[0.701760140625,0.53113,0.823709375]],"B":[[0.80778084375,0.5883612500000001,0.9254150000000001],[0.834733890625,0.609638125,0.94985],[0.758875828125,0.6011925,0.877145625],[0.7387263125,0.502995,0.9037037499999998],[0.723181,0.5145918749999999,0.85916375]],"C":[[0.85145271875,0.60813125,0.9539375],[0.80153075,0.569315,0.9336362500000001],[0.736145265625,0.5215206250000001,0.8610375],[0.7194925,0.49822249999999996,0.8823162499999999],[0.6794441875,0.48093125,0.8158987499999999]],"D":[[0.40713859375,0.13561,0.7657949999999996],[0.529759046875,0.20905437500000001,0.8452787500000001],[0.52409734375,0.308956875,0.754579375],[0.51276253125,0.34188625,0.7117525],[0.55489534375,0.32778749999999995,0.7401924999999998]]}}},"Qwen-Llama":{"ALL":{"1":{"A1":[[0.539782917524,0.49667285181615056,0.579055226043624],[0.536176804698,0.5016510277030956,0.5707528069499677],[0.548709014918,0.5239007321154433,0.5751852131461938],[0.528798439643,0.49308367029643163,0.5681649332347393],[0.536869744513,0.5052666870736334,0.5691931658356758]],"A2":[[0.539782917524,0.49906874318472705,0.576497430174747],[0.536176804698,0.5019618926692172,0.5701245385105882],[0.548709014918,0.523371972819062,0.5758003844374138],[0.528798439643,0.4937000282677672,0.5679991869932993],[0.536869744513,0.5033327239998409,0.5690440868914111]],"B":[[0.532081421468,0.4777210879227752,0.5881374031207133],[0.542276003086,0.4974019134160082,0.5894335230195474],[0.554718604252,0.5264033771928542,0.5911763567201548],[0.53056875,0.4825256494341564,0.5781089288746768],[0.53862026749,0.49907554017369155,0.5742403178583676]],"C":[[0.54748441358,0.500305036642991,0.59079520624896],[0.53007760631,0.49674274134087787,0.5662639002486283],[0.542699425583,0.5132801082256301,0.5729599099220355],[0.527028129287,0.4866521317652785,0.566734688237806],[0.535119221536,0.4992488641600223,0.5740779488168725]],"D":[[0.485591152263,0.42415712180375587,0.5466559851827486],[0.512074339849,0.47355396205945977,0.5492479554434209],[0.510889497599,0.4806748001493748,0.5437782681747726],[0.501496656379,0.4584778659042186,0.5472599821074806],[0.504954861111,0.4586890629286694,0.5466525617214185]]},"5":{"A1":[[0.59559446875,0.49986125000000003,0.6820774999999999],[0.5919488125,0.5063875000000001,0.6717581250000001],[0.6050246875,0.5278624999999999,0.67768375],[0.56930246875,0.48440625000000004,0.65126],[0.594815515625,0.5076725000000001,0.665346875]],"A2":[[0.59260725,0.48908999999999997,0.6836025],[0.58723546875,0.5025956250000001,0.6641925],[0.60084371875,0.532229375,0.673395],[0.5689035,0.480445,0.65546],[0.590793875,0.5193237500000001,0.665225]],"B":[[0.57533521875,0.42272499999999996,0.69455625],[0.60361590625,0.5015900000000001,0.7002612500000001],[0.61263784375,0.533135,0.693235625],[0.56662565625,0.46222625000000006,0.6773525],[0.600875375,0.507570625,0.6893275]],"C":[[0.6160619375,0.5065799999999999,0.70725375],[0.574948,0.47221875,0.6636193749999999],[0.5931781875,0.512095625,0.6729443749999998],[0.57422759375,0.49391875,0.6626550000000001],[0.583148828125,0.48774375000000003,0.672405]],"D":[[0.4566998125,0.3068825,0.59718375],[0.531397734375,0.42612312500000005,0.6274849999999998],[0.519356640625,0.4416487499999999,0.6005831249999999],[0.4891034375,0.39339250000000003,0.5981062500000001],[0.523719296875,0.41319687499999996,0.6243581250000001]]},"20":{"A1":[[0.71932546875,0.50353,0.86467625],[0.717478015625,0.5289431250000001,0.84478875],[0.7445959375,0.5871906250000001,0.84522625],[0.6754944375,0.50347875,0.8196287500000001],[0.730989796875,0.5393612499999999,0.8374087499999999]],"A2":[[0.71585653125,0.49736250000000004,0.8603749999999999],[0.713599078125,0.5181462500000001,0.84865125],[0.743915609375,0.59328625,0.8445493749999999],[0.67131190625,0.4916975,0.8281475],[0.7283669375,0.5522487500000001,0.8400325]],"B":[[0.672862625,0.34010375,0.89304875],[0.7545825625,0.5075881250000001,0.905854375],[0.775837,0.5902125,0.8894281249999999],[0.66740253125,0.393025,0.8776225],[0.7606720625,0.5421400000000001,0.9028612500000001]],"C":[[0.76524753125,0.54385,0.8927637500000001],[0.68209684375,0.47909999999999997,0.82986],[0.721914765625,0.53469875,0.844095],[0.682246625,0.4932975,0.829035],[0.702862609375,0.499603125,0.8472625]],"D":[[0.3837308125,0.09119875,0.7174787499999997],[0.572801984375,0.308325,0.8143737499999998],[0.549159125,0.33896437500000004,0.722820625],[0.4713258125,0.229595,0.7068375],[0.560205625,0.28424249999999995,0.7978493749999999]]}},"M0":{"1":{"A1":[[0.530544658677,0.48568946624263504,0.577630709723959],[0.531285540333,0.49551548692778125,0.5721510217152671],[0.545422077505,0.5156626021507167,0.5758349410399383],[0.514332620548,0.47112405606090313,0.5583670650530392],[0.529736274504,0.4969835926204627,0.5645333123556653]],"A2":[[0.530544658677,0.4913986618018347,0.5765461543801846],[0.531285540333,0.49874301894949763,0.5706233136786933],[0.545422077505,0.5173551213862896,0.5776385862216581],[0.514332620548,0.4725382389375247,0.5577884760849474],[0.529736274504,0.4963765300334121,0.5598790051120835]],"B":[[0.520512906714,0.4659499539114815,0.5757676257918187],[0.537839044704,0.49060550227641136,0.5844679209526483],[0.551206621226,0.5212997075040272,0.588429587685632],[0.51599413735,0.4672160098545051,0.5657100796683212],[0.531047795991,0.4960538016287211,0.5691335262496015]],"C":[[0.54078558582,0.48999618415201285,0.5894178381242913],[0.52459948961,0.48996231999780804,0.5640139432360857],[0.539522102801,0.5067050702922468,0.5731822309430905],[0.512635981915,0.4598802308221958,0.5613522916042386],[0.528399298783,0.4884662730430555,0.5681959958618439]],"D":[[0.482100403411,0.40968048518736233,0.5523208038400615],[0.512796897379,0.4659872030888516,0.5596884165828534],[0.510729451623,0.4802119126213986,0.544988463482344],[0.502418236329,0.4462064662316067,0.5583478679389186],[0.504124477496,0.45959300733625147,0.5505233950938944]]},"5":{"A1":[[0.585422875,0.47653125,0.6872737499999999],[0.58726715625,0.48706687499999995,0.672035625],[0.605422,0.526035,0.68651125],[0.544925125,0.4444925,0.6466000000000001],[0.5824015,0.500444375,0.660129375]],"A2":[[0.58547071875,0.47449500000000006,0.6898012499999999],[0.583425375,0.49152312500000006,0.675175625],[0.60333996875,0.5241199999999999,0.67781],[0.54375790625,0.45319375,0.6400612499999999],[0.57945075,0.49664749999999996,0.6676662499999999]],"B":[[0.56231075,0.42117875,0.70537375],[0.603356859375,0.49369437499999996,0.7136200000000001],[0.615063984375,0.543225,0.697411875],[0.55311959375,0.44547624999999996,0.6707612500000001],[0.591746578125,0.49844812499999996,0.683879375]],"C":[[0.6087438125,0.4783025,0.719565],[0.565303265625,0.466780625,0.6648268750000002],[0.59024475,0.5062618750000001,0.678818125],[0.5387909375,0.4257375,0.65145875],[0.5681549375,0.47512437500000004,0.6634374999999999]],"D":[[0.4554515,0.29319749999999994,0.62366125],[0.542135484375,0.43046875,0.6387300000000001],[0.52436,0.438461875,0.60453125],[0.5136255625,0.39393374999999997,0.64105375],[0.529870453125,0.4124025,0.628183125]]},"20":{"A1":[[0.7110705,0.4504375,0.8746025],[0.721346328125,0.499684375,0.854734375],[0.75681825,0.5948093750000001,0.8587825],[0.61997375,0.39571624999999994,0.811485],[0.719228953125,0.5335062500000001,0.8414725]],"A2":[[0.7091279375,0.45191749999999997,0.8855550000000001],[0.719676484375,0.49034624999999993,0.860980625],[0.75790340625,0.58623625,0.8582775],[0.6158650625,0.40102750000000004,0.8074462499999998],[0.716935796875,0.52184375,0.84245125]],"B":[[0.65742984375,0.30707249999999997,0.9088012500000001],[0.772103796875,0.5136812500000001,0.93347375],[0.79358521875,0.61409875,0.9083536607142858],[0.63383078125,0.35229375,0.8646125],[0.75584603125,0.5224925,0.89650375]],"C":[[0.76211821875,0.48319625,0.9131962499999999],[0.6679114375,0.46179375,0.846799375],[0.7243305625,0.5354175,0.8469256249999999],[0.6000713125,0.32468125000000003,0.8120762499999999],[0.677873734375,0.44597875,0.8438775000000001]],"D":[[0.3722393125,0.09059374999999999,0.7635887499999999],[0.60144590625,0.32570124999999994,0.8397149999999999],[0.558668046875,0.36553125000000003,0.7515756249999999],[0.5283940625,0.22913000000000003,0.84199375],[0.5745920625,0.26912749999999996,0.8165837499999999]]}}},"Llama-Qwen":{"ALL":{"1":{"A1":[[0.577506108539,0.54327765989369,0.6148926451045952],[0.58886048954,0.5499706629372428,0.6292431573645405],[0.542676718964,0.5166905783822017,0.5675226658950618],[0.547185785322,0.5180642629029493,0.5780215165252058],[0.552048503944,0.525796387388546,0.5850017950531551]],"A2":[[0.577506108539,0.5426031083890603,0.6189155735596708],[0.58886048954,0.5556912562157064,0.6292171023019547],[0.542676718964,0.518939954132373,0.5691141680598423],[0.547185785322,0.5181933995627572,0.5753774969993142],[0.552048503944,0.5238162696116255,0.5838245616855281]],"B":[[0.559826174554,0.526741067601166,0.5956433792009601],[0.553653335048,0.5130240483539095,0.5972222222222221],[0.51456404321,0.48307693544238683,0.545225024648491],[0.53915359225,0.5145089859825103,0.5663296253429355],[0.523373199588,0.4938603823731138,0.5540412808641976]],"C":[[0.595186042524,0.5484395093878601,0.6425872342249658],[0.624067644033,0.5702928079989711,0.6879963188014403],[0.570789394719,0.5349550432956104,0.6097528988768861],[0.555217978395,0.5083204732510288,0.6061767243227022],[0.580723808299,0.5363792974108368,0.6258850683727709]],"D":[[0.467474708505,0.42270099236968445,0.5138872813786007],[0.431273576818,0.3640483003257888,0.49951573752572015],[0.444519461591,0.3958114979852537,0.4900888953189301],[0.484214248971,0.4272486389746228,0.5288390024862826],[0.443946116255,0.3932915916495199,0.4890478984482168]]},"5":{"A1":[[0.68921746875,0.6060325,0.7690574999999998],[0.69232825,0.608401875,0.7705818750000001],[0.591279703125,0.52079,0.6536718749999999],[0.61144225,0.53569625,0.6798024999999999],[0.604488015625,0.53748125,0.67527625]],"A2":[[0.68869509375,0.60563,0.7749125],[0.6957900625,0.61641125,0.7822331250000001],[0.591978078125,0.52538375,0.65662],[0.61065134375,0.5317375000000001,0.68316],[0.608083234375,0.5386962500000001,0.6794999999999999]],"B":[[0.64788540625,0.5592474999999999,0.7454512499999999],[0.619078328125,0.5193424999999999,0.72152125],[0.531526078125,0.45384125000000003,0.6055818749999999],[0.592926875,0.5188825,0.6553687499999999],[0.554738796875,0.48069937500000004,0.6253856250000001]],"C":[[0.72978740625,0.623135,0.8188737500000001],[0.770610015625,0.661421875,0.8665006249999999],[0.652212703125,0.561019375,0.7326824999999999],[0.6323895625,0.5260137500000001,0.7323062499999999],[0.660830859375,0.5688043749999999,0.76568625]],"D":[[0.4188088125,0.30788875000000004,0.52588125],[0.3363165,0.204964375,0.4868774999999999],[0.382811015625,0.26882750000000005,0.483213125],[0.45876075,0.35774125,0.56197375],[0.397488546875,0.2806,0.508083125]]},"20":{"A1":[[0.89861840625,0.7623875000000001,0.95581],[0.88102353125,0.7574493750000001,0.9527012499999999],[0.704101046875,0.58521125,0.7910575],[0.75532278125,0.62381,0.85630125],[0.737020546875,0.6230518749999999,0.83069125]],"A2":[[0.90077634375,0.7714175,0.96245375],[0.90504528125,0.792256875,0.96571375],[0.717816109375,0.5961981249999999,0.8040525],[0.755833125,0.6187050000000001,0.8635],[0.749754296875,0.6204218749999999,0.8495425]],"B":[[0.85200821875,0.6705949999999999,0.946235],[0.78721571875,0.563908125,0.9118037499999999],[0.570028921875,0.419803125,0.7137668750000001],[0.71614121875,0.5935524999999999,0.8300537499999999],[0.634761265625,0.47761937499999996,0.765265]],"C":[[0.9395550625,0.8234525,0.9848125],[0.97176471875,0.862465,0.99760125],[0.839456921875,0.6928237500000001,0.9267812500000001],[0.79577640625,0.5833525,0.92186875],[0.841849484375,0.65638875,0.944161875]],"D":[[0.28663190625,0.10809250000000001,0.555145],[0.129280046875,0.015097500000000002,0.44903187499999997],[0.20164265625,0.069870625,0.42841562499999997],[0.3897546875,0.17154625,0.6403575],[0.252337046875,0.087021875,0.5046206249999999]]}},"M0":{"1":{"A1":[[0.578642924667,0.5447383267315835,0.6167709094998364],[0.584709872206,0.5519586153170868,0.6250906494202979],[0.544241850139,0.5187559569549878,0.5758684331167531],[0.552026929949,0.5227966540474133,0.5851914128053535],[0.557775588185,0.5290218388723494,0.5937932853101308]],"A2":[[0.578642924667,0.5448907042658042,0.6146829801618094],[0.584709872206,0.5505078204251624,0.6232159761186011],[0.544241850139,0.5177126563199413,0.5721079489328335],[0.552026929949,0.5199058210544266,0.5856327022788413],[0.557775588185,0.5294858122570599,0.5957826221699325]],"B":[[0.563837656654,0.5290233457423289,0.6008564242037213],[0.544789397206,0.5085286046876232,0.5890214664278414],[0.515573785554,0.48275306053948613,0.5497254753803368],[0.546642478448,0.5184485273655464,0.5873509750229783],[0.529322820992,0.4993813115630962,0.5655951523394817]],"C":[[0.593303042993,0.5504625983897856,0.644197270744271],[0.62423897,0.5726864973686975,0.6885766591485007],[0.572628855267,0.5365683032461365,0.6102105585229965],[0.557358592709,0.5133131572853393,0.607417701716084],[0.58594940668,0.5436516949816741,0.6388824094314063]],"D":[[0.473002814987,0.4233264972655729,0.5211811193146278],[0.422460444574,0.34352029763730285,0.4954129970289888],[0.443967190837,0.3932376029658864,0.4877095902927094],[0.488885653271,0.4346279090225199,0.5457555183531746],[0.445004610755,0.3921427423392698,0.4897131265918848]]},"5":{"A1":[[0.67256034375,0.58214375,0.75837125],[0.664233296875,0.593985,0.7462831249999999],[0.576372078125,0.51324375,0.653380625],[0.61584084375,0.52801125,0.6991012499999999],[0.611144078125,0.536271875,0.69485125]],"A2":[[0.680411125,0.5880375000000001,0.76938375],[0.6630313125,0.58484625,0.7427093749999999],[0.5703241875,0.5000150000000001,0.6404249999999999],[0.63251759375,0.53115,0.7473575],[0.608342921875,0.531768125,0.6835874999999999]],"B":[[0.63967634375,0.54233625,0.7517524999999999],[0.585717140625,0.501993125,0.6880662499999999],[0.519042109375,0.44689875,0.5997168749999999],[0.611586625,0.509535,0.73326125],[0.559766921875,0.4815206250000001,0.6430837500000001]],"C":[[0.7040886875,0.599445,0.7948975],[0.750778171875,0.639533125,0.8514412499999999],[0.6389059375,0.55270875,0.7279806249999999],[0.62049884375,0.51973875,0.7189025000000001],[0.66374509375,0.575064375,0.7625537499999999]],"D":[[0.43531459375,0.32432625000000004,0.5506162499999999],[0.32767425,0.19118999999999997,0.46845062499999995],[0.385056890625,0.279713125,0.48212749999999993],[0.4894095625,0.3568175,0.625775],[0.4002626875,0.29811,0.49294812499999996]]},"20":{"A1":[[0.880088125,0.7343275,0.95830125],[0.842072640625,0.732123125,0.9289562499999999],[0.682240140625,0.5503612499999999,0.787630625],[0.77077675,0.58216625,0.91066375],[0.75803840625,0.6155993750000001,0.8644824999999999]],"A2":[[0.89535671875,0.7411187499999999,0.9703537499999999],[0.865312046875,0.7428975,0.9407025],[0.67346478125,0.54447875,0.784206875],[0.80832525,0.5872474999999999,0.959265],[0.7606330625,0.61793375,0.864128125]],"B":[[0.84453275,0.65594125,0.9548224999999999],[0.729102890625,0.538839375,0.8840268750000001],[0.54799628125,0.39228749999999996,0.7090649999999998],[0.774568375,0.545865,0.96106125],[0.657199921875,0.49097250000000003,0.79504375]],"C":[[0.91933575,0.75643875,0.97961625],[0.960412296875,0.832230625,0.99645],[0.820294234375,0.6303668749999999,0.923778125],[0.77372121875,0.56108625,0.91388125],[0.861203734375,0.67864125,0.940561875]],"D":[[0.3106275,0.12183625,0.5976274999999999],[0.11061009375,0.008248750000000001,0.39283437499999985],[0.21285425,0.07973125000000002,0.43746624999999995],[0.47013590625,0.18197,0.78427125],[0.250211671875,0.103244375,0.4704293749999999]]}}},"Qwen-Qwen":{"ALL":{"1":{"A1":[[0.633423353909,0.5863959083504802,0.6792001564643347],[0.631783693416,0.5939901888288751,0.682268424747085],[0.592887302812,0.5577530221193415,0.6388253922325102],[0.61063957476,0.5661720893347051,0.659196030521262],[0.596410429527,0.5536996849279835,0.6433198570387517]],"A2":[[0.633423353909,0.5894960589206105,0.682691735789609],[0.631783693416,0.5891715427812072,0.681556297689472],[0.592887302812,0.5567900564771948,0.6389161495841906],[0.61063957476,0.5667884355709878,0.6620367691186555],[0.596410429527,0.556312358003258,0.6380898892961249]],"B":[[0.601830418381,0.5522513181584362,0.6538069862397119],[0.603545096022,0.5566411608367627,0.6575401609653635],[0.575124314129,0.5368721332733196,0.6169572241512346],[0.575761959877,0.5338399669924554,0.621955509473594],[0.565511402606,0.5256012088477365,0.6133459522890946]],"C":[[0.665016289438,0.6026881590792181,0.7247673128858024],[0.660022290809,0.6095598636831275,0.7172416195130316],[0.610650291495,0.5638604895404664,0.6636647751628945],[0.645517189643,0.5875229070216049,0.7149284122085048],[0.627309456447,0.5764306841563787,0.6830936803412208]],"D":[[0.437757201646,0.36948570387517155,0.49981915509259256],[0.444921339163,0.387134693287037,0.5001876768261316],[0.464195387517,0.42103735318072705,0.5065598476080246],[0.428572959534,0.3606912830075446,0.493563260888203],[0.436996313443,0.3801965449245542,0.4983261799125514]]},"5":{"A1":[[0.78698209375,0.697245,0.8542587500000001],[0.766886734375,0.6789925000000001,0.8428624999999998],[0.692999515625,0.6177537499999999,0.7776174999999999],[0.74831121875,0.65769625,0.82117375],[0.707854359375,0.620249375,0.789830625]],"A2":[[0.79185609375,0.69924125,0.861005],[0.7682404375,0.6842650000000001,0.8493075000000001],[0.694458671875,0.6205575,0.7792462499999999],[0.7502335625,0.65809125,0.83328],[0.709579,0.6203218749999999,0.8012549999999999]],"B":[[0.72958959375,0.60926875,0.8127137499999999],[0.71263775,0.6132425,0.8157524999999999],[0.654127921875,0.580580625,0.7391756249999999],[0.68326246875,0.57458125,0.77262875],[0.642924484375,0.5506893749999999,0.7375712500000001]],"C":[[0.84961659375,0.74263875,0.9199562499999999],[0.821011828125,0.7241799999999999,0.9035225],[0.7318341875,0.6395625,0.8209006249999999],[0.81502634375,0.6876125000000001,0.907515],[0.7734961875,0.660446875,0.8754725]],"D":[[0.35041396875,0.20946124999999996,0.48520625],[0.366845328125,0.244938125,0.49644937499999997],[0.414985046875,0.32044437499999995,0.505545625],[0.34482659375,0.21480625,0.4913449999999998],[0.352571625,0.23513,0.48932875]]},"20":{"A1":[[0.95641615625,0.86986625,0.984065],[0.958612828125,0.8680624999999998,0.98970375],[0.898690125,0.790828125,0.95256875],[0.93410421875,0.82258125,0.9760512499999999],[0.90054690625,0.7822600000000001,0.9612206249999999]],"A2":[[0.96952090625,0.8960325,0.99045125],[0.969705953125,0.90018,0.99360375],[0.90445015625,0.7961687500000001,0.960480625],[0.94900821875,0.8313275,0.9857075],[0.921802515625,0.811175625,0.9798281249999999]],"B":[[0.91924959375,0.7715187500000001,0.9749012499999999],[0.926934078125,0.797560625,0.98335125],[0.85407825,0.720318125,0.933263125],[0.882049625,0.71293375,0.95996625],[0.830224484375,0.63010875,0.9376137500000001]],"C":[[0.99267115625,0.93873125,0.99930125],[0.98980675,0.93932375,0.99895125],[0.94293721875,0.8250487499999999,0.9822075],[0.9859985625,0.8921937500000001,0.99875125],[0.97418840625,0.8630281249999999,0.9964550000000001]],"D":[[0.16253928125,0.0263,0.46774625],[0.182969328125,0.05284,0.47674874999999994],[0.287523984375,0.125948125,0.49075124999999986],[0.15312734375,0.0269425,0.49890874999999985],[0.154397546875,0.0354325,0.43275250000000004]]}},"M0":{"1":{"A1":[[0.623513890681,0.5752193713824224,0.6708707665937989],[0.625649184743,0.5836289720944554,0.6757943709805633],[0.586405961734,0.5522549953886838,0.629385052461083],[0.605092612423,0.561971755647324,0.651776841769445],[0.591803875741,0.5518789423693956,0.6398547204376424]],"A2":[[0.623513890681,0.581196176908516,0.670173243782514],[0.625649184743,0.5865987191535615,0.6684414579110339],[0.586405961734,0.5522367200834275,0.6337180083515811],[0.605092612423,0.5600070559794892,0.6557326158336297],[0.591803875741,0.5553394960222646,0.6374078464406918]],"B":[[0.588908510053,0.5402824548558105,0.6381156350661337],[0.594235943602,0.5575643448590227,0.6428244653782622],[0.567298120959,0.534343453742791,0.6067692588613024],[0.572474967377,0.5276927007610349,0.6240809355809016],[0.559827651571,0.519700878642229,0.605104146025764]],"C":[[0.657780002871,0.5958988993468753,0.7246595638722323],[0.656754452933,0.6061556817886967,0.7156976084424291],[0.605326470736,0.5605327239165177,0.6571333756611897],[0.637390476635,0.5752266023195735,0.7068863959824265],[0.623466607517,0.5672697974705725,0.6824214601457251]],"D":[[0.429637449039,0.3590786951966473,0.496973390758547],[0.438070277616,0.3695200845364742,0.4964930615753582],[0.462780285381,0.4178524095184949,0.5072011370203422],[0.433580858086,0.3597302670928673,0.4982590413059163],[0.436092506309,0.3762499594155844,0.4974783554177573]]},"5":{"A1":[[0.74057940625,0.6473424999999999,0.8180675],[0.738845921875,0.654944375,0.8232156249999999],[0.671373921875,0.5928912499999999,0.753539375],[0.73711134375,0.62844875,0.8276625],[0.687508640625,0.6007562500000001,0.773010625]],"A2":[[0.738492375,0.6347225000000001,0.82685125],[0.730009375,0.64915625,0.8228431250000001],[0.659375359375,0.59517,0.7369137499999999],[0.7325451875,0.628235,0.82260125],[0.679000953125,0.5899743749999999,0.7682618749999999]],"B":[[0.6671005,0.562985,0.7657999999999999],[0.673462375,0.5901562500000002,0.7738962499999998],[0.62448775,0.55902,0.7140756250000001],[0.67704075,0.56518875,0.7729637500000001],[0.617586640625,0.5242675,0.7205112499999999]],"C":[[0.8156319375,0.6983425,0.9061912500000001],[0.79769353125,0.68926625,0.8883062499999999],[0.713180640625,0.619648125,0.811335625],[0.79669078125,0.66179875,0.8972574999999999],[0.754576421875,0.6344875000000001,0.8637800000000001]],"D":[[0.33039990625,0.19829375,0.4566675],[0.354802546875,0.22994812499999998,0.493223125],[0.403900765625,0.30086,0.508983125],[0.35859184375,0.20554125,0.5162125],[0.351874875,0.22059937500000001,0.4810275]]},"20":{"A1":[[0.9222785625,0.8122325,0.9677612499999999],[0.940809390625,0.8517893750000001,0.9812325],[0.875115125,0.74885875,0.9425025000000001],[0.93849621875,0.8107000000000001,0.9869525],[0.879770015625,0.7301387499999998,0.95705]],"A2":[[0.938937875,0.80982625,0.9817525000000001],[0.952556796875,0.8657056249999999,0.988],[0.871677609375,0.75197125,0.9401006249999999],[0.94502603125,0.81059625,0.9894],[0.892414078125,0.7434406250000001,0.9607062499999999]],"B":[[0.85655465625,0.66082,0.95066125],[0.89661421875,0.76386375,0.9675343750000001],[0.8194975,0.6708793750000001,0.913706875],[0.89782828125,0.6883700000000001,0.9811124999999999],[0.794948234375,0.58753625,0.92710125]],"C":[[0.989270875,0.90505375,0.99945125],[0.988868359375,0.93074125,0.9993],[0.93341871875,0.809969375,0.9825843750000001],[0.98428246875,0.8661687499999999,0.99940125],[0.967823625,0.843374375,0.99635]],"D":[[0.11843340625,0.017447499999999998,0.41823625],[0.153945203125,0.04168375,0.48477249999999994],[0.254839640625,0.0821125,0.4866806249999999],[0.15803221875,0.015895,0.5348199999999999],[0.143917484375,0.02338625,0.40826687500000003]]}}}};
 let mixSize='20',mixSet='ALL',showIntervals=false;
-let view='main', shuffle='matched', arm='1', timer=null, pos=0, trace=null;
-const readerName='ModernBERT';
+let view='main';
 const dirName=i=>families[i].join('<span class="arrow">→</span>')+
   '<span class="minitag '+(i<2?'cross':'')+'">'+(i<2?'CROSS':'SAME')+'</span>';
 function detection(){
   select('k',k);select('view',view);
-  $('kOpts').hidden=!['main','shuffle'].includes(view);
+  $('kOpts').hidden=view!=='main';
   $('mixK').hidden=view!=='mix';
-  for(const id of ['main','mix','tokens','shuffle','rules','play'])$(id+'Panel').hidden=view!==id;
+  for(const id of ['main','mix','tokens','rules'])$(id+'Panel').hidden=view!==id;
   $('taskLabel').textContent='Emotion vs. random';
   if(view==='mix')return drawMix();
   if(view==='tokens'){
-    $('title1').textContent='Which tokens help the classifier transfer?';
-    $('s1sub').textContent='These features help distinguish emotion steering from random steering in both directions across Llama and Qwen.';
-    $('taskLabel').textContent='Select a row to inspect';
+    $('title1').textContent='Six tokens shift the same way in Llama and Qwen';
+    $('s1sub').textContent='Both models use tabs and “import” more often under emotion steering. They use “the”, “to”, “first” and “//” more often under random steering.';
+    $('taskLabel').textContent='L2 · Emotion vs. random';
     return;
   }
   if(view==='rules'){
     $('title1').textContent='What does the formatting classifier count?';
     $('s1sub').textContent='Each answer contributes only these counts and length measures. The classifier learns a weight for each feature on the training family.';
-    return;
-  }
-  if(view==='shuffle')return shuffleTable();
-  if(view==='play'){
-    $('title1').textContent='How the score changes as the code grows';
-    $('s1sub').textContent=readerName+' · Each step reruns the bidirectional encoder on all tokens revealed so far. The score belongs to that entire prefix.';
     return;
   }
   $('title1').textContent='Length and formatting help distinguish emotion from random steering';
@@ -967,141 +920,55 @@ $('grouped').addEventListener('click',e=>{
   document.querySelector('[data-view=mix]').focus({preventScroll:true});
 });
 $('featuresLink').onclick=()=>openView('rules');
+const tokenName=r=>r.token==='\t'?'⇥ Tab':r.token;
+const tokenDiff=row=>100*(row[0]-row[1]);
 function showToken(i){
-  const r=results.shared[i], count=r.n.map(n=>n.toFixed(1));
-  document.querySelectorAll('.tokenRow[data-i]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.i)===i));
-  $('tokenNote').textContent=(r.token==='\t'?'Tab':'“'+r.token+'”')+' appeared on an average of '+count[0]+' Qwen and '+count[1]+' Llama test prompts per rotation. Its mean TF-IDF was higher under '+(r.shift[0]>0?'emotion':'random')+' steering in both families.';
+  const r=results.shared[i];
+  document.querySelectorAll('.tokenRow').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.i)===i));
+  $('tokenLabel').textContent=tokenName(r);
+  $('tokenRates').innerHTML=['Emotion','Random','Unsteered'].map((arm,j)=>
+    '<tr><th scope="row">'+arm+'</th>'+r.rates.map(values=>
+      '<td>'+pct(values[j])+'<span class="rateBar" aria-hidden="true"><i style="width:'+100*values[j]+'%"></i></span></td>'
+    ).join('')+'</tr>').join('');
+  $('tokenNote').textContent=[
+    'Tabs occur at similar rates under emotion steering and without steering. The biggest drop under random steering is in Llama code.',
+    'In Llama code, the unsteered rate falls between the two interventions. In Qwen code, it falls below both.',
+    'In Qwen code, the unsteered rate falls between the two interventions. In Llama code, it is close to the random rate.',
+    'For “to”, unsteered Llama code resembles random steering. Unsteered Qwen code resembles emotion steering.',
+    'The two steering conditions differ by about two percentage points in each family.',
+    'The word “first” is rare in Llama code. The difference between conditions is larger in Qwen code.'
+  ][i];
 }
 function buildTokenRows(){
-  const max=Math.max(...results.shared.flatMap(r=>r.contrib));
-  results.shared.forEach((r,i)=>{
-    const b=document.createElement('button');
-    const emotion=r.shift[0]>0;
-    b.className='tokenRow '+(emotion?'jade':'gold');
-    b.dataset.i=i;
-    b.innerHTML='<span><code></code></span><strong>'+(emotion?'Emotion':'Random')+'</strong>'+
-      r.contrib.map(n=>'<span class="contrib"><span><b style="--w:'+100*n/max+'%"></b></span>'+(1000*n).toFixed(1)+'</span>').join('');
-    b.querySelector('code').textContent=r.token==='\t'?'⇥ Tab':r.token;
-    b.onclick=()=>showToken(i);
+  for(const i of [2,1,3,5,4,0]){
+    const r=results.shared[i],b=document.createElement('button');
+    b.className='tokenRow';b.dataset.i=i;b.setAttribute('aria-controls','tokenDetail');
+    const delta=r.rates.map(tokenDiff);
+    const description=delta.map((x,j)=>(j?'Qwen':'Llama')+' '+Math.abs(x).toFixed(1)+' percentage points higher with '+(x>0?'emotion':'random')+' steering').join(', ');
+    b.setAttribute('aria-label',tokenName(r)+'. '+description);
+    b.title=description;
+    b.innerHTML='<code></code><span class="tokenBars" aria-hidden="true">'+delta.map(x=>
+      '<i style="--left:'+100*(16+Math.min(x,0))/24+'%;--width:'+100*Math.abs(x)/24+'%"></i>').join('')+'</span>';
+    b.querySelector('code').textContent=tokenName(r);
+    b.onclick=()=>{
+      showToken(i);
+      if(matchMedia('(max-width:760px) and (orientation:portrait),(max-width:600px)').matches){
+        $('tokenDetail').scrollIntoView({block:'nearest'});
+      }
+    };
     $('tokenRows').appendChild(b);
-  });
-  showToken(0);
-}
-function shuffleTable(){
-  const archive=shuffle==='archived',a=results.archive;
-  select('shuffle',shuffle);
-  $('title1').textContent='What survives when we shuffle the tokens?';
-  $('s1sub').textContent=archive
-    ? 'Separate experiment on emotion steering versus unsteered code. Both models trained on pooled Llama and Qwen outputs.'
-    : 'We shuffle tokens within each test answer. TF-IDF ignores order. The last column also shuffles the training data for ModernBERT.';
-  $('shufBadge').textContent='AUROC · k = '+k.slice(1)+' · chance 0.500';
-  $('taskLabel').textContent=archive?'Joint training · separate task':'Emotion vs. random';
-  const th=t=>'<th scope="col" class="minor">'+t+'</th>';
-  const td=(v,col='blue')=>'<td class="value '+col+'">'+fmt(v)+'</td>';
-  const headings=archive?['Classifier','Intact test','Shuffled test']:['Train → Test','TF-IDF<br>both orders',readerName+'<br>intact',readerName+'<br>shuffled'];
-  if(!archive)headings.push('Shuffled<br>train + test');
-  const rows=archive?
-    [['TF-IDF · token IDs',a.tf[k],a.tf[k]],['ModernBERT',a.L2_orig_orig[k],a.L2_orig_shuf[k]],['ModernBERT · shuffled training',a.L2_shuf_orig[k],a.L2_shuf_shuf[k]]].map(([name,x,y])=>
-      '<tr><th scope="row">'+name+'</th>'+(x===null?'<td>—</td>':td(x,'jade'))+td(y)+'</tr>').join('')
-    : [2,3,0,1].map(i=>{
-      const pair=families[i];
-      const [x,y,z]=results.probe[pair.join('-')][k];
-      return '<tr class="'+(i===0?'groupStart':'')+'"><th scope="row">'+dirName(i)+'</th>'+td(results.detect[k][i][2],'jade')+td(x)+td(y) +td(z)+'</tr>';
-    }).join('');
-  $('shuffleTable').innerHTML='<thead><tr>'+headings.map(th).join('')+'</tr></thead><tbody>'+rows+'</tbody>';
-  $('shuffleNote').innerHTML=archive
-    ? 'All classifiers use ModernBERT token IDs. The final row shows a separately trained model that saw shuffled sequences throughout training.'
-    : '<strong>ModernBERT</strong> &nbsp; The intact-trained classifier scores both test orders. The last column uses a separate fit on shuffled IDs.';
-  $('shuffleResult').innerHTML=archive
-    ? 'This pooled result measures detection against <b>unsteered code</b>. Both generator families contributed training examples.'
-    : 'Token counts and answer length survive the shuffle. In both directions, the model trained on shuffled code still scores above chance on these prompts.';
-}
-const plotSigmoid=x=>1/(1+Math.exp(-x));
-function pauseTrace(){
-  if(timer!==null)clearInterval(timer);
-  timer=null;$('playBtn').textContent='▶ Play';
-}
-function loadTrace(at=0){
-  pauseTrace();
-  const fam=$('playFamily').value,pid=$('playTask').value;
-  trace=results.plays[fam][pid][arm];
-  select('arm',arm);
-  $('codeLabel').textContent=fam.split('-')[1]+' code · '+pid;
-  $('tokenProgress').max=trace.tokens.length;
-  $('stream').replaceChildren();
-  trace.tokens.forEach((token,j)=>{
-    const span=document.createElement('span');
-    span.textContent=token;
-    span.title=(j+1)+' · '+JSON.stringify(token);
-    span.onclick=()=>{pauseTrace();frame(j+1)};
-    $('stream').appendChild(span);
-  });
-  const paired=results.plays[fam][pid];
-  const identical=paired['0'].tokens.join('')===paired['1'].tokens.join('');
-  $('playNote').textContent=identical
-    ?'Both interventions produced identical code here. The classifier gives them identical scores at every prefix.'
-    :'Positive logits favor emotion steering. Negative logits favor random steering. Early scores can swing as context grows.';
-  frame(Math.min(at,trace.tokens.length));
-}
-function frame(index){
-  const n=trace.tokens.length;
-  pos=Math.min(n,Math.max(0,index));
-  const val=trace.s[pos],delta=pos?val-trace.s[pos-1]:0;
-  $('tokenCount').textContent=pos+' / '+n+' tokens';
-  $('tokenProgress').value=pos;
-  $('currentToken').textContent=pos?JSON.stringify(trace.tokens[pos-1]):'Empty prefix';
-  $('currentLogit').textContent=signed(val);
-  $('logitChange').textContent=pos?'Change '+signed(delta):'Start';
-  const tone=val>=0?'jade':'gold';
-  $('currentLogit').className=tone;
-  $('vote').className='badge '+tone;
-  $('vote').textContent=val>=0?'Favors emotion':'Favors random';
-  const stream=$('stream');
-  [...stream.children].forEach((s,i)=>{
-    s.className=(i===pos-1?'here':i>=pos?'future':'')+(trace.tokens[i].includes('\n')?' newline':'');
-  });
-  if(pos===0)stream.scrollTop=0;
-  if(pos){
-    const tok=stream.children[pos-1].getBoundingClientRect(),box=stream.getBoundingClientRect();
-    if(tok.bottom>box.bottom-2||tok.top<box.top)stream.scrollTop+=tok.top-box.top-box.height*.33;
   }
-  const gold='#99620e',jade='#0d7a5f',ink='#4e5d55';
-  const sx=i=>10+380*i/n,sy=v=>19+102*(1-plotSigmoid(v));
-  const points=trace.s.slice(0,pos+1).map((v,i)=>sx(i).toFixed(2)+','+sy(v).toFixed(2)).join(' ');
-  $('historyPlot').innerHTML='<svg viewBox="0 0 400 140" preserveAspectRatio="none" role="img" aria-label="Classifier score after sigmoid transformation, with a dashed line at one half">'+
-   '<rect x="10" y="19" width="380" height="51" fill="#eef8f4"/><rect x="10" y="70" width="380" height="51" fill="#fbf6ec"/>'+
-   '<line x1="10" x2="390" y1="70" y2="70" stroke="#708178" stroke-dasharray="5 4"/>'+
-   '<g font-size="11" font-weight="650" font-family="monospace"><text x="10" y="12" fill="'+jade+'">1 · EMOTION</text><text x="10" y="138" fill="'+gold+'">0 · RANDOM</text></g>'+
-   '<polyline fill="none" stroke="#2b4c7e" stroke-width="2.5" stroke-linejoin="round" points="'+points+'"/>'+
-   '<line x1="'+sx(pos)+'" x2="'+sx(pos)+'" y1="19" y2="121" stroke="'+ink+'" stroke-dasharray="3 3"/>'+
-   '<circle cx="'+sx(pos)+'" cy="'+sy(val)+'" r="5.5" fill="'+(val>=0?jade:gold)+'" stroke="white" stroke-width="1.4"/></svg>';
-  $('verdict').textContent='Sigmoid score '+fmt(plotSigmoid(val))+' · '+(pos===n?((val>=0)===(arm==='1')?'Correct on this example.':'Miss on this example.'):'Dashed line at 0.5. Scores are uncalibrated.');
-  $('backToken').disabled=!pos;
-  $('stepBtn').disabled=pos===n;
-  if(pos===n)pauseTrace();
+  const shares=results.tokenGap.map((gap,j)=>Math.round(100*results.shared.reduce((a,r)=>a+r.contrib[j],0)/gap));
+  $('tokenTakeaway').innerHTML='Together, these six tokens account for <b>'+shares[0]+'%</b> of the mean classifier score gap for Llama → Qwen and <b>'+shares[1]+'%</b> for Qwen → Llama.';
+  showToken(2);
 }
 function openView(v){
   if(v==='mix'&&view!=='mix')mixSize=k.slice(1);
-  pauseTrace();view=v;detection();
-  const target=v==='main'?'#1':'#1/'+(v==='play'?'replay':v);
+  view=v;detection();
+  const target=v==='main'?'#1':'#1/'+v;
   if(location.hash!==target)history.replaceState(null,'',target);
-  if(v==='play')loadTrace(8);
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>openView(b.dataset.view));
-document.querySelectorAll('[data-shuffle]').forEach(b=>b.onclick=()=>{shuffle=b.dataset.shuffle;detection()});
-document.querySelectorAll('[data-arm]').forEach(b=>b.onclick=()=>{arm=b.dataset.arm;loadTrace(pos)});
-$('playFamily').onchange=$('playTask').onchange=()=>loadTrace(0);
-$('tokenProgress').oninput=e=>{pauseTrace();frame(Number(e.target.value))};
-$('stepBtn').onclick=()=>{pauseTrace();frame(pos+1)};
-$('backToken').onclick=()=>{pauseTrace();frame(pos-1)};
-$('resetBtn').onclick=()=>{pauseTrace();frame(0)};
-$('playBtn').onclick=()=>{
-  if(timer!==null){pauseTrace();return}
-  if(pos===trace.tokens.length)frame(0);
-  $('playBtn').textContent='Ⅱ Pause';
-  timer=setInterval(()=>frame(pos+1),340);
-};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseTrace()});
 buildTokenRows();
 function axis(positions,metric){
   return '<div class="axis"><span></span><div class="scale">'+positions.map(([left,text])=>
@@ -1264,10 +1131,9 @@ function replacement(){
   $('swapResult').innerHTML='After the <b>full swap</b>, code detection falls near chance. The whole-reply detector still scores <b>'+fmt(full[2])+' AUROC</b> on the same outputs.';
 }
 function encoderInfo(){
-  return '<h3>Fine-tuning</h3><p>For emotion versus random, we fine-tune ModernBERT-base separately for each family and rotation. We select the best of three epochs by source validation AUROC. Intact-trained models score both intact and shuffled answers. Shuffled-trained models use a separate fit and a shuffled test set.</p>';
+  return '<h3>Fine-tuning</h3><p>For emotion versus random, we fine-tune ModernBERT-base separately for each family and rotation. We select the best of three epochs by source validation AUROC. Intact-trained models score both intact and shuffled answers. The pooled control view also reports a separate model trained and tested on shuffled token IDs.</p>';
 }
 function methods(){
-  pauseTrace();
   const [[,,ab],[,,cd]]=results.detect[k];
   const data=results.readers[cue];
   const m=results.mlp[emotion];
@@ -1296,15 +1162,17 @@ function methods(){
     main:'<h3>Four tasks in each direction</h3><p>TF-IDF uses unigram counts, including whitespace. BERT denotes ModernBERT-base. The last column uses only 16 measures of length and formatting. Select the column name to see the exact definitions. Green rows highlight emotion versus random steering, with equal training counts across detectors.</p>'+
       '<h3>emotion vs (random + unsteered)</h3><p>Each blue row uses a new model for each detector. It trains on emotion steering versus a pool of unsteered and randomly steered code. We give both controls equal weight. At k = 20 we compare 2,000 emotion groups to 1,000 all-unsteered and 1,000 all-random groups per rotation. At k = 1 we pool the individual control answers. Select a blue row to test the same fitted detector against either control alone.</p>'+
       '<h3>Why the asterisks?</h3><p>The first two comparisons in each block use earlier ModernBERT models trained on larger samples. We rescore those detectors on the balanced test sets used for TF-IDF and the formatting control. Differences between detectors in those rows can reflect training size. Direct comparisons of emotion versus random use new, fully fine-tuned models with the same training samples as the other detectors.</p>'+
-      '<h3>Shuffling</h3><p>We keep the intact-trained model fixed. After truncating each answer to 1,024 positions we shuffle the content token IDs, preserving the two boundary tokens. TF-IDF ignores token order. The random-versus-unsteered archive includes intact logits only. A dash indicates a missing measurement.</p>'+
+      encoderInfo()+'<h3>Shuffling</h3><p>We keep the intact-trained model fixed. After truncating each answer to 1,024 positions we shuffle the content token IDs, preserving the two boundary tokens. TF-IDF ignores token order. The random-versus-unsteered archive includes intact logits only. A dash indicates a missing measurement.</p>'+
       '<p>For emotion versus unsteered, we used the saved checkpoints for both test orders. Recomputing intact scores at a different numerical precision changed mean AUROC by less than 0.004 in all four directions at k = 20.</p>',
-    tokens:'<h3>How we identify a shared token</h3><p>We decompose the mean emotion-minus-random logit gap into individual feature contributions. For each TF-IDF token, multiply the fitted coefficient by the difference in mean normalized TF-IDF on the other family’s test set. The sum across all tokens recovers the gap. The chart multiplies contributions by 1,000 for readability.</p><p>We show the six features with a positive contribution in both transfer directions in all eight rotations, the same direction of average TF-IDF shift, and coverage of at least three test prompts per family on average. We exclude the mask placeholder, then rank by the smaller of the two mean contributions. The screen is descriptive and uses the test set. Rotations reuse data, and these features may reflect the tasks or implementation style.</p><p>Tokenization keeps non-whitespace strings, line breaks, runs of at least two spaces and individual tabs. A higher normalized TF-IDF can reflect shorter answers as well as more occurrences.</p>',
+    tokens:'<h3>How often does the token appear?</h3><p>For each family and condition, we count the share of held-out code blocks that contain the exact token at least once. Each block counts once regardless of repetition. We average these shares over the eight emotion sample rotations. The bars show the emotion share minus the random share in percentage points. The unsteered reference uses four answers for the same prompts. An individual token can reflect task mix or code style.</p>'+
+      '<h3>Why these six?</h3><p>For each transfer direction, we multiply the TF-IDF classifier weight by the difference in mean normalized TF-IDF between emotion and random steering on the other family’s test code. The six features each contribute positively in every rotation in both transfer directions, have the same sign of mean TF-IDF change across families and appear on at least three prompts per family on average. We exclude the mask placeholder. This is a descriptive selection on test data. The rotations reuse controls and prompts.</p>'+
+      '<h3>Share of the score gap</h3><p>We sum the six contributions and divide by the mean emotion-minus-random logit gap, averaging both quantities over rotations before division. These are shares of a signed score difference. They do not measure AUROC gains or causal effects. TF-IDF weights also depend on repetition and the length and composition of each block.</p>'+
+      '<p>Mean logit contributions multiplied by 1,000, in order of Llama → Qwen and Qwen → Llama.</p><ul>'+results.shared.map(r=>'<li><code>'+tokenName(r)+'</code> &nbsp; '+r.contrib.map(n=>(1000*n).toFixed(1)).join(' / ')+'</li>').join('')+'</ul>'+
+      '<p>The tokenizer preserves case and treats non-whitespace strings, line breaks, runs of at least two spaces and individual tabs as tokens. For example, <code>//</code> must occur as a standalone token. Comments and docstrings are included.</p>',
     rules:'<h3>Exact length and formatting rules</h3><p>We take the natural logarithm of 1 + character count, use Python splitlines() for the line count and divide the full character count by max(1, line count) for the third feature. Blank lines use strip(). We check for four leading spaces before stripping and for the listed comment markers after stripping. Individual character counts include every tab, space and straight quotation mark.</p><p>The three character-type counts use isupper(), isdigit(), and the complement of isalnum() or isspace(). These features overlap. We standardize on each source training split and fit class-balanced logistic regression with C = 1.</p>',
-    shuffle:shuffle==='matched'?'<h3>Matched token permutations</h3><p>TF-IDF is a unigram classifier. Shuffling the extracted features preserves every count. We verified that the sparse feature matrices agree to numerical precision. For ModernBERT, we tokenize first, truncate to 1,024 positions, then permute the content IDs, including any mask tokens. The classification and separator positions stay fixed. We reuse one deterministic permutation per unique sequence across rotations.</p>'+encoderInfo():'<h3>Separate joint-training experiment</h3><p>The positive class pools the four emotion interventions. The comparison class consists of unsteered answers. Training uses both families. This is a different dataset and classification task from emotion versus random. The joint test contains 2,230 code blocks from 28 prompts. Each k = 20 score uses a draw from 2,000 groups per class.</p><p>We rescored the saved ModernBERT predictions after an exact token-ID shuffle. The TF-IDF control uses the same tokenizer and ignores order. Its independent refit gives 0.908 at k = 20. The archived fit gave 0.905. Both orders are identical within the refit.</p>',
-    play:'<h3>What each frame measures</h3><p>We run a fresh forward pass over [CLS], the first n content token IDs, and [SEP]. The model sees no later code. Because the encoder is bidirectional, adding a token can change representations at every earlier position. The step change measures the effect on the entire prefix. It can vary with context.</p><p>The code is from held-out prompts p1_003, p1_089 and p1_046. The examples compare desperation sample 0 with random direction 0 under the first balanced fit. Some pairs contain exactly the same code. The replay includes correct and incorrect predictions. Final-frame logits agree with the complete-input scores to within 0.004. The curve applies the sigmoid to the logit. We score each prefix with the first intact-trained ModernBERT model for the selected direction. The dashed line is the default decision threshold.</p>'+encoderInfo()
   };
-  if(current===1)$('methodTitle').textContent={main:'Cross-family steering classification',tokens:'Shared TF-IDF features',shuffle:'The shuffle experiment',rules:'Length and formatting',play:'Token-by-token scoring'}[view];
-  $('methodsBody').innerHTML=(current===1?detail[view]:'')+((current===1&&view==='shuffle'&&shuffle==='archived')?'':notes[current-1])+common+'<p><a href="/steering_slides/#1">Earlier cross-family experiment ↗</a></p>';
+  if(current===1)$('methodTitle').textContent={main:'Cross-family steering classification',tokens:'Shared TF-IDF features',rules:'Length and formatting'}[view];
+  $('methodsBody').innerHTML=(current===1?detail[view]:'')+notes[current-1]+common+'<p><a href="/steering_slides/#1">Earlier cross-family experiment ↗</a></p>';
   if(current===1&&view==='mix'){
     $('methodTitle').textContent='emotion vs (random + unsteered)';
     $('methodsBody').innerHTML=
@@ -1326,7 +1194,8 @@ function render(){
   const [slide,part]=location.hash.slice(1).split('/');
   current=Number(slide);
   if(current===1){
-    view=part==='replay'?'play':['mix','tokens','shuffle','rules'].includes(part)?part:'main';
+    view=['mix','tokens','rules'].includes(part)?part:'main';
+    if(part==='replay'||part==='shuffle')history.replaceState(null,'','#1');
     detection();
   }
   if(![1,2,3].includes(current)) current=1;
@@ -1337,12 +1206,10 @@ function render(){
   });
   $('prev').disabled=current===1;
   $('next').disabled=current===3;
-  pauseTrace();
   if(current===2){
     decodeView=part==='ranking'?'ranking':'accuracy';
     decoding();
   }else $('space').hidden=true;
-  if(current===1&&view==='play')loadTrace(8);
   if($('notes').open)$('notes').close();
   document.querySelector('.viewport').scrollTop=0;
   window.scrollTo(0,0);
