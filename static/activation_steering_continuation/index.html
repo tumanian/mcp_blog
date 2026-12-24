@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Activation Steering Continuation</title>
-<meta name="description" content="Can classifiers distinguish emotion steering from random steering in code? We test four-way accuracy after calibration and compare supervised classifiers with zero-shot readers.">
+<meta name="description" content="Can classifiers distinguish emotion steering from random steering in code? We compare supervised and zero-shot decoding and test how replacing downstream MLP activations changes detection.">
 <meta name="theme-color" content="#1b211e">
 <style>
 :root{
@@ -766,6 +766,96 @@ dialog a{color:var(--jade)}
  .sourceNode .tiny{font-size:10px}
 }
 @media print{#intro.slide[hidden]{display:block!important}#walkthrough{display:none}}
+/* Downstream MLP replacement during generation. */
+#mlp{gap:1cqw}
+#mlp h1{font-size:2.08cqw}
+#mlp .sub{font-size:1.11cqw}
+#mlp header{padding-bottom:.98cqw}
+#mlp .mlpSplit{display:grid;grid-template-columns:30.5% 1fr;gap:1.12cqw;min-height:0;flex:1}
+#mlp .card{padding:.35cqw 1.27cqw .97cqw;min-width:0}
+#mlp .section-head,#mlpFlow h2{height:4.38cqw;padding:0;border-bottom:1px solid var(--border);display:flex;align-items:center;flex-shrink:0}
+#mlp h2{font:700 1.36cqw/1.2 var(--sans);color:var(--tone);letter-spacing:-.023em}
+#mlpFlow svg{flex:1;width:100%;min-height:0;font-family:var(--sans);padding:.54cqw 0}
+#mlp .section-head button{padding:.36cqw .62cqw;font-size:.92cqw}
+#mlp .card-note{font-size:1.05cqw;line-height:1.41;padding-top:.83cqw}
+#mlp .summary{font-size:1.17cqw;padding:1.05cqw 1.4cqw}
+#mlpTable{flex:1;display:grid;grid-template-rows:5.2cqw repeat(4,1fr);min-height:0}
+.mlpRow{display:grid;grid-template-columns:13% 19% 14.5% 15% 1fr;align-items:center;position:relative;min-height:0}
+.mlpRow:not(.minor){font-size:1.22cqw;font-weight:630;letter-spacing:-.01em;border-top:1px solid var(--frame)}
+.mlpRow.minor{font-size:.92cqw;letter-spacing:.02em}
+.mlpRow:nth-child(2),.mlpRow:nth-child(4){border-color:#acbfb5}
+.mlpRow .mlpIntact,.mlpRow .mlpAfter,.mlpAxis,.mlpDelta{text-align:center}
+.mlpRow .mlpIntact{color:var(--indigo)}
+.mlpRow .mlpAfter{color:var(--jade)}
+.mlpRow:not(.minor) :is(.mlpIntact,.mlpAfter){font:720 1.63cqw var(--mono);letter-spacing:-.033em}
+.mlpRow .mlpDelta{align-self:stretch;position:relative;display:flex;align-items:center;justify-content:center;white-space:pre;font:550 1.04cqw var(--mono);letter-spacing:-.035em;color:var(--muted)}
+.mlpDelta b{font-weight:750;color:var(--jade)}
+.mlpAxis{align-self:center}
+.mlpTrack,.deltaTicks{position:relative;margin:0 1.59cqw 0 1.95cqw}
+.deltaTicks{height:1.2em;margin-top:.5cqw;font-size:.91cqw;font-weight:600;color:var(--subtle)}
+.deltaTicks>*{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.deltaTicks b{color:var(--ink)}
+.mlpTrack{height:100%;flex:1}
+.mlpTrack i{display:block;position:absolute;top:50%;transform:translateY(-50%)}
+.mlpTrack .mlpZero{left:70%;height:100%;border-left:1.6px dashed #6a8173}
+.mlpTrack::before,.mlpTrack::after{content:"";position:absolute;left:10%;top:0;bottom:0;border-left:1px solid #e5ece8}
+.mlpTrack::after{left:40%}
+.mlpTrack .mlpRange{background:var(--jade);height:max(2px,.22cqw);z-index:1}
+.mlpTrack .mlpRange::before,.mlpTrack .mlpRange::after{content:"";position:absolute;left:0;top:50%;height:1cqw;transform:translateY(-50%);border-left:max(1px,.15cqw) solid var(--jade)}
+.mlpTrack .mlpRange::after{left:auto;right:0}
+.mlpTrack .mlpPoint{width:1.03cqw;aspect-ratio:1;border-radius:100%;border:1px solid white;box-shadow:0 0 0 1px var(--jade);background:var(--jade);transform:translate(-50%,-50%);z-index:2}
+@media (min-width:601px) and (max-width:989px){
+ .nav-bar{font-size:10px;gap:4px;padding:5px 7px}
+ .nav-bar button,.nav-bar a{padding:4px 5px}
+}
+@media (min-width:601px) and (max-width:765px) and (orientation:landscape){
+ .nav-bar{font-size:9px;gap:3px;padding:4px}
+ .nav-bar button,.nav-bar a{padding:4px 2px}
+ .nav-bar .sep{margin:0}
+}
+@media (max-width:760px) and (orientation:portrait),(max-width:600px){
+ .nav-bar{gap:3px;padding:6px 2px;font-size:clamp(9px,2.45vw,11px)}
+ .nav-bar button,.nav-bar a{padding:6px 3px}
+ #mlp{gap:12px}
+ #mlp header{padding-bottom:12px}
+ #mlp h1{font-size:clamp(21px,5.5vw,28px)}
+ #mlp .sub{font-size:14px}
+ #mlp .tabbar{align-items:flex-start;flex-direction:column;gap:10px}
+ #mlp .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr);gap:4px}
+ #mlp .tabs button{padding:7px 3px;font-size:clamp(10px,2.8vw,13px)}
+ #mlp .mlpSplit{grid-template-columns:100%;gap:12px}
+ #mlpData{grid-row:1}
+ #mlp .card{padding:0 9px 10px}
+ #mlp .card-note{font-size:12px;padding-top:8px}
+ #mlp .section-head,#mlpFlow h2{height:auto;min-height:46px;padding:8px 0;gap:6px}
+ #mlp h2{font-size:clamp(14px,3.65vw,18px)}
+ #mlp .section-head button{padding:5px;font-size:10px}
+ #mlpFlow svg{width:min(100%,385px);height:auto;align-self:center;flex:none;padding:12px 0}
+ #mlp .summary{font-size:14px;padding:11px;align-items:flex-start;flex-direction:column;gap:4px}
+ #mlpTable{grid-template-rows:auto;grid-auto-rows:auto}
+ .mlpRow{grid-template-columns:19% 33% 24% 24%;grid-template-rows:auto 34px;padding:9px 0 3px}
+ .mlpRow.minor{font-size:clamp(9px,2.5vw,12px);grid-template-rows:auto auto;gap:5px 0;padding-bottom:6px}
+ .mlpRow:not(.minor){font-size:clamp(11px,3.2vw,15px)}
+ .mlpRow:not(.minor) :is(.mlpAfter,.mlpIntact){font-size:clamp(13px,3.9vw,18px)}
+ .mlpRow .mlpDelta,.mlpAxis{grid-column:1/-1;font-size:12px}
+ .mlpAxis{font-size:10px}
+ .deltaTicks,.mlpTrack{margin-inline:16px}
+ .deltaTicks{font-size:10px;margin-top:4px}
+ .mlpTrack .mlpRange::before,.mlpTrack .mlpRange::after{height:12px;border-left-width:2px}
+ .mlpTrack .mlpPoint{width:10px}
+}
+@media (max-width:370px){
+ .nav-bar{gap:2px}
+ .nav-bar button,.nav-bar a{padding:6px 2px}
+}
+@media (max-width:760px) and (orientation:portrait),(max-width:600px){
+ .nav-bar .navNum{display:none}
+ .nav-bar button,.nav-bar a{padding:7px clamp(2px,1.05vw,6px)}
+ .nav-bar{font-size:clamp(9px,2.56vw,11px)}
+}
+@media (max-width:361px){
+ .nav-bar button,.nav-bar a{padding:7px 2px}
+}
 </style>
 </head>
 <body>
@@ -887,7 +977,7 @@ dialog a{color:var(--jade)}
         <button data-step="5">5 · Test</button>
         <button id="setupPlay">▶ Play</button>
       </div>
-      <strong>SUMI &amp; JADE · SLIDE 1 / 4</strong>
+      <strong>SUMI &amp; JADE · SLIDE 1 / 5</strong>
     </footer>
   </section>
   <section id="s1" class="slide" aria-labelledby="title1" hidden>
@@ -1014,7 +1104,7 @@ dialog a{color:var(--jade)}
       </div>
       <div class="summary jade"><span class="label">What it tests</span><span>How much can the detector recover from the shape of a code block without knowing which words or identifiers it contains?</span></div>
     </div>
-    <footer><span>Llama-3.1-8B-IT · Qwen2.5-7B-IT · First closed code block (L2), including comments and docstrings</span><strong>SUMI &amp; JADE · SLIDE 2 / 4</strong></footer>
+    <footer><span>Llama-3.1-8B-IT · Qwen2.5-7B-IT · First closed code block (L2), including comments and docstrings</span><strong>SUMI &amp; JADE · SLIDE 2 / 5</strong></footer>
   </section>
 
   <section id="s2" class="slide" aria-labelledby="title2" hidden>
@@ -1092,7 +1182,7 @@ dialog a{color:var(--jade)}
     </div>
     <div class="summary jade"><span class="label">Result</span><span id="rankResult" aria-live="polite"></span></div>
     </div>
-    <footer><span id="rankFoot"></span><strong>SUMI &amp; JADE · SLIDE 3 / 4</strong></footer>
+    <footer><span id="rankFoot"></span><strong>SUMI &amp; JADE · SLIDE 3 / 5</strong></footer>
   </section>
 
   <section id="s3" class="slide" aria-labelledby="title3" hidden>
@@ -1118,17 +1208,84 @@ dialog a{color:var(--jade)}
       <div class="card-note" id="readerNote"></div>
     </div>
     <div id="readerSummary" class="summary jade" hidden><span class="label">Result</span><span id="readerResult" aria-live="polite"></span></div>
-    <footer><span>L2 · 27 shared prompts · 20 answers per group · 95% prompt bootstrap intervals</span><strong>SUMI &amp; JADE · SLIDE 4 / 4</strong></footer>
+    <footer><span>L2 · 27 shared prompts · 20 answers per group · 95% prompt bootstrap intervals</span><strong>SUMI &amp; JADE · SLIDE 4 / 5</strong></footer>
+  </section>
+
+  <section id="mlp" class="slide" aria-labelledby="mlpTitle" hidden>
+    <header>
+      <div>
+        <h1 id="mlpTitle"></h1>
+        <p class="sub">We copy MLP activations from an unsteered run into a steered run at each token. One frozen TF-IDF detector scores code from both models.</p>
+      </div>
+    </header>
+    <div class="tabbar">
+      <div class="tabs options" role="group" aria-label="Which activations to replace">
+        <button data-patch="all" aria-pressed="true">All downstream MLPs</button>
+        <button data-patch="last" aria-pressed="false">Last 3 MLPs</button>
+        <button data-patch="2500" aria-pressed="false">Top 2,500 neurons</button>
+        <button data-patch="250" aria-pressed="false">Top 250 neurons</button>
+      </div>
+      <span class="minor">L2 code · k = 20 · AUROC · 0.50 chance</span>
+    </div>
+    <div class="mlpSplit">
+      <div class="card blue" id="mlpFlow">
+        <h2>How replacement works</h2>
+        <svg viewBox="-15 0 399 275" role="img" aria-label="At every step, both runs receive the same prefix. The unsteered run supplies the selected MLP activations. The steered run samples the next token, which goes to both runs.">
+          <defs>
+            <marker id="mlpArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#587168" d="M0 0 L10 5 L0 10 Z"/></marker>
+            <marker id="mlpCopy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#0d7a5f" d="M0 0 L10 5 L0 10 Z"/></marker>
+          </defs>
+          <g fill="none" stroke="#587168" stroke-width="2" marker-end="url(#mlpArr)">
+            <path d="M192 47 V61 H74 V83"/>
+            <path d="M192 47 V61 H310 V83"/>
+            <path d="M310 176 V228"/>
+            <path d="M186 250 H7 Q-9 250 -9 234 V41 Q-9 25 7 25 H56" stroke-dasharray="5 5"/>
+          </g>
+          <rect x="59" y="5" width="266" height="42" rx="6" stroke="#c2cec8" fill="#f5f7f5"/>
+          <rect x="4" y="86" width="140" height="90" rx="6" stroke="#b1c5e3" fill="#eaeff7"/>
+          <rect x="240" y="86" width="140" height="90" rx="6" stroke="#e1bf80" fill="#fbf4e4"/>
+          <rect x="15" y="129" width="118" height="35" rx="4" fill="#fff" stroke="#aec2de"/>
+          <rect x="251" y="129" width="118" height="35" rx="4" fill="#e3f4ee" stroke="#71bda8"/>
+          <rect x="186" y="231" width="194" height="39" rx="6" fill="#fbf4e4" stroke="#e1bf80"/>
+          <path d="M133 146.5 H247" fill="none" stroke="#0d7a5f" stroke-width="3" marker-end="url(#mlpCopy)"/>
+          <g text-anchor="middle" font-weight="650" font-size="16" fill="var(--ink)">
+            <text x="192" y="32">Same prompt + tokens so far</text>
+            <text x="74" y="113" fill="var(--indigo)">Unsteered</text>
+            <text x="310" y="113" fill="var(--ochre)">Steered</text>
+            <text x="74" y="152" font-size="15" fill="var(--indigo)">Activations</text>
+            <text x="310" y="152" font-size="15" fill="var(--jade)">Activations</text>
+            <text x="192" y="135" fill="var(--jade)" font-family="var(--mono)" font-size="14" font-weight="750">COPY</text>
+            <text x="283" y="256">Sample next token</text>
+            <text x="102" y="239" font-weight="550" fill="var(--muted)" font-size="14">Feed to both runs</text>
+          </g>
+        </svg>
+        <div class="card-note" id="mlpScope"></div>
+      </div>
+      <div class="card jade" id="mlpData">
+        <div class="section-head">
+          <h2>Steered vs. unsteered code</h2>
+          <div class="options" role="group" aria-label="Display paired intervals">
+            <button data-mlpshow="plot" aria-pressed="true">Plot</button>
+            <button data-mlpshow="numbers" aria-pressed="false">Values</button>
+          </div>
+        </div>
+        <div id="mlpTable" role="table" aria-label="TF-IDF AUROC before and after MLP replacement" aria-describedby="mlpNote"></div>
+        <div class="card-note" id="mlpNote"></div>
+      </div>
+    </div>
+    <div class="summary jade"><span class="label">Result</span><span id="mlpResult" aria-live="polite"></span></div>
+    <footer><span>28 held-out coding prompts · 3 samples per condition · 95% paired prompt bootstrap intervals</span><strong>SUMI &amp; JADE · SLIDE 5 / 5</strong></footer>
   </section>
 </div>
 </main>
 
 <nav class="nav-bar" aria-label="Slide controls">
   <button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
-  <button data-slide="1" aria-current="page">1 · Setup</button>
-  <button data-slide="2">2 · Transfer</button>
-  <button data-slide="3">3 · Decoding</button>
-  <button data-slide="4">4 · Zero-shot</button>
+  <button data-slide="1" aria-current="page"><span class="navNum">1 · </span>Setup</button>
+  <button data-slide="2"><span class="navNum">2 · </span>Transfer</button>
+  <button data-slide="3"><span class="navNum">3 · </span>Decoding</button>
+  <button data-slide="4"><span class="navNum">4 · </span>Zero-shot</button>
+  <button data-slide="5"><span class="navNum">5 · </span>MLPs</button>
   <button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
   <span class="sep"></span>
   <button id="space" aria-pressed="false" title="Add one space after the zero-shot cue" hidden>+ Space</button>
@@ -1693,6 +1850,9 @@ function methods(){
     stopWalk();
     $('methodTitle').textContent='Experimental setup';
     $('methodsBody').innerHTML=setupNotes();
+  }else if(current===5){
+    $('methodTitle').textContent='Downstream MLP replacement';
+    $('methodsBody').innerHTML=mlpMethods();
   }else if(current===4){
     $('methodTitle').textContent=readerView==='controls'?'Zero-shot steering controls':'Zero-shot and supervised valence';
     $('methodsBody').innerHTML=readerMethods();
@@ -1790,6 +1950,69 @@ function setupNotes(){
     '<h3>Training and transfer</h3><p>Each rotation fits a TF-IDF logistic regression, ModernBERT-base and a logistic regression using 16 length and formatting features. We double the training weight of emotion examples to balance the two classes. BERT shuffled uses the intact model with shuffled test tokens. We freeze all detectors before testing within and across families.</p>'+
     '<h3>What the scores measure</h3><p>We average margins across 20 distinct prompts per group and compare 2,000 emotion groups against 1,000 all-random and 1,000 all-unsteered groups. Numbers are mean AUROCs over eight rotations. Groups overlap and the rotations reuse prompts. Go to <a href="#2/mix">the pooled control breakdown</a> for individual controls and 95% prompt bootstrap intervals.</p>';
 }
+// Frozen joint TF-IDF, archived 1,024-token replacement runs. Rows store intact and
+// replaced L2 k=20 AUROC, then the paired 95% prompt interval for their difference.
+const mlpScores={"all":[["Llama","Desperation",0.86880525,0.4630145,-0.6236594249999999,-0.12133550000000012],["Llama","Happy",0.8698755,0.552627,-0.602972575,-0.0030694250000000045],["Qwen","Desperation",0.965471,0.59542,-0.6383330750000001,-0.09040830000000004],["Qwen","Happy",0.92221325,0.71250675,-0.534432325,0.089211225]],"last":[["Llama","Desperation",0.86880525,0.63396675,-0.59934875,0.10457224999999991],["Llama","Happy",0.8698755,0.76751375,-0.31348159999999997,0.12087637499999995],["Qwen","Desperation",0.965471,0.8324315,-0.4829828,0.014148224999999879],["Qwen","Happy",0.92221325,0.76701775,-0.4206765,0.03695929999999997]],"2500":[["Llama","Desperation",0.86880525,0.824451,-0.34172607499999996,0.22925954999999992],["Llama","Happy",0.8698755,0.85185475,-0.24301535000000002,0.18142614999999992],["Qwen","Desperation",0.965471,0.87642375,-0.3580788749999999,0.014354974999999971],["Qwen","Happy",0.92221325,0.873371,-0.26910482500000005,0.12978722499999998]],"250":[["Llama","Desperation",0.86880525,0.88517,-0.19747247499999998,0.2644736],["Llama","Happy",0.8698755,0.89880225,-0.10865310000000002,0.21859642499999987],["Qwen","Desperation",0.965471,0.837486,-0.32824597499999997,-0.011668975000000017],["Qwen","Happy",0.92221325,0.89182525,-0.19393599999999997,0.1681193]]};
+const mlpViews={
+  all:[
+    'Replacing downstream MLP activations makes steering harder to detect in code',
+    '<strong>All MLPs after injection</strong><br>Llama blocks 20–31 · Qwen blocks 17–27',
+    'The clearest drops are for <strong>desperation</strong> in both models. For <strong>happy</strong>, the Llama interval barely excludes zero and the Qwen interval includes it.'
+  ],
+  last:[
+    'Replacing the last three MLPs gives smaller, less certain drops',
+    '<strong>Final three MLPs</strong><br>Llama blocks 29–31 · Qwen blocks 25–27',
+    'Detection falls in all four comparisons, but <strong>all four intervals include zero</strong>. These results leave the contribution of the last three MLPs uncertain.'
+  ],
+  '2500':[
+    'Replacing the top 2,500 neurons yields small, uncertain drops',
+    '<strong>2,500 neurons across downstream MLPs</strong><br>Ranked separately for each direction on validation prompts.',
+    'All four drops are under 0.10 AUROC. <strong>The intervals are wide</strong> enough to include both a drop and a gain in each comparison.'
+  ],
+  '250':[
+    'Replacing the top 250 neurons has mixed effects on detection',
+    '<strong>250 neurons across downstream MLPs</strong><br>Ranked separately for each direction on validation prompts.',
+    'Only <strong>Qwen with desperation steering</strong> has an interval entirely below zero. This experiment lacks a matched set of random neurons to test specificity.'
+  ]
+};
+let mlpArm='all',mlpDisplay='plot';
+function drawMLP(){
+  const [title,scope,result]=mlpViews[mlpArm];
+  $('mlpTitle').textContent=title;
+  $('mlpScope').innerHTML=scope;
+  $('mlpResult').innerHTML=result;
+  select('patch',mlpArm);
+  select('mlpshow',mlpDisplay);
+  const plot=mlpDisplay==='plot';
+  const pos=x=>((x+.7)*100).toFixed(4)+'%';
+  const signed=x=>(x<0?'−':'+')+fmt(Math.abs(x));
+  const axis=plot?'<div class="deltaTicks" aria-hidden="true"><span style="left:10%">−0.6</span><span style="left:40%">−0.3</span><b style="left:70%">0</b><span style="left:100%">+0.3</span></div>':'';
+  const head='<div class="mlpRow minor" role="row"><div role="columnheader">Model</div><div role="columnheader">Direction</div><div class="mlpIntact" role="columnheader">Intact</div><div class="mlpAfter" role="columnheader">Replaced</div><div class="mlpAxis" role="columnheader">Δ AUROC · 95% CI'+axis+'</div></div>';
+  $('mlpTable').innerHTML=head+mlpScores[mlpArm].map(([model,emotion,before,after,lo,hi])=>{
+    const delta=after-before;
+    const label=signed(delta)+' ['+signed(lo)+', '+signed(hi)+']';
+    const track='<div class="mlpTrack" aria-hidden="true"><i class="mlpZero"></i><i class="mlpRange" style="left:'+pos(lo)+';width:'+((hi-lo)*100).toFixed(4)+'%"></i><i class="mlpPoint" style="left:'+pos(delta)+'"></i></div>';
+    return '<div class="mlpRow" role="row"><div role="rowheader">'+model+'</div><div role="cell">'+emotion+'</div>'+
+      '<div class="mlpIntact" role="cell">'+fmt(before)+'</div><div class="mlpAfter" role="cell">'+fmt(after)+'</div>'+
+      '<div class="mlpDelta" role="cell" title="'+label+'" aria-label="Change '+signed(delta)+', 95% interval '+signed(lo)+' to '+signed(hi)+'">'+(plot?track:'<b>'+signed(delta)+'</b> ['+signed(lo)+', '+signed(hi)+']')+'</div></div>';
+  }).join('');
+  $('mlpNote').innerHTML='<strong>Δ AUROC</strong> = replaced − intact. '+(plot?'Left of the dashed line means weaker detection.':'Negative values mean weaker detection. Brackets show 95% intervals.');
+}
+document.querySelectorAll('[data-patch]').forEach(b=>b.onclick=()=>{
+  mlpArm=b.dataset.patch;
+  history.replaceState(null,'',mlpArm==='all'?'#5':'#5/'+mlpArm);
+  drawMLP();
+});
+document.querySelectorAll('[data-mlpshow]').forEach(b=>b.onclick=()=>{mlpDisplay=b.dataset.mlpshow;drawMLP()});
+function mlpMethods(){
+  return '<h3>What changes at each token?</h3><p>We run two copies of the same generator on the same prompt and tokens so far. We add the steering vector after block 19 in Llama (α = 0.5) or 16 in Qwen (α = 0.06), numbering from zero. At each selected MLP, we copy activations from the unsteered run into the steered run just before the down projection. We sample from the modified steered run and append that token to both runs. Attention and the residual stream can still transmit the perturbation.</p>'+
+    '<h3>Which activations?</h3><p>The full intervention covers 12 downstream MLPs for Llama and 11 for Qwen. The last-three condition replaces every channel in the final three MLPs. The smaller interventions replace 250 or 2,500 channels in total across downstream layers. We rank them separately for each steering direction on 30 validation prompts, using absolute mean activation change times the norm of the corresponding output weight vector.</p>'+
+    '<h3>What does the detector measure?</h3><p>We use a single frozen TF-IDF logistic regression trained on 5,985 code blocks from both families and 75 training prompts. It learns emotion steering versus unsteered code, with four emotion directions in training. This experiment tests two directions separately. Each comparison uses the same stand-alone unsteered baseline for that model. The detector sees the first closed code block, including comments and docstrings, with emotion words masked.</p>'+
+    '<h3>What is paired?</h3><p>Each model answered 28 held-out coding prompts three times per condition, with a 1,024-token cap. All 28 prompts have usable code in each condition. Across all 13 conditions, 1,087 of 1,092 Llama replies and 1,080 of 1,092 Qwen replies had extractable code. Sampling seeds differ across conditions. The two runs share prefixes within a replacement, while comparisons across conditions pair by prompt.</p>'+
+    '<h3>Scores and uncertainty</h3><p>For each class, we form 2,000 overlapping groups of 20 distinct prompts and average the detector margins within each group. Δ is the difference in AUROC from intact steering. The 95% percentile intervals use 1,000 paired prompt bootstrap resamples with the detector fixed. We use the same resampled prompts for the intact and replacement arms and their common control. The intervals are exploratory and unadjusted for multiple comparisons.</p>'+
+    '<h3>Scope</h3><p>The experiment measures how replacement affects detectability in code. It does not identify an emotion-specific circuit. These generation runs lack random steering and matched random-neuron replacements. A score near chance for one detector does not establish that the code contains no steering information.</p>'+
+    '<h3>Source runs</h3><p><code>mlp_replace_1024_llama</code> and <code>mlp_replace_1024_qwen</code>, using the L2 results from <code>token_audit_and_tfidf.json</code> and paired changes from the saved generations.</p>';
+}
 function render(){
   const [slide,part]=location.hash.slice(1).split('/');
   current=Number(slide);
@@ -1799,7 +2022,11 @@ function render(){
     current++;
     history.replaceState(null,'','#'+current+'/'+part);
   }
-  if(![1,2,3,4].includes(current))current=1;
+  if(![1,2,3,4,5].includes(current))current=1;
+  if(current===5){
+    mlpArm=Object.hasOwn(mlpViews,part)?part:'all';
+    drawMLP();
+  }
   if(current!==1){stopWalk();reveal(0)}
   if(current===2){
     view=['mix','tokens','rules'].includes(part)?part:'main';
@@ -1812,7 +2039,7 @@ function render(){
     else b.removeAttribute('aria-current');
   });
   $('prev').disabled=current===1;
-  $('next').disabled=current===4;
+  $('next').disabled=current===5;
   if(current===3){
     decodeView=part==='ranking'?'ranking':'accuracy';
     if(part&&decodeView==='accuracy')history.replaceState(null,'','#3');
@@ -1827,7 +2054,7 @@ function render(){
   document.querySelector('.viewport').scrollTop=0;
   window.scrollTo(0,0);
 }
-function go(n){if(n>=1&&n<=4)location.hash=String(n)}
+function go(n){if(n>=1&&n<=5)location.hash=String(n)}
 async function fullscreen(){
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
   catch{$('fs').hidden=true}
@@ -1851,7 +2078,7 @@ addEventListener('keydown',e=>{
   if(e.target.matches('select,input'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}
-  if(/^[1234]$/.test(e.key))go(Number(e.key));
+  if(/^[12345]$/.test(e.key))go(Number(e.key));
   if(e.key.toLowerCase()==='f'&&document.fullscreenEnabled)fullscreen();
   if(e.key.toLowerCase()==='m')methods();
   if(e.key.toLowerCase()==='k'&&current===3&&decodeView!=='ranking'){bagSize=bagSize==='20'?'1':'20';decoding()}
@@ -1861,7 +2088,7 @@ addEventListener('keydown',e=>{
     detection();
   }
 });
-drawSetup();detection();decoding();readers();render();
+drawSetup();detection();decoding();readers();drawMLP();render();
 </script>
 </body>
 </html>
