@@ -443,6 +443,67 @@ dialog a{color:var(--jade)}
 }
 #fourway .interval::before{left:0}
 #fourway .track{justify-content:flex-start}
+#s2 .decodeSplit{display:grid;flex:1;grid-template-columns:1fr 1fr;min-height:0;gap:1.15cqw}
+#s2 #accuracyPanel .decodeSplit .card{padding:.25cqw 1.01cqw .85cqw;min-width:0}
+#s2 #fourway th:first-child{width:36%;padding-left:.55cqw}
+#s2 #fourway thead th,#s2 #fourway thead th:not(:first-child){height:4.08cqw;font-size:1cqw;letter-spacing:.015em;padding-inline:0;text-align:center}
+#s2 #fourway thead th:first-child{text-align:left;padding-left:.55cqw}
+#s2 #fourway tbody th{font-size:1.27cqw;line-height:1.27}
+#s2 #fourway .minitag{display:block;width:max-content;margin:.35cqw 0 0;padding:.15cqw .35cqw;font-size:.73cqw}
+#s2 #fourway .accCell{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:.14cqw;padding:.24cqw 1.25cqw}
+#s2 #fourway .accCell[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 .15cqw var(--tone);border-radius:4px}
+#s2 #fourway .accCell .value{text-align:center;font-size:1.75cqw}
+#s2 #fourway .track{height:1.83cqw}
+#s2 #fourway .track::before{border-color:#cbd4cd}
+#s2 #fourway .point{width:.79cqw}
+#s2 #fourway .interval{height:.19cqw}
+#s2 #fourway .interval::before,#s2 #fourway .interval::after{height:.69cqw}
+#s2 #accNote{align-items:flex-start;flex-direction:column;gap:.36cqw;text-align:left;padding:.78cqw .4cqw 0;line-height:1.25}
+#s2 #accNote .drill{margin:0}
+#s2 .legendLine{display:flex;align-items:center;gap:1.48cqw}
+#s2 #breakdown .section-head{height:4.08cqw;padding:0 .38cqw;gap:.42cqw}
+#s2 #matrixFull{color:var(--indigo);font-weight:740;font-size:1.3cqw;background:none;letter-spacing:-.025em;border:none;padding:0;text-align:left}
+#s2 #matrixFull:hover{text-decoration:underline;text-underline-offset:3px}
+#s2 #breakdown .options{margin:0;gap:.26cqw}
+#s2 #breakdown .options button{font-size:.91cqw;padding:.36cqw .54cqw}
+#s2 #heat{border-collapse:separate;border-spacing:.25cqw}
+#s2 #heat th,#s2 #heat td{padding:0;border:none;line-height:1.18;width:auto;letter-spacing:0}
+#s2 #heat .matrixAxes th{font:700 .87cqw/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);height:2.2cqw;vertical-align:bottom;padding-bottom:.2cqw}
+#s2 #heat .matrixAxes th:first-child{text-align:left;padding-left:.22cqw}
+#s2 #heat .matrixCols th{text-align:center;font-size:1.01cqw;height:2.15cqw}
+#s2 #heat tbody th{text-align:left;font-size:1.07cqw;padding-left:.22cqw;font-weight:660}
+#s2 #heat td{font:590 1.26cqw/1.1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#513715;border-radius:4px}
+#s2 #heat .hit{font-weight:770;color:#064e3e}
+#s2 #heat .empty{color:#738279;background:#f5f7f6!important}
+#s2 #matrixInsight{padding:.85cqw .38cqw .25cqw;font-size:1.08cqw;line-height:1.33;color:var(--ink);margin-top:.45cqw}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){
+ #s2 .decodeSplit{grid-template-columns:minmax(0,1fr);gap:12px}
+ #s2 #accuracyPanel .decodeSplit .card{padding:3px 7px 10px}
+ #s2 #fourway th:first-child{width:35%;padding-left:1px}
+ #s2 #fourway thead th,#s2 #fourway thead th:not(:first-child){height:38px;font-size:clamp(9px,2.38vw,12px)}
+ #s2 #fourway tbody th{font-size:clamp(10px,2.95vw,15px)}
+ #s2 #fourway .minitag{margin-top:4px;padding:2px 4px;font-size:8px}
+ #s2 #fourway td{height:62px}
+ #s2 #fourway .accCell{gap:1px;padding:2px 8px}
+ #s2 #fourway .accCell[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--tone)}
+ #s2 #fourway .accCell .value{font-size:clamp(15px,4.2vw,20px)}
+ #s2 #fourway .track{height:19px}
+ #s2 #fourway .point{width:7px}
+ #s2 #fourway .interval{height:2px}
+ #s2 #fourway .interval::before,#s2 #fourway .interval::after{height:6px}
+ #s2 #accNote{gap:6px;padding:9px 2px 0;font-size:clamp(10px,2.8vw,13px)}
+ #s2 .legendLine{gap:6px 12px;flex-wrap:wrap}
+ #s2 #breakdown .section-head{padding:1px 1px 4px;gap:4px;min-height:44px;height:auto;flex-wrap:wrap}
+ #s2 #matrixFull{font-size:clamp(12px,3.4vw,17px);padding:4px 0}
+ #s2 #breakdown .options{gap:3px}
+ #s2 #breakdown .options button{padding:5px 6px;font-size:10px}
+ #s2 #heat{border-spacing:2px}
+ #s2 #heat .matrixAxes th{font-size:10px;height:24px}
+ #s2 #heat .matrixCols th{height:35px;font-size:clamp(9px,2.55vw,13px)}
+ #s2 #heat tbody th{font-size:clamp(9px,2.63vw,14px)}
+ #s2 #heat td{height:40px;font-size:clamp(11px,3.15vw,15px)}
+ #s2 #matrixInsight{margin-top:5px;font-size:13px;line-height:1.4;padding:9px 2px 1px}
+}
 </style>
 </head>
 <body>
@@ -597,6 +658,7 @@ dialog a{color:var(--jade)}
       <span class="minor" id="decodeMeasure">L2 · Accuracy · 25% chance</span>
     </div>
     <div id="accuracyPanel" class="decodePanel">
+    <div class="decodeSplit">
       <div class="card blue">
         <div class="table-space">
           <table id="fourway" aria-describedby="accNote" aria-label="Four-way steering classification accuracy by train and test family">
@@ -609,11 +671,32 @@ dialog a{color:var(--jade)}
           </table>
         </div>
         <div class="card-note" id="accNote">
-          <span class="accKey"><i class="reference"></i>25% chance</span>
-          <span class="accKey"><i class="whisker"></i>95% prompt bootstrap interval</span>
-          <span class="drill">Select a score for the confusion matrix ↗</span>
+          <div class="legendLine"><span class="accKey"><i class="reference"></i>25% chance</span>
+          <span class="accKey"><i class="whisker"></i>95% prompt bootstrap interval</span></div>
+          <span class="drill">Select any score to inspect its predictions →</span>
         </div>
       </div>
+      <div class="card blue" id="breakdown">
+        <div class="section-head">
+          <button type="button" id="matrixFull" aria-haspopup="dialog"><span id="matrixTitle"></span> ↗</button>
+          <div class="options" role="group" aria-label="Confusion matrix units">
+            <button data-unit="count" aria-pressed="true">Count</button>
+            <button data-unit="percent" aria-pressed="false">Row %</button>
+          </div>
+        </div>
+        <div class="table-space">
+          <table id="heat">
+            <colgroup><col style="width:24%"><col style="width:17.5%"><col style="width:17.5%"><col style="width:23.5%"><col style="width:17.5%"></colgroup>
+            <thead>
+              <tr class="matrixAxes"><th scope="col" rowspan="2">Actual ↓</th><th colspan="4" scope="colgroup">Predicted label →</th></tr>
+              <tr class="matrixCols"><th scope="col">Afraid</th><th scope="col">Calm</th><th scope="col">Desper&shy;ation</th><th scope="col">Happy</th></tr>
+            </thead>
+            <tbody id="heatRows"></tbody>
+          </table>
+        </div>
+        <div id="matrixInsight" class="card-note" aria-live="polite"></div>
+      </div>
+    </div>
       <div class="summary jade"><span class="label">Result</span><span id="accResult"></span></div>
     </div>
     <div id="rankingPanel" class="decodePanel" hidden>
@@ -933,6 +1016,41 @@ function showConfusion(pair,j){
     '<p>'+(bagSize==='20'?'Each group draws one code block from each of 20 distinct prompts with a common steering label. Groups overlap and reuse the same 28 test prompts.':'Each held-out code block contributes one prediction. The test set covers 28 prompts.')+'</p>';
   $('notes').showModal(); $('notes').scrollTop=0;
 }
+let chosenPair='Llama-Llama', chosenDecoder=1, matrixUnit='count';
+const emotions=['Afraid','Calm','Desperation','Happy'];
+const quantity=n=>n.toLocaleString('en-US');
+function breakdown(){
+  const {cm,acc,ci}=results.accuracy[chosenPair][bagSize][chosenDecoder];
+  document.querySelectorAll('#accRows .accCell').forEach(b=>{
+    b.setAttribute('aria-pressed',b.dataset.pair===chosenPair&&Number(b.dataset.model)===chosenDecoder);
+  });
+  select('unit',matrixUnit);
+  const name=decoderNames[chosenDecoder]+' · '+chosenPair.split('-').join(' → ');
+  $('matrixTitle').textContent=name;
+  $('matrixFull').setAttribute('aria-label','Full confusion matrix for '+name+', '+pct(acc)+' accuracy. 95% interval '+pct(ci[0])+' to '+pct(ci[1]));
+  $('matrixFull').title='Accuracy '+pct(acc)+' · 95% interval '+pct(ci[0])+' to '+pct(ci[1]);
+  $('heat').setAttribute('aria-label',name+'. Actual steering labels in rows, predicted labels in columns. '+(matrixUnit==='count'?'Counts.':'Percent of each row.'));
+  $('heatRows').innerHTML=cm.map((row,i)=>{
+    const n=row.reduce((s,v)=>s+v,0);
+    return '<tr><th scope="row">'+emotions[i]+'</th>'+row.map((v,j)=>{
+      const fraction=v/n;
+      const percentage=(Math.round(1000*fraction)/10).toFixed(1)+'%';
+      const txt=matrixUnit==='count'?quantity(v):(v?percentage:'0%');
+      const label=emotions[i]+' predicted as '+emotions[j]+' · '+quantity(v)+' of '+quantity(n)+' ('+percentage+')';
+      const hue=i===j?'21,142,108':'216,142,41';
+      const bg='rgba('+hue+','+(i===j ? .09+.37*fraction : .025+.4*fraction)+')';
+      return '<td class="'+(i===j?'hit':v?'miss':'empty')+'" title="'+label+'" style="background-color:'+bg+'">'+txt+'</td>';
+    }).join('')+'</tr>';
+  }).join('');
+  const totals=emotions.map((label,j)=>({label:label.toLowerCase(),n:cm.reduce((s,row)=>s+row[j],0)})).sort((a,b)=>b.n-a.n);
+  const total=totals.reduce((s,e)=>s+e.n,0);
+  const chosen=totals[0].n/total>=.9?totals.slice(0,1):totals.slice(0,2);
+  const fraction=chosen.reduce((s,e)=>s+e.n,0)/total;
+  const description=chosen.map(e=>'<b>'+e.label+'</b>').join(' or ');
+  $('matrixInsight').innerHTML='The classifier predicts '+description+' '+pct(fraction)+' of the time.';
+}
+$('matrixFull').onclick=()=>showConfusion(chosenPair,chosenDecoder);
+document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{matrixUnit=b.dataset.unit;breakdown()});
 function accuracyTable(){
   const many=bagSize==='20';
   select('bagsize',bagSize);
@@ -945,13 +1063,21 @@ function accuracyTable(){
     return '<tr><th scope="row">'+dirName(i)+'</th>'+
       results.accuracy[pair][bagSize].map(({acc,ci},j)=>{
         const pos=x=>(100*x/.75)+'%';
-        const label=decoderNames[j]+' · '+pair.split('-').join(' → ')+' · '+pct(acc)+' accuracy. 95% interval '+pct(ci[0])+' to '+pct(ci[1])+'. Open confusion matrix.';
-        return '<td><button type="button" class="accCell '+(j?'blue':'jade')+'" aria-haspopup="dialog" data-model="'+j+'" data-pair="'+pair+'" title="'+label+'" aria-label="'+label+'">'+
+        const label=decoderNames[j]+' · '+pair.split('-').join(' → ')+' · '+pct(acc)+' accuracy. 95% interval '+pct(ci[0])+' to '+pct(ci[1])+'. Show these predictions in the adjacent confusion matrix.';
+        return '<td><button type="button" class="accCell '+(j?'blue':'jade')+'" aria-controls="breakdown" aria-pressed="false" data-model="'+j+'" data-pair="'+pair+'" title="'+label+'" aria-label="'+label+'">'+
           '<span aria-hidden="true" class="track" style="--p:'+pos(acc)+';--lo:'+pos(ci[0])+';--hi:'+pos(ci[1])+'">'+
           '<span class="chance"></span><span class="interval"></span><span class="point"></span></span><span class="value">'+pct(acc)+'</span></button></td>';
       }).join('')+'</tr>';
   }).join('');
-  $('accRows').querySelectorAll('button').forEach(b=>b.onclick=()=>showConfusion(b.dataset.pair,Number(b.dataset.model)));
+  $('accRows').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    chosenPair=b.dataset.pair;
+    chosenDecoder=Number(b.dataset.model);
+    breakdown();
+    if(matchMedia('(max-width:760px) and (orientation:portrait),(max-width:600px)').matches){
+      $('breakdown').scrollIntoView({block:'nearest'});
+    }
+  });
+  breakdown();
   $('accResult').innerHTML=many
     ? 'All four cross-family intervals include <b>25% chance</b>. A classifier that detects calm perfectly and guesses among the other three labels could reach <b>50%</b>.'
     : 'All four cross-family intervals include <b>25% chance</b>. Within a family, each label corresponds to a single steering vector, so its fingerprint could explain the prediction.';
@@ -978,8 +1104,8 @@ document.querySelectorAll('[data-bagsize]').forEach(b=>b.onclick=()=>{
 });
 function accuracyNotes(){
   return '<h3>Which label did the model predict?</h3><p>For each training family we train one four-class TF-IDF logistic regression and one four-class ModernBERT-base classifier. Training and testing use only emotion-steered answers. Each generator uses one vector per label. A classifier could recognize a vector from its effects on style, so correct predictions alone cannot establish that it recovers emotional meaning.</p>'+
-  '<h3>Training and selection</h3><p>We mask emotion lexicon hits in the first closed code block. We fit case-sensitive TF-IDF on the training data, including whitespace features. ModernBERT sees up to 1,024 token positions. We select the logistic regularization strength and the ModernBERT epoch by validation macro one-vs-rest AUROC. The table reports the percentage of correct top-label choices. A high ranking score can coexist with poor accuracy.</p>'+
-  '<h3>How a group gets one label</h3><p>At k = 20 we draw 20 distinct held-out prompts for one steering condition and sample one answer per prompt. We average the four predicted probabilities across answers and take the label with the largest mean. The point estimate uses 2,000 groups per label. Groups overlap across draws. At k = 1 we classify each answer separately. Both views include 894 Llama and 892 Qwen code blocks before grouping.</p>'+
+  '<h3>Training and selection</h3><p>We mask emotion lexicon hits in the first closed code block. We fit case-sensitive TF-IDF on the training data, including whitespace features. ModernBERT sees up to 1,024 token positions. We select the logistic regularization strength and the ModernBERT epoch by validation macro one-vs-rest AUROC. The table reports the percentage of correct top-label choices. A high ranking score can coexist with poor accuracy. These scores use the original predictions without a calibration correction.</p>'+
+  '<h3>Reading the matrix</h3><p>Select a score to see its confusion matrix. The rows are true steering labels and the columns are predicted labels. Green cells count correct predictions. Row % divides each count by the total for that true label. Select the matrix heading for totals and the accuracy interval.</p><h3>How a group gets one label</h3><p>At k = 20 we draw 20 distinct held-out prompts for one steering condition and sample one answer per prompt. We average the four predicted probabilities across answers and take the label with the largest mean. The point estimate uses 2,000 groups per label. Groups overlap across draws. At k = 1 we classify each answer separately. Both views include 894 Llama and 892 Qwen code blocks before grouping.</p>'+
   '<h3>How to read the intervals</h3><p>Each horizontal line shows a 95% percentile interval on a common 0–75% accuracy scale. The dashed line marks uniform guessing at 25%. We resample the 28 test prompts with replacement 1,000 times while keeping the fitted classifiers fixed. For k = 20, each resample uses 250 groups per label and can repeat prompt identities across sampled slots. These exploratory intervals omit training variability. They do not directly test the difference between two models.</p>'+
   '<h3>Control for calm</h3><p>Recognizing every calm answer and guessing among the remaining three labels would yield 50% accuracy for equally common labels. The ranking view lets you exclude calm and compare individual Qwen answers with zero lexicon hits. It uses a different metric and subset.</p>';
 }
