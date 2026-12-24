@@ -328,8 +328,8 @@ dialog a{color:var(--jade)}
 #s1 #mainPanel .card{padding:.3cqw 1.22cqw .72cqw}
 #s1 #grouped{height:100%;table-layout:fixed;border-spacing:0}
 #grouped col:nth-child(1){width:18%}
-#grouped col:nth-child(2){width:24%}
-#grouped col:nth-child(3),#grouped col:nth-child(4){width:11.45%}
+#grouped col:nth-child(2){width:26%}
+#grouped col:nth-child(3),#grouped col:nth-child(4){width:10.45%}
 #grouped col:nth-child(5){width:16.8%}
 #grouped col:nth-child(6){width:18.3%}
 #s1 #grouped thead th{width:auto;height:3.15cqw;font-size:.95cqw;letter-spacing:.028em;padding:0;color:var(--muted);white-space:nowrap}
@@ -507,7 +507,8 @@ dialog a{color:var(--jade)}
 /* Mixed-control evaluation. */
 #s1 #grouped tr[data-task=Tmix]>*{background:#f0f4fb;color:var(--indigo);font-weight:680}
 #s1 #grouped .mixLink{display:block;text-align:left;width:100%;padding:.23em 0}
-#s1 #grouped .mixLink b{font:700 .92em var(--mono)}
+#s1 #grouped .mixLink::after{content:"\00a0↗"}
+#s1 .tabs button{padding-inline:.75cqw}
 #mixPanel .section-head{gap:.6cqw}
 #mixPanel select{color:var(--indigo);font:650 1.08cqw var(--sans);background:white;border-radius:4px;border:1px solid var(--border);padding:.43cqw .6cqw}
 #mixPanel .mixlabel{display:flex;align-items:center;gap:.86cqw}
@@ -554,20 +555,20 @@ dialog a{color:var(--jade)}
     <header>
       <div>
         <h1 id="title1">Length and formatting help distinguish emotion from random steering</h1>
-        <p class="sub" id="s1sub">T_mix pools two controls. Half the 20-prompt control groups are unsteered and half use KL-adjusted random steering.</p>
+        <p class="sub" id="s1sub">In the blue rows, half the control groups use KL-adjusted random steering and half are unsteered. Each group covers 20 prompts.</p>
       </div>
       <div class="options" id="kOpts" role="group" aria-label="Responses per score">
         <button data-k="k20" aria-pressed="true">k = 20</button>
         <button data-k="k1" aria-pressed="false">k = 1</button>
       </div>
-      <div class="options" id="mixK" role="group" aria-label="Responses per T_mix score" hidden>
+      <div class="options" id="mixK" role="group" aria-label="Responses per score for emotion vs (random + unsteered)" hidden>
         <button data-mixk="20">k = 20</button><button data-mixk="5">k = 5</button><button data-mixk="1">k = 1</button>
       </div>
     </header>
     <div class="tabbar" aria-label="Slide one views">
       <div class="tabs options" role="group" aria-label="Experiments">
         <button data-view="main" aria-pressed="true">Detection</button>
-        <button data-view="mix" aria-pressed="false">T_mix</button>
+        <button data-view="mix" aria-pressed="false">emotion vs (random + unsteered)</button>
         <button data-view="tokens" aria-pressed="false">Shared tokens</button>
         <button data-view="shuffle" aria-pressed="false">Shuffle test</button>
         <button data-view="play" aria-pressed="false">▶ Token replay</button>
@@ -599,7 +600,7 @@ dialog a{color:var(--jade)}
     <div class="view" id="mixPanel" hidden>
       <div class="card blue">
         <div class="section-head">
-          <label class="mixlabel"><span class="label">T_mix detector</span>
+          <label class="mixlabel"><span class="label">Detector</span>
             <select id="mixDetector">
               <option value="0">TF-IDF</option>
               <option value="1" selected>ModernBERT</option>
@@ -909,11 +910,11 @@ function detection(){
   }
   $('title1').textContent='Length and formatting help distinguish emotion from random steering';
   $('s1sub').textContent=k==='k20'
-    ? 'T_mix pools two controls. Half the 20-prompt control groups are unsteered and half use KL-adjusted random steering.'
-    : 'Each score uses one answer. T_mix compares emotion steering with equal numbers of unsteered and randomly steered answers.';
+    ? 'In the blue rows, half the control groups use KL-adjusted random steering and half are unsteered. Each group covers 20 prompts.'
+    : 'Each score uses one answer. In the blue rows, half the controls use KL-adjusted random steering and half are unsteered.';
   $('taskLabel').textContent='L2 · AUROC · chance 0.500';
   const labels=[['T1','Emotion vs. unsteered'],['R','Random vs. unsteered'],['T2','Emotion vs. random'],
-    ['Tmix','<button class="mixLink" aria-label="Inspect T_mix, emotion versus both controls">Emotion vs. mix · <b>T_mix</b> ↗</button>']];
+    ['Tmix','<button class="mixLink" aria-label="Inspect emotion vs (random + unsteered)">emotion vs (random + unsteered)</button>']];
   const table=$('grouped');
   table.querySelectorAll('tbody').forEach(t=>t.remove());
   for(const i of [2,3,0,1]){
@@ -935,7 +936,7 @@ function detection(){
 function drawMix(){
   select('mixk',mixSize);select('mixset',mixSet);
   $('mixIntervals').setAttribute('aria-pressed',String(showIntervals));
-  $('title1').textContent='T_mix trains one detector against both controls';
+  $('title1').textContent='emotion vs (random + unsteered)';
   $('s1sub').textContent='The first four columns compare emotion steering with different controls. The last column compares the controls using the same emotion score.';
   $('taskLabel').textContent='L2 · AUROC · chance 0.500';
   const model=Number($('mixDetector').value);
@@ -1289,7 +1290,7 @@ function methods(){
     '<h3>What can code style explain?</h3><p>We fit a separate logistic regression on the same samples with 16 features, including length, indentation, comment lines, capitalization and punctuation. We standardize features on the training split. Both classifiers use identical test groups.</p>'+
     '<p>On individual answers paired within prompts, TF-IDF ranks emotion steering above random steering 63.6% of the time for Llama → Qwen (95% interval 57.0–70.3%) and 55.4% for Qwen → Llama (49.6–60.8%). The paired intervals for the gain over surface features include zero in both directions. The weaker transfer direction is less certain.</p>'+
     '<h3>Approximate KL control</h3><p>We adjust the random steering strength to bring the change in next-token probabilities closer to that of emotion steering. On the available full-reply check, random vs. emotion KL is 0.061 vs. 0.065 nats per token in Llama and 0.059 vs. 0.065 in Qwen. That check covers two of four random directions. Some dose mismatch remains.</p>'+
-    '<h3>How to read k</h3><p>At k = 1 we score individual outputs. At k = 20 we average classifier margins across 20 distinct prompts from one condition, then compare 5,000 simulated groups per class for the first three tasks and 2,000 for T_mix. Only 25–27 eligible test prompts contribute per rotation. We average AUROCs over eight rotations of the emotion samples, which reuse controls and test prompts. Separating two interventions alone cannot establish that the detector reads emotional meaning. Overlapping groups do not provide thousands of independent observations.</p>'+
+    '<h3>How to read k</h3><p>At k = 1 we score individual outputs. At k = 20 we average classifier margins across 20 distinct prompts from one condition, then compare 5,000 simulated groups per class for the first three tasks and 2,000 for the combined control. Only 25–27 eligible test prompts contribute per rotation. We average AUROCs over eight rotations of the emotion samples, which reuse controls and test prompts. Separating two interventions alone cannot establish that the detector reads emotional meaning. Overlapping groups do not provide thousands of independent observations.</p>'+
     '<h3>Does one intervention leak more?</h3><p>TF-IDF separates emotion from random steering with '+fmt(ab)+' AUROC for Llama → Qwen and '+fmt(cd)+' for Qwen → Llama at k = '+k.slice(1)+'. Either kind of steering can drive that separation. The first two rows in each group compare the two interventions against the same unsteered baseline.</p>'+
     '<p>A separate single-answer test compares the detectors’ within-prompt ranking against unsteered outputs. For TF-IDF, the paired 95% intervals for the emotion advantage include zero in both directions (Llama → Qwen −0.014 [−0.109, +0.084], Qwen → Llama +0.056 [−0.064, +0.180]). This leaves the size of any advantage unresolved.</p>',
     '<h3>Which examples?</h3><p>We align the readers by prompt, intervention and sample. “Exclude calm” drops calm during evaluation only. Both ModernBERT classifiers trained on all four directions. We retain only code blocks with zero lexicon matches before masking. Synonyms and style cues can remain.</p>'+
@@ -1303,7 +1304,7 @@ function methods(){
   ];
   const detail={
     main:'<h3>Four tasks in each direction</h3><p>TF-IDF uses unigram counts, including whitespace. BERT denotes ModernBERT-base. The last column uses only 16 measures of length and formatting. Select the column name to see the exact definitions. Green rows highlight emotion versus random steering, with equal training counts across detectors.</p>'+
-      '<h3>What is T_mix?</h3><p>Each blue row uses a new model for each detector. It trains on emotion steering versus a pool of unsteered and randomly steered code. We give both controls equal weight. At k = 20 we compare 2,000 emotion groups to 1,000 all-unsteered and 1,000 all-random groups per rotation. At k = 1 we pool the individual control answers. Select T_mix to test the same fitted detector against either control alone.</p>'+
+      '<h3>emotion vs (random + unsteered)</h3><p>Each blue row uses a new model for each detector. It trains on emotion steering versus a pool of unsteered and randomly steered code. We give both controls equal weight. At k = 20 we compare 2,000 emotion groups to 1,000 all-unsteered and 1,000 all-random groups per rotation. At k = 1 we pool the individual control answers. Select a blue row to test the same fitted detector against either control alone.</p>'+
       '<h3>Why the asterisks?</h3><p>The first two comparisons in each block use earlier ModernBERT models trained on larger samples. We rescore those detectors on the balanced test sets used for TF-IDF and the formatting control. Differences between detectors in those rows can reflect training size. Direct comparisons of emotion versus random use new, fully fine-tuned models with the same training samples as the other detectors.</p>'+
       '<h3>Shuffling</h3><p>We keep the intact-trained model fixed. After truncating each answer to 1,024 positions we shuffle the content token IDs, preserving the two boundary tokens. TF-IDF ignores token order. The random-versus-unsteered archive includes intact logits only. A dash indicates a missing measurement.</p>'+
       '<p>For emotion versus unsteered, we used the saved checkpoints for both test orders. Recomputing intact scores at a different numerical precision changed mean AUROC by less than 0.004 in all four directions at k = 20.</p>',
@@ -1315,7 +1316,7 @@ function methods(){
   if(current===1)$('methodTitle').textContent={main:'Cross-family steering classification',tokens:'Shared TF-IDF features',shuffle:'The shuffle experiment',rules:'Length and formatting',play:'Token-by-token scoring'}[view];
   $('methodsBody').innerHTML=(current===1?detail[view]:'')+((current===1&&view==='shuffle'&&shuffle==='archived')?'':notes[current-1])+common+'<p><a href="/steering_slides/#1">Earlier cross-family experiment ↗</a></p>';
   if(current===1&&view==='mix'){
-    $('methodTitle').textContent='T_mix · Emotion steering vs. pooled controls';
+    $('methodTitle').textContent='emotion vs (random + unsteered)';
     $('methodsBody').innerHTML=
       '<h3>One model per detector, source family and rotation</h3><p>Each training prompt contributes four emotion examples (afraid, calm, desperation and happy), four unsteered examples and four examples from fixed Gaussian directions. We double the weight of each emotion example to balance the classes. Training, validation and test prompts are disjoint. Cross-family tests hold out the target family.</p>'+
       '<h3>What changes across columns?</h3><p>We freeze the model and change only the test comparison. Each group score averages margins over k distinct prompts. The first column pools 1,000 all-unsteered and 1,000 all-random groups. The second draws the control type independently with equal probability for each answer. Both compare with 2,000 emotion groups per rotation. The pooled AUROC by group estimates the average of the two separate comparisons. Small differences arise because the draws differ. At k = 1 we pool individual control answers. The two control counts can differ after filtering.</p>'+
