@@ -10,6 +10,14 @@ cover:
   alt: "Experimental setup for within-family and cross-family steering detection"
 ---
 
+**TL;DR:**
+
+- Steering towards an emotion-related activation direction (similar to Anthropic's work on emotion concepts) leaves subtle statistical signatures that aren't obvious on casual inspection but are recoverable by a trained classifier with near-perfect AUROC in some settings when aggregating 20 samples. [Explore the rollouts here](/steering_explorer/).
+- This holds even when the outputs are restricted to code blocks with no explicit emotion-lexicon hits: for example, a classifier trained on Llama's coding rollouts can distinguish different emotion-steering conditions. Code blocks can still include comments and docstrings.
+- In some cases, broader emotional distinctions can be recovered even by a classifier trained on rollouts from a different model family (e.g. training on Qwen signatures and testing on Llama). The clearest cross-family result is arousal-like discrimination rather than fine-grained emotion or valence identification.
+- More broadly, a zero-shot LLM reader can sometimes detect perturbation, including random steering, just from reading code without emotionally charged vocabulary, but generally cannot reliably differentiate valence or specific emotions. One possible explanation is that the perturbation creates unusual token-distribution patterns.
+- This could be useful for black-box monitoring of reward hacking or deception, particularly as chain-of-thought becomes less observable, if those behaviors induce detectable internal changes that leave traces in other output tokens. This is a hypothesis to test, not something established by the current experiments.
+
 Over the past few weeks I've been looking at a question that's been on my mind: if I steer a model towards an emotion, does any information about that intervention survive when I ask it to do something completely unrelated, like write code?
 
 An obvious answer is that any perturbation will change the output distribution. The more interesting question is whether the change is specific to the steering direction, whether it transfers across model families, and what another model can actually recover about it.
