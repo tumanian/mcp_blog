@@ -18,10 +18,6 @@ cover:
 - More broadly, a zero-shot LLM reader can sometimes detect perturbation, including random steering, just from reading code without emotionally charged vocabulary, but generally cannot reliably differentiate valence or specific emotions. One possible explanation is that the perturbation creates unusual token-distribution patterns.
 - This could be useful for black-box monitoring of reward hacking or deception, particularly as chain-of-thought becomes less observable, if those behaviors induce detectable internal changes that leave traces in other output tokens. This is a hypothesis to test, not something established by the current experiments.
 
-Over the past few weeks I've been looking at a question that's been on my mind: if I steer a model towards an emotion, does any information about that intervention survive when I ask it to do something completely unrelated, like write code?
-
-An obvious answer is that any perturbation will change the output distribution. The more interesting question is whether the change is specific to the steering direction, whether it transfers across model families, and what another model can actually recover about it.
-
 ## The setup
 
 I generate rollouts from Llama, Qwen and Mistral using activation directions associated with fear, calm, desperation and happiness. I also generate unsteered rollouts and use KL-matched random directions as controls. I extract closed-fence code blocks (L2), which can still contain comments and docstrings, and train detectors on one set of prompts before evaluating on held-out prompts, both within and across model families. In the stricter evaluations I exclude samples with explicit emotion-lexicon hits.
